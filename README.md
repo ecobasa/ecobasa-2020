@@ -124,7 +124,8 @@ add `docker compose exec django` before the following commands for a docker setu
   `references+<key>@ecobasa.org`; the key is also in the subject, in case the mail server
   doesn't deliver plus addresses. Leave empty to only offer the link.
 - `REFERENCE_IMAP_HOST` (e.g. `mail.ecobytes.net`), `REFERENCE_IMAP_USER`,
-  `REFERENCE_IMAP_PASSWORD`, `REFERENCE_IMAP_FOLDER` (default `INBOX`): the mailbox for replies
+  `REFERENCE_IMAP_PASSWORD`, `REFERENCE_IMAP_FOLDER` (default `INBOX`): the mailbox for replies.
+  In development, replies are read from Mailpit instead of IMAP.
 - `REFERENCE_REQUEST_DELAY_DAYS` (1), `REFERENCE_REQUEST_UNDATED_DELAY_DAYS` (7),
   `REFERENCE_REQUEST_MAX_AGE_DAYS` (30): when to ask for a reference, and how far back
 - `EVENT_STALE_DAYS` (60), `EVENT_ARCHIVE_GRACE_DAYS` (14): when an ongoing event (no end
@@ -133,8 +134,6 @@ add `docker compose exec django` before the following commands for a docker setu
 - `TOUR_ARCHIVE_AFTER_DAYS` (7): how many days after its last day a tour is archived
 - `TOUR_IDEA_STALE_DAYS` (180), `TOUR_IDEA_ARCHIVE_GRACE_DAYS` (14): the same as for events,
   for a tour idea (a tour without days yet)
-
-In development, replies are read from Mailpit instead of IMAP.
 
 ## Scheduled jobs
 
