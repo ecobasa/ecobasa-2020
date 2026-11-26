@@ -1,0 +1,7 @@
+{% extends "support/email/_layout.html" %}{% load i18n %}
+{% block body %}
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% trans "here is the link to end your supporting membership. Only with the click on the page that opens does it end." %}</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;"><a href="{{ cancel_url }}" style="display:inline-block;background-color:#da6137;color:#fcf3e5;text-decoration:none;padding:10px 20px;border-radius:6px;font-size:15px;font-weight:bold;">{% trans "End my supporting membership" %}</a></p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% trans "If you didn't ask for it, ignore this email: nothing changes." %}</p>
+{% endblock %}
+{% block cancel %}{% endblock %}

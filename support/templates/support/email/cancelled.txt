@@ -1,0 +1,8 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}
+
+{% blocktrans with day=supporter.cancelled_at|date:"DATE_FORMAT" %}your supporting membership ended on {{ day }}. Thank you for carrying ecobasa!{% endblocktrans %}
+
+{% if supporter.is_direct_debit %}{% trans "From now on we don't collect anything more from your account." %}{% else %}{% trans "Please remember to stop your standing order with your bank." %}{% endif %}
+
+--
+{{ association }} · ecobasa.org{% endautoescape %}

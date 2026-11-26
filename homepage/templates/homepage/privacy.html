@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Privacy policy" %} — ecobasa{% endblock %}
+
+{% block content %}
+<div class="container-page">
+  <h1 class="text-4xl sm:text-5xl hyphens-auto"><i class="fa-solid fa-lock mr-2"></i>{% trans "Privacy policy" %}</h1>
+  <div class="max-w-3xl">
+    <section id="responsible" class="scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Who is responsible" %}</h2>
+      <p>{{ association }}{% for line in address %}<br>{{ line }}{% endfor %}<br>
+        <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+    </section>
+
+    <section id="supporters" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Supporting members" %}</h2>
+      <p>{% trans "When you become a supporting member, we keep your name, postal address, email, your contribution and how you pay; for a direct debit also the account holder, your IBAN and when you gave the mandate. We note which contributions arrived and which donation receipts we sent you." %}</p>
+      <p>{% trans "We use them only to manage your membership: to collect your contributions or match your standing order, to write to you about your membership, and for your donation receipts. The legal basis is your membership (Art. 6 (1) (b) GDPR) and our duties under tax and accounting law (Art. 6 (1) (c) GDPR)." %}</p>
+      <p>{% trans "Nobody else gets them, except our bank, which carries out direct debits. We don't send anything to the tax office: you hand in your donation receipt yourself." %}</p>
+      <p>{% trans "An application whose email was never confirmed is deleted after seven days. After your membership ends, we keep what our accounts need for as long as tax law requires (up to ten years), and nothing else." %}</p>
+    </section>
+
+    <section id="rights" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Your rights" %}</h2>
+      <p>{% blocktrans %}You can ask us at any time what we keep about you, have it corrected or deleted (as far as no legal duty to keep it stands against that), have its use restricted, object to it, and get it in a common format. Just write to <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>. You may also complain to a data protection authority.{% endblocktrans %}</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

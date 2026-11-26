@@ -7,7 +7,7 @@ class BotCheckEntry(models.Model):
     is the record."""
 
     FORM_CHOICES = [("contact", "Contact"), ("signup", "Signup"), ("guest", "Gift-circle guest"),
-                    ("password_reset", "Password reset")]
+                    ("password_reset", "Password reset"), ("supporter", "Supporting member")]
 
     form = models.CharField(max_length=20, choices=FORM_CHOICES)
     ip_digest = models.CharField(max_length=64, db_index=True)

@@ -1,0 +1,8 @@
+{% extends "support/email/_layout.html" %}{% load i18n %}
+{% block body %}
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% blocktrans %}thank you for carrying ecobasa! The board of {{ association }} has admitted you as a supporting member.{% endblocktrans %}</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;"><strong>{% include "support/_contribution.html" %}</strong><br>{% blocktrans with number=supporter.pk %}Your member number: {{ number }}{% endblocktrans %}</p>
+<div style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% include "support/_bank.html" %}</div>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% include "support/_deductible.html" %}</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% trans "Warm wishes," %}<br>{% blocktrans %}the board of {{ association }}{% endblocktrans %}</p>
+{% endblock %}

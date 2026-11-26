@@ -90,6 +90,7 @@ LOCAL_APPS = [
     "events",
     "tours",
     "help",
+    "support",
 ]
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
@@ -319,3 +320,37 @@ TOUR_ARCHIVE_AFTER_DAYS = env.int("TOUR_ARCHIVE_AFTER_DAYS", default=7)
 TOUR_IDEA_STALE_DAYS = env.int("TOUR_IDEA_STALE_DAYS", default=180)
 # ... and it is archived if nobody confirms it within this many days
 TOUR_IDEA_ARCHIVE_GRACE_DAYS = env.int("TOUR_IDEA_ARCHIVE_GRACE_DAYS", default=14)
+
+# THE ASSOCIATION: SUPPORTING MEMBERS AND DONATION RECEIPTS
+# ------------------------------------------------------------------------------
+# Its legal name and postal address (one line per part, separated by "|"): on the privacy
+# page, in the welcome email and on donation receipts
+ASSOCIATION_NAME = env("ASSOCIATION_NAME", default="ecobasa")
+ASSOCIATION_ADDRESS = [line.strip() for line in env("ASSOCIATION_ADDRESS", default="").split("|") if line.strip()]
+# Who the board's notices about supporters go to
+SUPPORTERS_EMAIL = env("SUPPORTERS_EMAIL", default="") or CONTACT_EMAIL
+# The account standing orders go to; until it is set, supporters are told the details follow
+SUPPORTERS_IBAN = env("SUPPORTERS_IBAN", default="")
+SUPPORTERS_BIC = env("SUPPORTERS_BIC", default="")
+SUPPORTERS_BANK = env("SUPPORTERS_BANK", default="")
+# Direct debits: the creditor identifier from the Bundesbank, and the start of mandate references
+SUPPORTERS_CREDITOR_ID = env("SUPPORTERS_CREDITOR_ID", default="")
+SUPPORTERS_MANDATE_PREFIX = env("SUPPORTERS_MANDATE_PREFIX", default="ECOBASA")
+# Until the tax office's notice is set, contributions are "expected to be tax-deductible from" this year
+SUPPORTERS_DEDUCTIBLE_FROM = env.int("SUPPORTERS_DEDUCTIBLE_FROM", default=2027)
+# The tax office's notice, for donation receipts (send_donation_receipts, in January, see
+# crontab). SUPPORTERS_TAX_NOTICE: "60a" (the first notice of a new association, § 60a AO)
+# or "exemption" (Freistellungsbescheid, then also the assessment period, e.g. "2026").
+# SUPPORTERS_TAX_NOTICE_DATE: its date, YYYY-MM-DD; only what arrived from then on is
+# confirmed. SUPPORTERS_PURPOSES: the purposes as the statutes name them, as they follow
+# "Förderung" (e.g. "des Umweltschutzes und der Volks- und Berufsbildung"). Receipts go out
+# only once all of these and ASSOCIATION_ADDRESS are set.
+SUPPORTERS_TAX_NOTICE = env("SUPPORTERS_TAX_NOTICE", default="")
+SUPPORTERS_TAX_NOTICE_DATE = env("SUPPORTERS_TAX_NOTICE_DATE", default="")
+SUPPORTERS_TAX_PERIOD = env("SUPPORTERS_TAX_PERIOD", default="")
+SUPPORTERS_TAX_OFFICE = env("SUPPORTERS_TAX_OFFICE", default="")
+SUPPORTERS_TAX_NUMBER = env("SUPPORTERS_TAX_NUMBER", default="")
+SUPPORTERS_PURPOSES = env("SUPPORTERS_PURPOSES", default="")
+# Printed under receipts: who signs for the board (machine-made receipts need no signature
+# once the tax office has been told they are made this way)
+SUPPORTERS_SIGNER = env("SUPPORTERS_SIGNER", default="")

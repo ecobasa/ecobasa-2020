@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}
+
+{% trans "our new association account is ready. Thank you for your patience!" %}
+
+{% include "support/email/_bank.txt" %}
+
+{% include "support/_contribution.html" %}
+
+{% trans "You can end your supporting membership at any time" %}: {{ cancel_url }}
+
+--
+{{ association }} · ecobasa.org{% endautoescape %}

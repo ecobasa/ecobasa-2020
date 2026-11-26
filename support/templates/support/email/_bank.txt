@@ -1,0 +1,6 @@
+{% load i18n %}{% if supporter.is_direct_debit %}{% blocktrans with reference=supporter.mandate_reference %}We collect your contribution by direct debit, with the mandate reference {{ reference }}.{% endblocktrans %}{% if creditor_id %} {% blocktrans %}Our creditor identifier is {{ creditor_id }}.{% endblocktrans %}{% endif %} {% trans "Before the first collection we tell you the date." %}{% elif bank %}{% trans "Please set up a standing order with your bank to this account:" %}
+{% trans "Account holder" %}: {{ bank.holder }}
+IBAN: {{ bank.iban }}{% if bank.bic %}
+BIC: {{ bank.bic }}{% endif %}{% if bank.bank %}
+{{ bank.bank }}{% endif %}
+{% trans "Reference" context "bank transfer" %}: {% blocktrans with number=supporter.pk %}Supporting member {{ number }}{% endblocktrans %}{% else %}{% trans "Our new association account is being opened right now. As soon as it is ready, we send you its details for your standing order." %}{% endif %}

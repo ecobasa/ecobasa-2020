@@ -27,6 +27,7 @@ urlpatterns = [
     path("messages/", include(("postman_urls", "postman"), namespace="postman")),
     path("matches/", include("gift_economy.matches.urls", namespace="matches")),
     path("references/", include("gift_economy.references.urls", namespace="references")),
+    path("support/", include("support.urls")),
     # /help/ in English, /hilfe/ in German; the other spelling leads to the page's own
     path(pgettext_lazy("url", "help/"), include("help.urls")),
     re_path(r"^(?:help|hilfe)/(?P<rest>.*)$", help_views.other_language),

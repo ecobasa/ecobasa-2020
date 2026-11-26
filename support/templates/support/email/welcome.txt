@@ -1,0 +1,17 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}
+
+{% blocktrans %}thank you for carrying ecobasa! The board of {{ association }} has admitted you as a supporting member.{% endblocktrans %}
+
+{% include "support/_contribution.html" %}
+{% blocktrans with number=supporter.pk %}Your member number: {{ number }}{% endblocktrans %}
+
+{% include "support/email/_bank.txt" %}
+
+{% include "support/_deductible.html" %}
+{% trans "Warm wishes," %}
+{% blocktrans %}the board of {{ association }}{% endblocktrans %}
+
+{% trans "You can end your supporting membership at any time" %}: {{ cancel_url }}
+
+--
+{{ association }} · ecobasa.org{% endautoescape %}

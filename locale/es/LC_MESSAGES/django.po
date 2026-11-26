@@ -3787,17 +3787,41 @@ msgstr "Lo que la gente dio y recibió en ecobasa, con sus propias palabras."
 msgid "Choose stories for the homepage"
 msgstr "Elegir historias para la página de inicio"
 
-#: homepage/templates/homepage/support.html:8
+#: support/templates/support/support.html:8
 msgid ""
 "\n"
-"        <h1>We need your help!</h1>\n"
 "        <a href=\"/contact\" target=\"_blank\">Get in contact with us</a>, if you want to help with written communication and social media, design, programming or legal counceling, organising of events or your own creative ideas.\n"
 "        <p>The gift-economy network and this online platform are all run by <a href=\"/team/\">volunteers</a>. \n"
 "          You can help developing this open-source project on <a href=\"http://github.com/ecobasa/ecobasa-2020/\" target=\"_blank\">github</a> and translate the platform on <a href=\"http://translate.ecobasa.org\" target=\"_blank\">crowdin</a>. Thanks for your support!</p>\n"
-"        <h2>Your gifts keep us giving</h2>\n"
-"        <p><strong>We try to cover running costs through donations:</strong></p>\n"
+"      "
+msgstr ""
+"\n"
+"        <a href=\"/contact\" target=\"_blank\">Ponte en contacto con nosotros</a> si quieres ayudar con textos y redes sociales, diseño, programación o asesoría legal, organización de eventos o con tus propias ideas creativas.\n"
+"        <p>La red de economía del regalo y esta plataforma funcionan gracias a <a href=\"/team/\">voluntarios y voluntarias</a>.\n"
+"          Puedes ayudar a desarrollar este proyecto de código abierto en <a href=\"http://github.com/ecobasa/ecobasa-2020/\" target=\"_blank\">GitHub</a> y traducir la plataforma en <a href=\"http://translate.ecobasa.org\" target=\"_blank\">Crowdin</a>. ¡Gracias por tu apoyo!</p>\n"
+"      "
+
+#: support/templates/support/support.html
+msgid "We need your help!"
+msgstr "¡Necesitamos tu ayuda!"
+
+#: support/templates/support/support.html
+msgid "Your gifts keep us giving"
+msgstr "Tus regalos nos mantienen dando"
+
+#: support/templates/support/support.html
+msgid "We try to cover running costs through donations:"
+msgstr "Intentamos cubrir los gastos con donaciones:"
+
+#: support/templates/support/support.html
+msgid "Donate on Ko-fi"
+msgstr "Donar en Ko-fi"
+
+#: support/templates/support/support.html:8
+msgid ""
+"\n"
 "        <ul>\n"
-"          <li>First we will try to cover external costs for the webserver and domain: 120€ (Green-hosting by ecobytes.net) <a href=\"/contact\" target=\"_blank\">Alternatively you can help us with free hosting!</a></li>\n"
+"          <li>First we will try to cover these running costs (green hosting by ecobytes.net). <a href=\"/contact\" target=\"_blank\">Alternatively you can help us with free hosting!</a></li>\n"
 "          <li>Additional donations we will put to our most urgent needs, like legal counseling.</li>\n"
 "          <li>Monthly donations make it possible for us to plan ahead and to spend more time away from day jobs to follow our passion.</li>\n"
 "        </ul>\n"
@@ -3806,14 +3830,8 @@ msgid ""
 "      "
 msgstr ""
 "\n"
-"        <h1>¡Necesitamos tu ayuda!</h1>\n"
-"        <a href=\"/contact\" target=\"_blank\">Ponte en contacto con nosotros</a> si quieres ayudar con textos y redes sociales, diseño, programación o asesoría legal, organización de eventos o con tus propias ideas creativas.\n"
-"        <p>La red de economía del regalo y esta plataforma funcionan gracias a <a href=\"/team/\">voluntarios y voluntarias</a>.\n"
-"          Puedes ayudar a desarrollar este proyecto de código abierto en <a href=\"http://github.com/ecobasa/ecobasa-2020/\" target=\"_blank\">GitHub</a> y traducir la plataforma en <a href=\"http://translate.ecobasa.org\" target=\"_blank\">Crowdin</a>. ¡Gracias por tu apoyo!</p>\n"
-"        <h2>Tus regalos nos mantienen dando</h2>\n"
-"        <p><strong>Intentamos cubrir los gastos con donaciones:</strong></p>\n"
 "        <ul>\n"
-"          <li>Primero intentaremos cubrir los costes externos del servidor y el dominio: 120 € (hosting verde de ecobytes.net). <a href=\"/contact\" target=\"_blank\">¡También puedes ayudarnos con hosting gratuito!</a></li>\n"
+"          <li>Primero intentaremos cubrir estos gastos corrientes (hosting verde de ecobytes.net). <a href=\"/contact\" target=\"_blank\">¡También puedes ayudarnos con hosting gratuito!</a></li>\n"
 "          <li>Las donaciones adicionales las destinaremos a lo más urgente, como la asesoría legal.</li>\n"
 "          <li>Las donaciones mensuales nos permiten planificar y dedicar más tiempo a nuestra pasión, lejos de nuestros trabajos.</li>\n"
 "        </ul>\n"
@@ -3821,11 +3839,56 @@ msgstr ""
 "        <p><i>¡Feliz regalo!</i></p>\n"
 "      "
 
-#: homepage/templates/homepage/support.html:24
+
+#: support/templates/support/support.html
+msgid "one-time"
+msgstr "una sola vez"
+
+#: support/templates/support/support.html
+msgid "Total"
+msgstr "Total"
+
+#: homepage/views.py
+msgid "Hosting"
+msgstr "Hosting"
+
+#: homepage/views.py
+msgid "Domain ecobasa.org"
+msgstr "Dominio ecobasa.org"
+
+#: homepage/views.py
+msgid "Domain ecobasa.net"
+msgstr "Dominio ecobasa.net"
+
+#: homepage/views.py
+msgid "Domain community-tours.org"
+msgstr "Dominio community-tours.org"
+
+#: homepage/views.py
+msgid "Bank account fees"
+msgstr "Mantenimiento de la cuenta"
+
+#: homepage/views.py
+msgid "Transaction fees"
+msgstr "Comisiones por movimiento"
+
+#: homepage/views.py
+msgid "Payment fees for online donations"
+msgstr "Comisiones de las donaciones en línea"
+
+#: homepage/views.py
+msgid "Entry in the register of associations"
+msgstr "Inscripción en el registro de asociaciones"
+
+#: homepage/views.py
+msgid "Notarisation of the registration"
+msgstr "Legalización notarial de la solicitud"
+
+#: support/templates/support/support.html:24
 msgid "Donate with Crypto"
 msgstr "Donar con criptomonedas"
 
-#: homepage/templates/homepage/support.html:27
+#: support/templates/support/support.html:27
 msgid "Flattr us"
 msgstr "Apóyanos en Flattr"
 
@@ -10811,3 +10874,603 @@ msgstr "Esto lo respondes aparte de la estancia."
 
 msgid "Proposed"
 msgstr "Propuesto"
+
+#: homepage/templates/homepage/privacy.html:4
+#: homepage/templates/homepage/privacy.html:8
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#: homepage/templates/homepage/privacy.html:11
+msgid "Who is responsible"
+msgstr "Responsable"
+
+#: homepage/templates/homepage/privacy.html:17
+msgid "Supporting members"
+msgstr "Socios colaboradores"
+
+#: homepage/templates/homepage/privacy.html:18
+msgid ""
+"When you become a supporting member, we keep your name, postal address, "
+"email, your contribution and how you pay; for a direct debit also the account"
+" holder, your IBAN and when you gave the mandate. We note which contributions"
+" arrived and which donation receipts we sent you."
+msgstr ""
+"Cuando te haces socio/a colaborador/a, guardamos tu nombre, tu dirección "
+"postal, tu email, tu cuota y cómo pagas; con domiciliación también el titular"
+" de la cuenta, tu IBAN y cuándo diste el mandato. Anotamos qué cuotas "
+"llegaron y qué certificados de donación te enviamos."
+
+#: homepage/templates/homepage/privacy.html:19
+msgid ""
+"We use them only to manage your membership: to collect your contributions or "
+"match your standing order, to write to you about your membership, and for "
+"your donation receipts. The legal basis is your membership (Art. 6 (1) (b) "
+"GDPR) and our duties under tax and accounting law (Art. 6 (1) (c) GDPR)."
+msgstr ""
+"Solo los usamos para gestionar tu membresía: para cobrar tus cuotas o asignar"
+" tu transferencia periódica, para escribirte sobre tu membresía y para tus "
+"certificados de donación. La base legal es tu membresía (art. 6.1.b RGPD) y "
+"nuestras obligaciones fiscales y contables (art. 6.1.c RGPD)."
+
+#: homepage/templates/homepage/privacy.html:20
+msgid ""
+"Nobody else gets them, except our bank, which carries out direct debits. We "
+"don't send anything to the tax office: you hand in your donation receipt "
+"yourself."
+msgstr ""
+"Nadie más los recibe, salvo nuestro banco, que ejecuta las domiciliaciones. "
+"No enviamos nada a Hacienda: tú misma/o presentas tu certificado de donación."
+
+#: homepage/templates/homepage/privacy.html:21
+msgid ""
+"An application whose email was never confirmed is deleted after seven days. "
+"After your membership ends, we keep what our accounts need for as long as tax"
+" law requires (up to ten years), and nothing else."
+msgstr ""
+"Una solicitud cuyo email nunca se confirmó se borra a los siete días. Cuando "
+"termina tu membresía, guardamos solo lo que necesita nuestra contabilidad, "
+"durante el tiempo que exige la ley fiscal (hasta diez años)."
+
+#: homepage/templates/homepage/privacy.html:25
+msgid "Your rights"
+msgstr "Tus derechos"
+
+#: homepage/templates/homepage/privacy.html:26
+msgid ""
+"You can ask us at any time what we keep about you, have it corrected or "
+"deleted (as far as no legal duty to keep it stands against that), have its "
+"use restricted, object to it, and get it in a common format. Just write to <a"
+" href=\"mailto:%(contact_email)s\">%(contact_email)s</a>. You may also "
+"complain to a data protection authority."
+msgstr ""
+"Puedes pedirnos en cualquier momento qué guardamos sobre ti, que lo "
+"corrijamos o borremos (si ninguna obligación legal de conservarlo lo impide),"
+" que limitemos su uso, oponerte y recibirlo en un formato común. Escribe a <a"
+" href=\"mailto:%(contact_email)s\">%(contact_email)s</a>. También puedes "
+"reclamar ante una autoridad de protección de datos."
+
+#: support/templates/support/support.html:8
+#: support/templates/support/support.html:12
+#: support/templates/support/confirm.html:4
+#: support/templates/support/confirm.html:8
+#: support/templates/support/join.html:4
+#: support/templates/support/join.html:8
+#: support/templates/support/join.html:82
+msgid "Become a supporting member"
+msgstr "Hazte socio/a colaborador/a"
+
+#: support/templates/support/support.html:9
+msgid ""
+"A regular contribution, as much as you like, is the best support there is: it"
+" lets us plan ahead and costs us nothing to manage. No duties, and you can "
+"end it at any time."
+msgstr ""
+"Una cuota regular, la que tú quieras, es el mejor apoyo que hay: nos permite "
+"planificar y no nos cuesta nada gestionarla. Sin obligaciones, y puedes darte"
+" de baja cuando quieras."
+
+#: support/emails.py:54
+msgid "Please confirm your supporting membership"
+msgstr "Confirma tu membresía de socio/a colaborador/a"
+
+#: support/emails.py:60
+msgid "Welcome as a supporting member of ecobasa"
+msgstr "Bienvenida/o como socio/a colaborador/a de ecobasa"
+
+#: support/emails.py:69
+msgid "Our account for your standing order"
+msgstr "Nuestra cuenta para tu transferencia periódica"
+
+#: support/emails.py:75
+msgid "Your link to end your supporting membership"
+msgstr "Tu enlace para darte de baja como socio/a colaborador/a"
+
+#: support/emails.py:79
+msgid "Your supporting membership has ended"
+msgstr "Tu membresía de socio/a colaborador/a ha terminado"
+
+#: support/emails.py:86
+msgid "Your donation receipt"
+msgstr "Tu certificado de donación"
+
+#: support/forms.py:18
+msgid "This doesn't look like an IBAN."
+msgstr "Esto no parece un IBAN."
+
+#: support/forms.py:21
+msgid "This IBAN has a typo: its check digits don't fit."
+msgstr "Este IBAN tiene una errata: los dígitos de control no cuadran."
+
+#: support/forms.py:28
+msgid "I have read the note on privacy."
+msgstr "He leído la nota sobre privacidad."
+
+#: support/forms.py:29
+msgid "Please confirm you have read the note on privacy."
+msgstr "Confirma que has leído la nota sobre privacidad."
+
+#: support/forms.py:65
+msgid "Needed for a direct debit."
+msgstr "Necesario para la domiciliación."
+
+#: support/forms.py:72
+msgid "Please agree to the direct debit mandate, or choose a standing order."
+msgstr ""
+"Acepta el mandato de domiciliación o elige una transferencia periódica."
+
+#: support/forms.py:84
+msgid "The email you joined with"
+msgstr "El email con el que te uniste"
+
+#: support/models.py:37
+msgid "monthly"
+msgstr "mensual"
+
+#: support/models.py:38
+msgid "quarterly"
+msgstr "trimestral"
+
+#: support/models.py:39
+msgid "yearly"
+msgstr "anual"
+
+#: support/models.py:45
+msgid "Standing order"
+msgstr "Transferencia periódica"
+
+#: support/models.py:46
+msgid "Direct debit (SEPA)"
+msgstr "Domiciliación (SEPA)"
+
+#: support/models.py:49
+msgid "First and last name"
+msgstr "Nombre y apellidos"
+
+#: support/models.py:51
+msgid "Street and number"
+msgstr "Calle y número"
+
+#: support/models.py:52
+msgid "Postcode"
+msgstr "Código postal"
+
+#: support/models.py:53
+msgid "Town"
+msgstr "Localidad"
+
+#: support/models.py:56
+msgid "Contribution in euros"
+msgstr "Cuota en euros"
+
+#: support/models.py:58
+msgid "How often"
+msgstr "Cada cuánto"
+
+#: support/models.py:59
+msgid "How you pay"
+msgstr "Cómo pagas"
+
+#: support/models.py:61 support/templates/support/_bank.html:8
+#: support/templates/support/email/_bank.txt:2
+msgid "Account holder"
+msgstr "Titular de la cuenta"
+
+#: support/models.py:62
+msgid "IBAN"
+msgstr "IBAN"
+
+#: support/templates/support/_bank.html:3
+#: support/templates/support/email/_bank.txt:1
+msgid ""
+"We collect your contribution by direct debit, with the mandate reference "
+"%(reference)s."
+msgstr ""
+"Cobramos tu cuota por domiciliación, con la referencia de mandato "
+"%(reference)s."
+
+#: support/templates/support/_bank.html:4
+#: support/templates/support/email/_bank.txt:1
+msgid "Our creditor identifier is %(creditor_id)s."
+msgstr "Nuestro identificador de acreedor es %(creditor_id)s."
+
+#: support/templates/support/_bank.html:5
+#: support/templates/support/email/_bank.txt:1
+msgid "Before the first collection we tell you the date."
+msgstr "Antes del primer cobro te decimos la fecha."
+
+#: support/templates/support/_bank.html:7
+#: support/templates/support/email/_bank.txt:1
+msgid "Please set up a standing order with your bank to this account:"
+msgstr "Configura en tu banco una transferencia periódica a esta cuenta:"
+
+#: support/templates/support/_bank.html:9
+#: support/templates/support/email/_bank.txt:6
+msgctxt "bank transfer"
+msgid "Reference"
+msgstr "Concepto"
+
+#: support/templates/support/_bank.html:9
+#: support/templates/support/email/_bank.txt:6
+msgid "Supporting member %(number)s"
+msgstr "Socio/a colaborador/a %(number)s"
+
+#: support/templates/support/_bank.html:11
+#: support/templates/support/email/_bank.txt:6
+msgid ""
+"Our new association account is being opened right now. As soon as it is "
+"ready, we send you its details for your standing order."
+msgstr ""
+"Ahora mismo estamos abriendo nuestra nueva cuenta de la asociación. En cuanto"
+" esté lista, te enviamos sus datos para tu transferencia periódica."
+
+#: support/templates/support/_contribution.html:1
+msgid "%(amount)s € a month"
+msgstr "%(amount)s € al mes"
+
+#: support/templates/support/_contribution.html:1
+msgid "%(amount)s € a quarter"
+msgstr "%(amount)s € al trimestre"
+
+#: support/templates/support/_contribution.html:1
+msgid "%(amount)s € a year"
+msgstr "%(amount)s € al año"
+
+#: support/templates/support/_contribution.html:1
+msgid "by direct debit"
+msgstr "por domiciliación"
+
+#: support/templates/support/_contribution.html:1
+msgid "by standing order"
+msgstr "por transferencia periódica"
+
+#: support/templates/support/_deductible.html:1
+msgid ""
+"Your contributions are tax-deductible: every January you get a donation "
+"receipt for the year before by email."
+msgstr ""
+"Tus cuotas desgravan en Alemania: cada enero recibes por email el certificado"
+" de donación del año anterior."
+
+#: support/templates/support/_deductible.html:1
+msgid ""
+"Your contributions are expected to be tax-deductible from %(year)s: as soon "
+"as the tax office has confirmed it, you get a donation receipt every January "
+"by email."
+msgstr ""
+"Se prevé que tus cuotas desgraven en Alemania a partir de %(year)s: en cuanto"
+" Hacienda lo confirme, recibirás cada enero un certificado de donación por "
+"email."
+
+#: support/templates/support/cancel.html:4
+#: support/templates/support/cancel.html:8
+#: support/templates/support/cancel_request.html:4
+#: support/templates/support/cancel_request.html:8
+#: support/templates/support/cancel_sent.html:4
+#: support/templates/support/cancel_sent.html:8
+msgid "End your supporting membership"
+msgstr "Darte de baja como socio/a colaborador/a"
+
+#: support/templates/support/cancel.html:11
+msgid ""
+"Your supporting membership ended on %(day)s. Thank you for carrying ecobasa!"
+msgstr ""
+"Tu membresía de socio/a colaborador/a terminó el %(day)s. ¡Gracias por "
+"sostener ecobasa!"
+
+#: support/templates/support/cancel.html:12
+#: support/templates/support/email/cancelled.html:4
+#: support/templates/support/email/cancelled.txt:5
+msgid "Please remember to stop your standing order with your bank."
+msgstr "Acuérdate de cancelar tu transferencia periódica en tu banco."
+
+#: support/templates/support/cancel.html:13
+msgid "Become a supporting member again"
+msgstr "Volver a ser socio/a colaborador/a"
+
+#: support/templates/support/cancel.html:18
+#: support/templates/support/email/cancelled.html:4
+#: support/templates/support/email/cancelled.txt:5
+msgid "From now on we don't collect anything more from your account."
+msgstr "A partir de ahora no cobramos nada más de tu cuenta."
+
+#: support/templates/support/cancel.html:18
+msgid "Please also stop your standing order with your bank."
+msgstr "Cancela también tu transferencia periódica en tu banco."
+
+#: support/templates/support/cancel.html:21
+#: support/templates/support/email/cancel_link.html:4
+#: support/templates/support/email/cancel_link.txt:5
+msgid "End my supporting membership"
+msgstr "Darme de baja"
+
+#: support/templates/support/cancel_request.html:9
+msgid ""
+"You can end your supporting membership at any time. Every email from us has "
+"the link for it; or we send it to you again."
+msgstr ""
+"Puedes darte de baja como socio/a colaborador/a cuando quieras. Cada email "
+"nuestro lleva el enlace; o te lo volvemos a enviar."
+
+#: support/templates/support/cancel_request.html:17
+msgid "Send me the link"
+msgstr "Envíame el enlace"
+
+#: support/templates/support/cancel_sent.html:10
+msgid ""
+"If <strong>%(email)s</strong> is a supporting member, the link to end it is "
+"on its way there."
+msgstr ""
+"Si <strong>%(email)s</strong> es socio/a colaborador/a, el enlace para darse "
+"de baja va de camino."
+
+#: support/templates/support/confirm.html:11
+msgid ""
+"Please confirm it's you, and that you want to become a supporting member:"
+msgstr "Confirma que eres tú y que quieres hacerte socio/a colaborador/a:"
+
+#: support/templates/support/confirm.html:16
+#: support/templates/support/email/confirm.html:4
+#: support/templates/support/email/confirm.txt:5
+msgid "Yes, I'm in"
+msgstr "Sí, me apunto"
+
+#: support/templates/support/email/_layout.html:18
+msgid "Supporting membership"
+msgstr "Socio/a colaborador/a"
+
+#: support/templates/support/email/_layout.html:25
+msgid ""
+"You can end your supporting membership at any time: <a "
+"href=\"%(cancel_url)s\" style=\"color:#452912;\">end it here</a>."
+msgstr ""
+"Puedes darte de baja cuando quieras: <a href=\"%(cancel_url)s\" "
+"style=\"color:#452912;\">darme de baja</a>."
+
+#: support/templates/support/email/bank_details.html:3
+#: support/templates/support/email/bank_details.txt:3
+msgid "our new association account is ready. Thank you for your patience!"
+msgstr ""
+"nuestra nueva cuenta de la asociación ya está lista. ¡Gracias por tu "
+"paciencia!"
+
+#: support/templates/support/email/bank_details.txt:9
+#: support/templates/support/email/receipt.txt:5
+#: support/templates/support/email/welcome.txt:14
+msgid "You can end your supporting membership at any time"
+msgstr "Puedes darte de baja cuando quieras"
+
+#: support/templates/support/email/cancel_link.html:3
+#: support/templates/support/email/cancel_link.txt:3
+msgid ""
+"here is the link to end your supporting membership. Only with the click on "
+"the page that opens does it end."
+msgstr ""
+"aquí tienes el enlace para darte de baja. Solo termina con el clic en la "
+"página que se abre."
+
+#: support/templates/support/email/cancel_link.html:5
+#: support/templates/support/email/cancel_link.txt:7
+msgid "If you didn't ask for it, ignore this email: nothing changes."
+msgstr "Si no lo pediste, ignora este email: no cambia nada."
+
+#: support/templates/support/email/cancelled.html:3
+#: support/templates/support/email/cancelled.txt:3
+msgid ""
+"your supporting membership ended on %(day)s. Thank you for carrying ecobasa!"
+msgstr ""
+"tu membresía de socio/a colaborador/a terminó el %(day)s. ¡Gracias por "
+"sostener ecobasa!"
+
+#: support/templates/support/email/confirm.html:3
+#: support/templates/support/email/confirm.txt:3
+msgid ""
+"You applied for a supporting membership of ecobasa. Please confirm it's you:"
+msgstr ""
+"Has solicitado hacerte socio/a colaborador/a de ecobasa. Confirma que eres "
+"tú:"
+
+#: support/templates/support/email/confirm.html:5
+#: support/templates/support/email/confirm.txt:7
+msgid ""
+"With that click you are admitted. If it wasn't you, ignore this email and we "
+"won't write again."
+msgstr ""
+"Con ese clic quedas admitida/o. Si no fuiste tú, ignora este email y no "
+"volveremos a escribir."
+
+#: support/templates/support/email/receipt.html:3
+#: support/templates/support/email/receipt.txt:3
+msgid ""
+"thank you for carrying ecobasa in %(year)s! Attached is your donation receipt"
+" for the %(total)s € you gave, for your tax return. It is in German, as the "
+"tax office reads it."
+msgstr ""
+"¡gracias por sostener ecobasa en %(year)s! Adjunto va tu certificado de "
+"donación por los %(total)s € que diste, para tu declaración de la renta. Está"
+" en alemán, como lo lee la Hacienda alemana."
+
+#: support/templates/support/email/welcome.html:3
+#: support/templates/support/email/welcome.txt:3
+msgid ""
+"thank you for carrying ecobasa! The board of %(association)s has admitted you"
+" as a supporting member."
+msgstr ""
+"¡gracias por sostener ecobasa! La junta directiva de %(association)s te ha "
+"admitido como socio/a colaborador/a."
+
+#: support/templates/support/email/welcome.html:4
+#: support/templates/support/email/welcome.txt:6
+msgid "Your member number: %(number)s"
+msgstr "Tu número de socio/a: %(number)s"
+
+#: support/templates/support/email/welcome.html:7
+#: support/templates/support/email/welcome.txt:11
+msgid "Warm wishes,"
+msgstr "Un abrazo,"
+
+#: support/templates/support/email/welcome.html:7
+#: support/templates/support/email/welcome.txt:12
+msgid "the board of %(association)s"
+msgstr "la junta directiva de %(association)s"
+
+#: support/templates/support/join.html:9
+msgid ""
+"Supporting members carry ecobasa with a regular contribution. That's the best"
+" support there is: it lets us plan ahead, and it costs the association "
+"nothing to manage. You have no duties, and you can end it at any time."
+msgstr ""
+"Los socios colaboradores sostienen ecobasa con una cuota regular. Es el mejor"
+" apoyo que hay: nos permite planificar y a la asociación no le cuesta nada "
+"gestionarlo. No tienes obligaciones y puedes darte de baja cuando quieras."
+
+#: support/templates/support/join.html:14
+msgid ""
+"This email is a supporting member already. To change your contribution, <a "
+"href=\"%(contact_url)s\">write to us</a>; to end it, <a "
+"href=\"%(cancel_url)s\">ask for the link</a>."
+msgstr ""
+"Este email ya es socio/a colaborador/a. Para cambiar tu cuota, <a "
+"href=\"%(contact_url)s\">escríbenos</a>; para darte de baja, <a "
+"href=\"%(cancel_url)s\">pide el enlace</a>."
+
+#: support/templates/support/join.html:25
+msgid "We'll write to %(email)s."
+msgstr "Te escribiremos a %(email)s."
+
+#: support/templates/support/join.html:36
+msgid "Your contribution"
+msgstr "Tu cuota"
+
+#: support/templates/support/join.html:58
+msgid ""
+"You set up a standing order with your bank, and change or stop it yourself "
+"whenever you like. We send you our account details by email. Our new "
+"association account is being opened right now: if it isn't ready yet, the "
+"details follow as soon as it is."
+msgstr ""
+"Configuras una transferencia periódica en tu banco y la cambias o cancelas tú"
+" cuando quieras. Te enviamos los datos de nuestra cuenta por email. Ahora "
+"mismo estamos abriendo la nueva cuenta de la asociación: si aún no está "
+"lista, los datos llegarán en cuanto lo esté."
+
+#: support/templates/support/join.html:60
+msgid ""
+"We collect your contribution from your account. We only start once our new "
+"account and our creditor identifier are ready, and tell you before the first "
+"collection."
+msgstr ""
+"Cobramos tu cuota de tu cuenta. Solo empezamos cuando nuestra nueva cuenta y "
+"nuestro identificador de acreedor estén listos, y te avisamos antes del "
+"primer cobro."
+
+#: support/templates/support/join.html:64
+msgid "SEPA direct debit mandate"
+msgstr "Mandato de domiciliación SEPA"
+
+#: support/templates/support/join.html:65
+msgid ""
+"I authorise %(association)s to collect payments from my account by direct "
+"debit. At the same time I instruct my bank to pay the direct debits drawn on "
+"my account by %(association)s. Note: I can ask for the amount debited to be "
+"refunded within eight weeks, starting from the date of the debit. The "
+"conditions agreed with my bank apply. The creditor identifier and the mandate"
+" reference will be sent to me before the first collection."
+msgstr ""
+"Autorizo a %(association)s a cobrar pagos de mi cuenta mediante "
+"domiciliación. Al mismo tiempo, ordeno a mi banco que atienda los adeudos que"
+" %(association)s cargue en mi cuenta. Nota: puedo pedir la devolución del "
+"importe cargado en un plazo de ocho semanas desde la fecha del cargo. Se "
+"aplican las condiciones acordadas con mi banco. El identificador de acreedor "
+"y la referencia del mandato me serán comunicados antes del primer cobro."
+
+#: support/templates/support/join.html:71 templates/_footer.html:6
+msgctxt "privacy policy link"
+msgid "Privacy"
+msgstr "Privacidad"
+
+#: support/templates/support/join.html:73
+msgid ""
+"%(association)s uses your name, address and email, and for a direct debit "
+"your bank details, only to manage your membership: your contributions and "
+"your donation receipts. Nobody else gets them, except our bank for direct "
+"debits. After your membership ends we keep them only as long as tax law "
+"requires. More in our <a href=\"%(privacy_url)s\" target=\"_blank\">privacy "
+"policy</a>."
+msgstr ""
+"%(association)s usa tu nombre, tu dirección y tu email, y con domiciliación "
+"tus datos bancarios, solo para gestionar tu membresía: tus cuotas y tus "
+"certificados de donación. Nadie más los recibe, salvo nuestro banco para las "
+"domiciliaciones. Cuando termina tu membresía, los guardamos solo el tiempo "
+"que exige la ley fiscal. Más en nuestra <a href=\"%(privacy_url)s\" "
+"target=\"_blank\">política de privacidad</a>."
+
+#: support/templates/support/join.html:79
+msgid ""
+"We send you an email to confirm your address. With the click in it, you are "
+"admitted."
+msgstr ""
+"Te enviamos un email para confirmar tu dirección. Con el clic en él quedas "
+"admitida/o."
+
+#: support/templates/support/join.html:85
+msgid ""
+"A supporting member already and want to end it? <a "
+"href=\"%(cancel_url)s\">End your supporting membership</a>."
+msgstr ""
+"¿Ya eres socio/a colaborador/a y quieres darte de baja? <a "
+"href=\"%(cancel_url)s\">Darte de baja</a>."
+
+#: support/templates/support/sent.html:10
+msgid ""
+"We sent an email to <strong>%(email)s</strong>. Open the link in it: with "
+"that click you are admitted as a supporting member. Nothing found? Have a "
+"look in your spam folder."
+msgstr ""
+"Hemos enviado un email a <strong>%(email)s</strong>. Abre el enlace: con ese "
+"clic quedas admitida/o como socio/a colaborador/a. ¿No lo encuentras? Mira en"
+" tu carpeta de spam."
+
+#: support/templates/support/welcome.html:4
+#: support/templates/support/welcome.html:8
+msgid "Welcome as a supporting member"
+msgstr "Bienvenida/o como socio/a colaborador/a"
+
+#: support/templates/support/welcome.html:11
+msgid "Your supporting membership has ended."
+msgstr "Tu membresía de socio/a colaborador/a ha terminado."
+
+#: support/templates/support/welcome.html:13
+msgid ""
+"Thank you, %(name)s! You are a supporting member of %(association)s now; the "
+"confirmation is on its way to you by email."
+msgstr ""
+"¡Gracias, %(name)s! Ya eres socio/a colaborador/a de %(association)s; la "
+"confirmación va de camino a tu email."
+
+
+
+
+#: support/templates/support/support.html
+#, python-format
+msgid "<strong>%(received)s €</strong> of %(total)s € received in %(year)s"
+msgstr "<strong>%(received)s €</strong> de %(total)s € recibidos en %(year)s"

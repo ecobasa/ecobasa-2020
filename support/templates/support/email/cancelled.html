@@ -1,0 +1,6 @@
+{% extends "support/email/_layout.html" %}{% load i18n %}
+{% block body %}
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% blocktrans with day=supporter.cancelled_at|date:"DATE_FORMAT" %}your supporting membership ended on {{ day }}. Thank you for carrying ecobasa!{% endblocktrans %}</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% if supporter.is_direct_debit %}{% trans "From now on we don't collect anything more from your account." %}{% else %}{% trans "Please remember to stop your standing order with your bank." %}{% endif %}</p>
+{% endblock %}
+{% block cancel %}{% endblock %}

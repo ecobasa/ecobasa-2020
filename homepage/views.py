@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta
 
+from django.conf import settings
 from django.contrib import messages
 from django.db.models import F
 from django.shortcuts import redirect, render
@@ -121,8 +122,11 @@ def search(request):
     return render(request, "homepage/search.html", {"q": q, "sections": found})
 
 
-def support(request):
-    return render(request, "homepage/support.html")
+def privacy(request):
+    return render(request, "homepage/privacy.html", {
+        "association": settings.ASSOCIATION_NAME, "address": settings.ASSOCIATION_ADDRESS,
+        "contact_email": settings.CONTACT_EMAIL,
+    })
 
 
 def contact(request):

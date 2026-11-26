@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+
+{% block head_title %}{% trans "End your supporting membership" %} — ecobasa{% endblock %}
+
+{% block content %}
+<div class="container-form">
+  <h1 class="text-2xl text-primary mb-2"><i class="fa-solid fa-door-open mr-2"></i>{% trans "End your supporting membership" %}</h1>
+  <p class="text-brown mb-6">{% trans "You can end your supporting membership at any time. Every email from us has the link for it; or we send it to you again." %}</p>
+  <form method="post" class="border rounded-xl bg-secondary p-4 sm:p-6 space-y-4">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<p class="field-error"><i class="fa-solid fa-circle-exclamation mr-1"></i>{{ error }}</p>{% endfor %}
+    {% include "support/_field.html" with field=form.email %}
+    {% bot_check %}
+    <div class="flex justify-between gap-3">
+      <a href="{% url 'support:support' %}" class="btn btn-lg btn-purple"><i class="fa-solid fa-ban mr-2"></i>{% trans "Cancel" %}</a>
+      <button type="submit" class="btn btn-lg"><i class="fa-solid fa-paper-plane mr-2"></i>{% trans "Send me the link" %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}
+
+{% trans "here is the link to end your supporting membership. Only with the click on the page that opens does it end." %}
+
+{% trans "End my supporting membership" %}: {{ cancel_url }}
+
+{% trans "If you didn't ask for it, ignore this email: nothing changes." %}
+
+--
+{{ association }} · ecobasa.org{% endautoescape %}
