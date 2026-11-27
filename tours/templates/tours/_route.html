@@ -40,7 +40,7 @@
 <ol class="route route-line list-none m-0 p-0">
   {% for item in route %}
     {% with stop=item.stop %}
-    <li class="m-0">
+    <li class="m-0" id="route-stop-{{ stop.pk }}">
       <div class="route-stop{% if not forloop.first %} border-t border-primary border-opacity-20{% endif %}">
         <div class="route-num">
           {% if route|length > 1 %}<span class="w-8 h-8 rounded-full bg-primary text-secondary font-bold flex items-center justify-center">{{ item.number }}</span>{% endif %}
@@ -127,13 +127,13 @@
             {% endwith %}{% endif %}
             {% if editing %}
               {% if not forloop.first %}
-                <form method="post" action="{% url 'tours:stop_move' tour.slug stop.pk 'up' %}">{% csrf_token %}<button type="submit" class="btn btn-purple text-xs" title="{% trans 'Move up' %}" aria-label="{% trans 'Move up' %}"><i class="fa fa-arrow-up"></i></button></form>
+                <form method="post" action="{% url 'tours:stop_move' tour.slug stop.pk 'up' %}" hx-post="{% url 'tours:stop_move' tour.slug stop.pk 'up' %}?km={{ km }}">{% csrf_token %}<button type="submit" class="btn btn-purple text-xs" title="{% trans 'Move up' %}" aria-label="{% trans 'Move up' %}"><i class="fa fa-arrow-up"></i></button></form>
               {% endif %}
               {% if not forloop.last %}
-                <form method="post" action="{% url 'tours:stop_move' tour.slug stop.pk 'down' %}">{% csrf_token %}<button type="submit" class="btn btn-purple text-xs" title="{% trans 'Move down' %}" aria-label="{% trans 'Move down' %}"><i class="fa fa-arrow-down"></i></button></form>
+                <form method="post" action="{% url 'tours:stop_move' tour.slug stop.pk 'down' %}" hx-post="{% url 'tours:stop_move' tour.slug stop.pk 'down' %}?km={{ km }}">{% csrf_token %}<button type="submit" class="btn btn-purple text-xs" title="{% trans 'Move down' %}" aria-label="{% trans 'Move down' %}"><i class="fa fa-arrow-down"></i></button></form>
               {% endif %}
-              <a href="{% url 'tours:stop_edit' tour.slug stop.pk %}" class="btn btn-purple text-xs" title="{% trans 'Change' %}" aria-label="{% trans 'Change' %}"><i class="fa fa-edit"></i></a>
-              <form method="post" action="{% url 'tours:stop_delete' tour.slug stop.pk %}" data-confirm="{% trans "Remove this stop?" as question %}{{ question }}">{% csrf_token %}<button type="submit" class="btn btn-red text-xs" title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"><i class="fa fa-trash"></i></button></form>
+              <a href="{% url 'tours:stop_edit' tour.slug stop.pk %}" hx-get="{% url 'tours:stop_edit' tour.slug stop.pk %}" hx-target="#stop-form" hx-select="#stop-form" hx-swap="outerHTML" class="btn btn-purple text-xs" title="{% trans 'Change' %}" aria-label="{% trans 'Change' %}"><i class="fa fa-edit"></i></a>
+              <form method="post" action="{% url 'tours:stop_delete' tour.slug stop.pk %}" hx-post="{% url 'tours:stop_delete' tour.slug stop.pk %}?km={{ km }}" data-confirm="{% trans "Remove this stop?" as question %}{{ question }}">{% csrf_token %}<button type="submit" class="btn btn-red text-xs" title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"><i class="fa fa-trash"></i></button></form>
             {% endif %}
           </div>
         {% endif %}

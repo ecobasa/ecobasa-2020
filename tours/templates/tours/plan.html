@@ -21,59 +21,77 @@
   <h1><i class="fa-solid fa-route mr-2 text-primary"></i>{% trans "Route" %}</h1>
   <p class="text-sm">{% trans "Add the stops in the order you travel. Days can come later: without them the tour is an idea." %} {% include "help/_link.html" with page="help:tours" anchor="plan" %}</p>
 
-  {# The route and the recommended communities and events; a click on one tells why #}
-  <div class="relative h-80 lg:h-[32rem] rounded-xl shadow overflow-hidden mb-6">
+  {# The route, the new stop as the form below has it, and the recommended communities and events: a click on the map puts the new stop there, dragging the route puts one in between, a click on a stop shows what can be done with it, another place's pin can be dragged elsewhere #}
+  <div id="planner-frame" class="relative h-80 lg:h-[32rem] rounded-xl shadow overflow-hidden mb-6">
     <div id="planner-map" class="absolute inset-0 bg-secondary bg-opacity-50"></div>
+    {# The map's filters, as on the communities' map: events or communities, the community's type, skills the tour wants to learn. They hide the pins that don't fit, not the stops #}
+    <div class="absolute top-2.5 left-2.5 z-10" x-data="plannerFilter" @change="tell()" @keydown.escape.window="open = false">
+      <button type="button" @click="open = !open" :class="count() ? 'ring-2 ring-offset-1 ring-primary' : ''"
+              class="btn h-12 px-3 flex items-center gap-1 text-sm" title="{% trans 'Filters' %}" aria-label="{% trans 'Filters' %}">
+        <i class="fa fa-sliders-h"></i><span x-show="count()" x-cloak x-text="count()" class="text-xs font-bold leading-none"></span>
+      </button>
+      <div x-show="open" x-cloak @click.away="open = false"
+           class="absolute left-0 top-full mt-2 w-64 max-h-60 overflow-y-auto bg-primary text-secondary rounded-lg shadow-xl border border-red p-4 space-y-4">
+        <div class="space-y-1">
+          <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" x-model="communities" class="form-checkbox light h-4 w-4 flex-shrink-0"> {% trans "Communities" %}</label>
+          <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" x-model="events" class="form-checkbox light h-4 w-4 flex-shrink-0"> {% trans "Events" %}</label>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-70 mb-2">{% trans "Type" %}</div>
+          <div class="space-y-1">
+            {% for value, label in community_types %}
+              <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" value="{{ value }}" x-model="types" class="form-checkbox light h-4 w-4 flex-shrink-0"> {{ label }}</label>
+            {% endfor %}
+          </div>
+        </div>
+        {% if learn_skills %}
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider opacity-70 mb-2">{% trans "What we want to learn" %}</div>
+            <div class="space-y-1">
+              {% for skill in learn_skills %}
+                <label class="flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" value="{{ skill.pk }}" x-model="skills" class="form-checkbox light h-4 w-4 flex-shrink-0"> {{ skill.get_name }}</label>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        <button type="button" x-show="count()" @click="clear()" class="text-xs underline opacity-70 hover:opacity-100">{% trans "Clear filters" %}</button>
+      </div>
+    </div>
+    <div class="planner-hint flex justify-center pointer-events-none">
+      <p class="m-0 px-2 py-1 rounded bg-secondary bg-opacity-80 text-xs text-center">{% trans "Click the map for a new stop, drag the route for one in between, click a stop to change it." %}</p>
+    </div>
   </div>
 
-  {# The stops: the route, what is recommended on the way, and adding one by hand #}
   <div class="space-y-6">
+    {# Right under the map, so the stop shows on it while it is filled in: a new one, or one being changed (swapped in by htmx in place of the new one's, and back) #}
+    <div id="stop-form">
+      {% if editing %}
+        <form method="post" action="{% url 'tours:stop_edit' tour.slug editing.pk %}" data-stop="{{ editing.pk }}"
+              class="border-2 border-purple rounded-xl bg-secondary p-6 space-y-4">
+          {% csrf_token %}
+          <h2 class="mt-0">{% blocktrans with number=editing.order|add:1 %}Stop {{ number }}{% endblocktrans %}: {{ editing.label }}</h2>
+          {% include "tours/_stop_fields.html" %}
+          <div class="flex justify-between gap-3 pt-2">
+            <a href="{% url 'tours:plan' tour.slug %}" hx-get="{% url 'tours:plan' tour.slug %}" hx-target="#stop-form" hx-select="#stop-form" hx-swap="outerHTML"
+               class="btn btn-lg btn-purple"><i class="fa fa-ban mr-2"></i>{% trans "Cancel" %}</a>
+            <button type="submit" class="btn btn-lg"><i class="fa fa-save mr-2"></i>{% trans "Save" %}</button>
+          </div>
+        </form>
+      {% else %}
+        <form method="post" action="{% url 'tours:plan' tour.slug %}" class="border rounded-xl bg-secondary p-6 space-y-4">
+          {% csrf_token %}
+          <h2 class="mt-0">{% trans "Add a stop" %}</h2>
+          {% include "tours/_stop_fields.html" %}
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="submit" class="btn btn-lg"><i class="fa fa-plus mr-2"></i>{% trans "Add stop" %}</button>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+
     {# Swapped as a whole by htmx: each request renders this page, htmx takes #planner out of it #}
     <div id="planner" class="space-y-6" hx-target="#planner" hx-select="#planner" hx-swap="outerHTML"
          hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-      {# The route (rows and their styles in _route.html, shared with the tour page) #}
-      <section class="border rounded-xl bg-secondary bg-opacity-60 p-6">
-        {% include "tours/_route.html" with editing=True %}
-        {% if route %}
-          <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
-            {% if tour.distance_km %}<p class="text-sm m-0">{% blocktrans with km=tour.distance_km %}Altogether about {{ km }} km.{% endblocktrans %}</p>{% endif %}
-            {% if route|length > 2 %}
-              <a href="{% url 'tours:plan' tour.slug %}?order=1&km={{ km }}" hx-get="{% url 'tours:plan' tour.slug %}?order=1&km={{ km }}"
-                 class="btn btn-purple text-sm"><i class="fa-solid fa-shuffle mr-1"></i>{% trans "Suggest an order" %}</a>
-            {% endif %}
-          </div>
-        {% else %}
-          <p class="italic m-0">{% trans "No stops yet." %}</p>
-        {% endif %}
-      </section>
-
-      {# "Suggest an order" #}
-      {% if order_asked %}
-        <section class="border-2 border-purple rounded-xl bg-secondary p-6">
-          {% if order %}
-            <h2 class="mt-0">{% trans "Suggest an order" %}</h2>
-            <ol class="text-sm space-y-1 mb-3">
-              {% for stop in order %}<li><i class="fa-solid {{ stop.icon }} mr-1 text-primary"></i>{{ stop.label }}{% if stop.arrive_on or stop.leave_on %} · {% include "tours/_stop_dates.html" %}{% endif %}</li>{% endfor %}
-            </ol>
-            <p class="text-sm">{% blocktrans with new=order_km old=current_km %}About {{ new }} km instead of {{ old }} km. Stops with days keep their order among each other.{% endblocktrans %}</p>
-            <div class="flex flex-wrap justify-between gap-3">
-              <a href="{% url 'tours:plan' tour.slug %}?km={{ km }}" hx-get="{% url 'tours:plan' tour.slug %}?km={{ km }}" class="btn btn-purple"><i class="fa-solid fa-ban mr-1"></i>{% trans "Cancel" %}</a>
-              <form method="post" action="{% url 'tours:plan_order' tour.slug %}">{% csrf_token %}
-                <button type="submit" class="btn"><i class="fa-solid fa-check mr-1"></i>{% trans "Use this order" %}</button>
-              </form>
-            </div>
-          {% else %}
-            <p class="m-0 text-sm">{% trans "We found no order with fewer kilometres. Stops with days keep their order among each other." %}</p>
-          {% endif %}
-        </section>
-      {% endif %}
-
-      {% if hints %}
-        <ul class="list-none m-0 p-0 text-sm space-y-1">
-          {% for hint in hints %}<li><i class="fa-regular fa-lightbulb mr-2 text-primary"></i>{{ hint }}</li>{% endfor %}
-        </ul>
-      {% endif %}
-
       {# Recommended on the way: rows with the route's columns (_route.html), so days and km line up with the stops #}
       <section id="recommended" class="border rounded-xl bg-secondary bg-opacity-60 p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -137,19 +155,55 @@
         {% endif %}
       </section>
 
+      {% if hints %}
+        <ul class="list-none m-0 p-0 text-sm space-y-1">
+          {% for hint in hints %}<li><i class="fa-regular fa-lightbulb mr-2 text-primary"></i>{{ hint }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+
+      {# "Suggest an order" #}
+      {% if order_asked %}
+        <section class="border-2 border-purple rounded-xl bg-secondary p-6">
+          {% if order %}
+            <h2 class="mt-0">{% trans "Suggest an order" %}</h2>
+            <ol class="text-sm space-y-1 mb-3">
+              {% for stop in order %}<li><i class="fa-solid {{ stop.icon }} mr-1 text-primary"></i>{{ stop.label }}{% if stop.arrive_on or stop.leave_on %} · {% include "tours/_stop_dates.html" %}{% endif %}</li>{% endfor %}
+            </ol>
+            <p class="text-sm">{% blocktrans with new=order_km old=current_km %}About {{ new }} km instead of {{ old }} km. Stops with days keep their order among each other.{% endblocktrans %}</p>
+            <div class="flex flex-wrap justify-between gap-3">
+              <a href="{% url 'tours:plan' tour.slug %}?km={{ km }}" hx-get="{% url 'tours:plan' tour.slug %}?km={{ km }}" class="btn btn-purple"><i class="fa-solid fa-ban mr-1"></i>{% trans "Cancel" %}</a>
+              <form method="post" action="{% url 'tours:plan_order' tour.slug %}">{% csrf_token %}
+                <button type="submit" class="btn"><i class="fa-solid fa-check mr-1"></i>{% trans "Use this order" %}</button>
+              </form>
+            </div>
+          {% else %}
+            <p class="m-0 text-sm">{% trans "We found no order with fewer kilometres. Stops with days keep their order among each other." %}</p>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      {# The route with what happened at its stops, at the bottom (rows and their styles in _route.html, shared with the tour page) #}
+      <section class="border rounded-xl bg-secondary bg-opacity-60 p-6">
+        {% include "tours/_route.html" with editing=True %}
+        {% if route %}
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
+            {% if tour.distance_km %}<p class="text-sm m-0">{% blocktrans with km=tour.distance_km %}Altogether about {{ km }} km.{% endblocktrans %}</p>{% endif %}
+            {% if route|length > 2 %}
+              <a href="{% url 'tours:plan' tour.slug %}?order=1&km={{ km }}" hx-get="{% url 'tours:plan' tour.slug %}?order=1&km={{ km }}"
+                 class="btn btn-purple text-sm"><i class="fa-solid fa-shuffle mr-1"></i>{% trans "Suggest an order" %}</a>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="italic m-0">{% trans "No stops yet." %}</p>
+        {% endif %}
+      </section>
+
       {# For the map, read again after each swap #}
       {{ geojson|json_script:"planner-route" }}
       {{ recommended_geojson|json_script:"planner-recommended" }}
     </div>
-
-    <form method="post" class="border rounded-xl bg-secondary p-6 space-y-4">
-      {% csrf_token %}
-      <h2 class="mt-0">{% trans "Add a stop" %}</h2>
-      {% include "tours/_stop_fields.html" %}
-      <div class="flex justify-end gap-3 pt-2">
-        <button type="submit" class="btn btn-lg"><i class="fa fa-plus mr-2"></i>{% trans "Add stop" %}</button>
-      </div>
-    </form>
+    {# Every community and gift-circle a stop could be at, faint on the map; read once #}
+    {{ candidates_geojson|json_script:"planner-candidates" }}
 
     {# Skills one can learn at the stops: a click adds one to what the tour wants to learn #}
     {% if learnable %}
@@ -187,13 +241,89 @@
 
 {% block javascript %}
 {{ block.super }}
+{# The stop form's: choosing the community (and one of its events) by name; another place comes from the map. Here, not in _stop_fields.html, as htmx swaps the form #}
+<script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
 <script>
-// The planner's map: the route, and the recommended communities and events as light
-// pins. Both are read again whenever htmx swaps the part under the map.
+document.addEventListener('alpine:init', () => {
+  // The map's filters: told to the map by a window event
+  Alpine.data('plannerFilter', () => ({
+    open: false, communities: true, events: true, types: [], skills: [],
+    count() { return !this.communities + !this.events + this.types.length + this.skills.length; },
+    tell() {
+      const detail = { communities: this.communities, events: this.events, types: [...this.types], skills: [...this.skills] };
+      window.dispatchEvent(new CustomEvent('planner-filter', { detail: detail }));
+    },
+    clear() {
+      Object.assign(this, { communities: true, events: true, types: [], skills: [] });
+      this.tell();
+    },
+  }));
+  Alpine.data('stopWhere', (where, communityName, position) => ({
+    where: where, query: communityName, results: [], position: position,
+    // The planner's map hears what is chosen here, and sets a place (and where it goes) itself
+    init() {
+      const tell = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail: detail }));
+      this.$watch('where', value => tell('stop-where', value));
+      this.$watch('position', value => tell('stop-position', value === '' ? null : Number(value)));
+    },
+    async search() {
+      const q = this.query.trim();
+      if (q.length < 2) { this.results = []; return; }
+      const response = await fetch('{% url "tours:api-hosts" %}?q=' + encodeURIComponent(q));
+      this.results = (await response.json()).results;
+    },
+    // A community chosen: its events to choose from
+    choose(res) {
+      document.getElementById('id_community').value = res.id;
+      this.query = res.name;
+      this.results = [];
+      window.dispatchEvent(new CustomEvent('stop-community', { detail: res.point }));
+      const select = document.getElementById('id_event');
+      select.length = 1;
+      res.events.forEach(event => {
+        select.add(new Option(event.title + ' (' + event.kind + ', ' + event.dates + ')', event.id));
+      });
+    },
+  }));
+});
+</script>
+<style>
+  /* The stop chosen on the map, in the route under it */
+  .route-selected { outline: 2px solid #80143b; outline-offset: 2px; border-radius: 0.5rem; }
+  /* The map's buttons all as far from its edge as the map style's and the filters' (top-2.5) */
+  #planner-frame .ol-zoom.ol-control { left: 0.625rem; bottom: 0.625rem; }
+  /* Full screen bottom right, the size of the zoom buttons, light */
+  .planner-fullscreen { top: auto; left: auto; right: 0.625rem; bottom: 0.625rem; }
+  .planner-fullscreen button {
+    background-color: rgba(252, 243, 229, 0.8);
+    width: 2.75rem; height: 2.75rem; font-size: 1.25rem; border-radius: 0.25rem;
+  }
+  .planner-fullscreen button:hover, .planner-fullscreen button:focus { background-color: rgba(252, 243, 229, 1); color: #da6137; }
+  /* The hint between the zoom and full screen buttons, as wide as its text */
+  .planner-hint { position: absolute; left: 4rem; right: 4rem; bottom: 0.625rem; }
+</style>
+<script>
+// The planner's map: the route, the recommended communities and events as light pins,
+// every other community and gift-circle fainter, and the stop as the form under it has it
+// (a new one or one being changed), with dashed lines from the stops it comes between. A
+// click on the map puts the stop there (a new one on the route: in between), so does
+// dragging the route; a click on a stop or a pin shows what can be done with it; another
+// place's pin can be dragged elsewhere. Route and pins are read again whenever htmx swaps
+// #planner, the form's state whenever it swaps #stop-form.
 document.addEventListener('DOMContentLoaded', function () {
   const base = EcoMap.buildBaseLayers();
   const map = new ol.Map({ target: 'planner-map', layers: base.all, view: new ol.View({ center: [1100000, 6600000], zoom: 4, maxZoom: 16 }) });
   base.setBaseLayer('ecobasa');
+  // The whole frame full screen, with the filters and the hint
+  const icon = function (name) {
+    const el = document.createElement('i');
+    el.className = 'fa-solid ' + name;
+    return el;
+  };
+  map.addControl(new ol.control.FullScreen({
+    source: 'planner-frame', className: 'planner-fullscreen', tipLabel: '{% trans "Full screen"|escapejs %}',
+    label: icon('fa-expand'), labelActive: icon('fa-compress'),
+  }));
   const menu = EcoMap.buildLayerToggle(map, 'planner-layer');
   menu.querySelectorAll('input').forEach(r => r.addEventListener('change', e => { if (e.target.checked) base.setBaseLayer(e.target.value); }));
   const read = id => JSON.parse(document.getElementById(id).textContent);
@@ -202,40 +332,298 @@ document.addEventListener('DOMContentLoaded', function () {
   const format = new ol.format.GeoJSON();
   const source = new ol.source.Vector();
   const pins = {};
-  map.addLayer(new ol.layer.Vector({
+  // What the filters let through (the plannerFilter above the map)
+  let filter = { communities: true, events: true, types: [], skills: [] };
+  const fits = function (feature) {
+    if (feature.get('is_event') ? !filter.events : !filter.communities) return false;
+    if (filter.types.length && !filter.types.includes(feature.get('type'))) return false;
+    return !filter.skills.length || (feature.get('skills') || []).some(skill => filter.skills.includes(String(skill)));
+  };
+  const recommended = new ol.layer.Vector({
     source: source, zIndex: 4,
     style: function (feature) {
+      if (!fits(feature)) return null;
       const key = feature.get('icon') + feature.get('color');
       if (!pins[key]) pins[key] = EcoMap.createLayeredIcon(feature.get('icon'), feature.get('color'));
-      return new ol.style.Style({ image: new ol.style.Icon({ img: pins[key], imgSize: [80, 80], anchor: [0.5, 0.85], scale: 0.5, opacity: 0.7 }) });
+      return new ol.style.Style({ image: new ol.style.Icon({ img: pins[key], imgSize: [80, 80], anchor: [0.5, 0.85], scale: 0.6, opacity: 0.9 }) });
     },
-  }));
-  const load = function () {
+  });
+  map.addLayer(recommended);
+  // The others, a little fainter, unless recommended or a stop already. Several at the
+  // same place (a community and its gift-circle) side by side
+  const candidates = new ol.source.Vector({
+    features: format.readFeatures(read('planner-candidates'), { dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857' }),
+  });
+  const addKey = add => add ? (add.event ? 'e' + add.event : 'c' + add.community) : '';
+  let shownKeys = new Set();
+  let shifts = new Map();
+  const isOther = feature => fits(feature) && !shownKeys.has(addKey(feature.get('add')));
+  const spread = function () {
+    const places = new Map();
+    candidates.getFeatures().filter(isOther).forEach(function (feature) {
+      const key = feature.getGeometry().getCoordinates().map(Math.round).join(',');
+      if (!places.has(key)) places.set(key, []);
+      places.get(key).push(feature);
+    });
+    shifts = new Map();
+    places.forEach(group => group.forEach((feature, i) => shifts.set(feature, (i - (group.length - 1) / 2) * 30)));
+  };
+  const others = new ol.layer.Vector({
+    source: candidates, zIndex: 3,
+    style: function (feature) {
+      if (!isOther(feature)) return null;
+      const key = feature.get('icon') + feature.get('color');
+      if (!pins[key]) pins[key] = EcoMap.createLayeredIcon(feature.get('icon'), feature.get('color'));
+      return new ol.style.Style({ image: new ol.style.Icon({
+        img: pins[key], imgSize: [80, 80], anchor: [0.5, 0.85], scale: 0.55, opacity: 0.75, displacement: [shifts.get(feature) || 0, 0],
+      }) });
+    },
+  });
+  map.addLayer(others);
+  window.addEventListener('planner-filter', function (e) {
+    filter = e.detail;
+    spread();
+    others.changed();
+    recommended.changed();
+  });
+
+  // The new stop: another place as the location picker's pin (on this map), a chosen
+  // community as a dashed ring, and the stop chosen on the map as a ring
+  // The form's fields looked up each time: htmx swaps the form
+  const geoInputs = {
+    get locationInput() { return document.getElementById('id_location'); },
+    get countryInput() { return document.getElementById('id_country'); },
+    get nameInput() { return document.getElementById('id_location_name'); },
+  };
+  const picker = window.stopPicker = EcoMap.initLocationPicker(Object.defineProperties({
+    map: map, clickToSet: false, setPointFn: 'setStopPoint', badge: 0xF3C5, zoom: 9,  // fa-location-dot
+  }, Object.getOwnPropertyDescriptors(geoInputs)));
+  // What the form has: where, at which place in the route (null: at the end), the chosen
+  // community's point, and the stop being changed (own)
+  const newStop = { where: 'community', position: null, community: null, own: null };
+  const sketch = new ol.source.Vector({ wrapX: false });  // drawn the short way, as the route
+  const sketchStyles = {
+    line: new ol.style.Style({ stroke: new ol.style.Stroke({ color: '#da6137', width: 3, lineDash: [8, 8] }) }),
+    point: new ol.style.Style({ image: new ol.style.Circle({ radius: 12, fill: new ol.style.Fill({ color: '#da613755' }), stroke: new ol.style.Stroke({ color: '#da6137', width: 3, lineDash: [4, 4] }) }) }),
+    selected: new ol.style.Style({ image: new ol.style.Circle({ radius: 24, stroke: new ol.style.Stroke({ color: '#80143b', width: 3 }) }) }),
+  };
+  map.addLayer(new ol.layer.Vector({ source: sketch, zIndex: 15, style: f => sketchStyles[f.get('kind')], updateWhileAnimating: true, updateWhileInteracting: true }));
+
+  // The stops on the map in their order; the ones before and after `at` (an index among all
+  // stops; null: after the last), leaving out `own`
+  const stopFeatures = () => routes.source.getFeatures().filter(f => f.get('kind') === 'stop').sort((a, b) => a.get('number') - b.get('number'));
+  const between = function (at, own) {
+    const stops = stopFeatures().filter(f => f !== own);
+    if (at === null) return [stops[stops.length - 1]];
+    return [stops.filter(f => f.get('number') - 1 < at).pop(), stops.find(f => f.get('number') - 1 >= at)];
+  };
+  const coordinate = f => f && f.getGeometry().getCoordinates();
+  const world = 2 * 20037508.342789244;
+  const near = (x, ref) => x + Math.round((ref - x) / world) * world;
+  const drawWay = function (point, at, own, kind) {
+    const [before, after] = between(at, own);
+    const coords = [coordinate(before), point, coordinate(after)].filter(Boolean);
+    // The short way, as the route goes (EcoMap.unwrapRoutes)
+    for (let i = 1; i < coords.length; i++) coords[i] = [near(coords[i][0], coords[i - 1][0]), coords[i][1]];
+    point = coords[before ? 1 : 0];
+    if (coords.length > 1) sketch.addFeature(new ol.Feature({ geometry: new ol.geom.LineString(coords), kind: 'line' }));
+    if (kind) sketch.addFeature(new ol.Feature({ geometry: new ol.geom.Point(point), kind: kind }));
+  };
+
+  let selected = null;  // the pk of the stop chosen on the map
+  const selectedFeature = () => selected && stopFeatures().find(f => f.get('stop') === selected);
+  const redraw = function () {
+    sketch.clear();
+    const chosen = selectedFeature();
+    if (chosen) sketch.addFeature(new ol.Feature({ geometry: new ol.geom.Point(coordinate(chosen)), kind: 'selected' }));
+    picker.vectorLayer.setVisible(newStop.where === 'place');
+    if (newStop.where === 'place') {
+      const geometry = picker.feature.getGeometry();
+      if (geometry) drawWay(geometry.getCoordinates(), newStop.position, newStop.own);
+    } else if (newStop.community) {
+      drawWay(newStop.community, newStop.position, newStop.own, 'point');
+    }
+  };
+  const markRow = function () {
+    document.querySelectorAll('.route-selected').forEach(el => el.classList.remove('route-selected'));
+    const row = selected && document.getElementById('route-stop-' + selected);
+    if (row) row.classList.add('route-selected');
+  };
+
+  // What the form tells (_stop_fields.html), and the pin of another place moved there
+  window.addEventListener('stop-where', e => { newStop.where = e.detail; redraw(); });
+  window.addEventListener('stop-position', function (e) {
+    if (newStop.own) return;
+    newStop.position = e.detail;
+    redraw();
+  });
+  window.addEventListener('stop-community', function (e) {
+    newStop.community = e.detail ? ol.proj.fromLonLat(e.detail) : null;
+    redraw();
+    if (newStop.community) map.getView().animate({ center: newStop.community, duration: 400 });
+  });
+  picker.feature.on('change', redraw);
+
+  const load = function (fit) {
     routes.setData(read('planner-route'));
     source.clear();
     source.addFeatures(format.readFeatures(read('planner-recommended'), { dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857' }));
+    shownKeys = new Set(source.getFeatures().map(f => addKey(f.get('add'))).concat(stopFeatures().map(f => addKey(f.get('at')))));
+    spread();
+    others.changed();
+    if (newStop.own) newStop.own = stopFeatures().find(f => f.get('stop') === newStop.own.get('stop')) || null;
+    if (selected && !selectedFeature()) selected = null;
+    redraw();
+    markRow();
+    if (!fit) return;
     const extent = ol.extent.createEmpty();
     ol.extent.extend(extent, routes.source.getExtent());
     ol.extent.extend(extent, source.getExtent());
     if (extent.every(isFinite)) map.getView().fit(extent, { padding: [40, 40, 40, 40], maxZoom: 10 });
   };
-  load();
+  load(true);
 
-  // A click on a recommended one: why, how far, and adding it
+  // The form as it came: a new stop, or one being changed, with its place on the map
+  let formEl = null;
+  const readForm = function () {
+    formEl = document.querySelector('#stop-form form');
+    const where = formEl.querySelector('input[name="where"]:checked');
+    const position = formEl.querySelector('input[name="position"]');
+    newStop.where = where ? where.value : 'community';
+    newStop.position = position && position.value !== '' ? Number(position.value) : null;
+    newStop.own = formEl.dataset.stop ? stopFeatures().find(f => f.get('stop') === Number(formEl.dataset.stop)) || null : null;
+    newStop.community = null;
+    if (newStop.own) {
+      newStop.position = newStop.own.get('number') - 1;
+      if (newStop.where === 'community') newStop.community = coordinate(newStop.own);
+      selected = newStop.own.get('stop');
+    }
+    const point = geoInputs.locationInput.value.match(/POINT\s*\(\s*([\d.\-]+)\s+([\d.\-]+)\s*\)/i);
+    if (point) picker.setPoint(parseFloat(point[1]), parseFloat(point[2]), { skipZoom: true });
+    else picker.feature.setGeometry(null);
+    redraw();
+    markRow();
+  };
+  readForm();
+  const editStop = pk => htmx.ajax('GET', stopUrl('{% url "tours:stop_edit" tour.slug 0 %}', pk), {
+    target: '#stop-form', select: '#stop-form', swap: 'outerHTML',
+  });
+
+  // Changes to the route: answered with the planner, which htmx swaps in
+  const csrf = '{{ csrf_token }}';
+  const stopUrl = (url, pk) => url.replace('/stops/0/', '/stops/' + pk + '/');
+  let showAdded = false;  // after adding one: open the new stop
+  let known = new Set();
+  const send = function (url, values, adding) {
+    showAdded = !!adding;
+    known = new Set(stopFeatures().map(f => f.get('stop')));
+    const km = document.querySelector('#recommended select[name="km"]');
+    return htmx.ajax('POST', url + '?km=' + (km ? km.value : ''), {
+      target: '#planner', select: '#planner', swap: 'outerHTML', values: values || {}, headers: { 'X-CSRFToken': csrf },
+    });
+  };
+
+  // The new stop at a point of the map, at `at` in the route (null: at the end)
+  // (a stop being changed keeps its place in the route)
+  const placeNewStop = async function (point, at) {
+    const [lon, lat] = ol.proj.toLonLat(point);
+    newStop.where = 'place';
+    if (!newStop.own) newStop.position = at;
+    picker.setPoint(lon, lat, { skipZoom: true });
+    window.dispatchEvent(new CustomEvent('stop-map-point', { detail: newStop.own ? {} : { position: at } }));
+    EcoMap.applyGeoToForm(await EcoMap.reverseGeocode(lon, lat), geoInputs);
+  };
+  // Where a stop put on the route line goes: after the stop where its leg starts
+  const positionOnLine = function (line, point) {
+    const coords = line.getGeometry().getCoordinates();
+    let leg = 0, best = Infinity;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const closest = new ol.geom.LineString([coords[i], coords[i + 1]]).getClosestPoint(point);
+      const d = Math.hypot(closest[0] - point[0], closest[1] - point[1]);
+      if (d < best) { best = d; leg = i; }
+    }
+    const next = stopFeatures()[leg + 1];
+    return next ? next.get('number') - 1 : null;
+  };
+  // A stop over a recommended pin over another one over the route line
+  const hitAt = function (pixel) {
+    const found = map.getFeaturesAtPixel(pixel, { hitTolerance: 5, layerFilter: l => l === routes.layer || l === recommended || l === others });
+    return ['stop', 'recommended', 'candidate', 'route'].map(kind => found.find(f => f.get('kind') === kind)).find(Boolean) || null;
+  };
+
+  // Dragging another place's pin elsewhere, or the route for a stop in between
+  let drag = null;
+  map.addInteraction(new ol.interaction.Pointer({
+    handleDownEvent: function (e) {
+      // The new stop's own pin is the location picker's to drag
+      if (map.getFeaturesAtPixel(e.pixel, { layerFilter: l => l === picker.vectorLayer }).length) return false;
+      const hit = hitAt(e.pixel);
+      if (hit && hit.get('kind') === 'stop' && hit.get('movable')) drag = { stop: hit, at: hit.get('number') - 1 };
+      else if (hit && hit.get('kind') === 'route') drag = { at: positionOnLine(hit, e.coordinate) };
+      else return false;
+      drag.pixel = e.pixel;
+      return true;
+    },
+    handleDragEvent: function (e) {
+      if (!drag.point && Math.hypot(e.pixel[0] - drag.pixel[0], e.pixel[1] - drag.pixel[1]) < 5) return;
+      drag.point = e.coordinate;
+      map.getTargetElement().style.cursor = 'grabbing';
+      popup.setPosition(undefined);
+      sketch.clear();
+      if (drag.stop) drag.stop.setGeometry(new ol.geom.Point(e.coordinate));
+      drawWay(e.coordinate, drag.at, drag.stop, drag.stop ? null : 'point');
+    },
+    handleUpEvent: function () {
+      const done = drag;
+      drag = null;
+      if (!done.point) return false;
+      if (done.stop) moveStop(done.stop, done.point);
+      else placeNewStop(done.point, done.at);
+      return false;
+    },
+  }));
+  const moveStop = async function (feature, point) {
+    const [lon, lat] = ol.proj.toLonLat(point);
+    const values = { lon: lon, lat: lat };
+    const geo = await EcoMap.reverseGeocode(lon, lat);
+    if (geo && geo.address) {
+      values.name = EcoMap.formatAddress(geo);
+      values.country = (geo.address.country_code || '').toUpperCase();
+    }
+    send(stopUrl('{% url "tours:stop_place" tour.slug 0 %}', feature.get('stop')), values);
+  };
+  map.on('pointermove', function (e) {
+    if (e.dragging || drag) return;
+    const hit = hitAt(e.pixel);
+    map.getTargetElement().style.cursor = !hit ? 'crosshair' : (hit.get('movable') || hit.get('kind') === 'route') ? 'grab' : 'pointer';
+  });
+
   const popupEl = document.createElement('div');
   const popup = new ol.Overlay({ element: popupEl, positioning: 'bottom-center', offset: [0, -22], autoPan: { animation: { duration: 250 } } });
   map.addOverlay(popup);
-  const csrf = '{{ csrf_token }}';
-  map.on('singleclick', function (e) {
-    const feature = map.forEachFeatureAtPixel(e.pixel, f => f, { hitTolerance: 5, layerFilter: l => l.getSource() === source });
-    if (!feature) { popup.setPosition(undefined); return; }
+  const closeButton = '<button type="button" class="map-popup-close" aria-label="{% trans "Close"|escapejs %}">&times;</button>';
+  const addButton = '<button type="button" data-add class="btn text-sm mt-2"><i class="fa fa-plus mr-1"></i>{% trans "Add"|escapejs %}</button>';
+  // With `add`: what its Add button posts. With `at` (where was clicked): in that world copy
+  // (the pins are repeated in them), so the map doesn't pan a whole world away
+  const showPopup = function (el, point, add, at) {
+    if (at) point = [near(point[0], at[0]), point[1]];
+    el.className = 'map-popup';
+    if (add) el.querySelector('[data-add]').addEventListener('click', function () {
+      popup.setPosition(undefined);
+      send('{% url "tours:plan_add" tour.slug %}', add, true);
+    });
+    el.querySelector('.map-popup-close').addEventListener('click', () => { popup.setPosition(undefined); selected = null; redraw(); markRow(); });
+    popupEl.replaceChildren(el);
+    popup.setPosition(point);
+  };
+
+  // A recommended one: why, how far, and adding it
+  const showRecommended = function (feature, at) {
     const props = feature.getProperties();
     const el = document.createElement('div');
-    el.className = 'map-popup';
-    el.innerHTML = '<button type="button" class="map-popup-close" aria-label="{% trans "Close"|escapejs %}">&times;</button>'
+    el.innerHTML = closeButton
       + '<h3 class="m-0 pr-6"><a class="hover:underline"></a></h3><div class="mt-1 text-sm"></div><div class="flex flex-wrap gap-1 mt-2"></div>'
-      + '<form method="post" action="{% url "tours:plan_add" tour.slug %}" class="mt-2"><button type="submit" class="btn text-sm"><i class="fa fa-plus mr-1"></i>{% trans "Add"|escapejs %}</button></form>';
-    el.querySelector('button').addEventListener('click', () => popup.setPosition(undefined));
+      + addButton;
     const link = el.querySelector('h3 a');
     link.href = props.link; link.textContent = props.name;
     el.querySelector('div').textContent = [props.community, props.place, props.extra_km !== null ? '+' + props.extra_km + ' km' : ''].filter(Boolean).join(' · ');
@@ -245,21 +633,108 @@ document.addEventListener('DOMContentLoaded', function () {
       pill.className = 'pill text-xs ' + (key === 'little_room' ? 'bg-red' : 'bg-green'); pill.textContent = text;
       pills.append(pill);
     });
-    const form = el.querySelector('form');
-    Object.entries(Object.assign({ csrfmiddlewaretoken: csrf }, props.add)).forEach(([name, value]) => {
-      const input = document.createElement('input');
-      input.type = 'hidden'; input.name = name; input.value = value;
-      form.append(input);
+    showPopup(el, props.geometry.getCoordinates(), props.add, at);
+  };
+
+  // Other communities and gift-circles (all of them at the click): adding one where it
+  // adds the fewest km
+  const showCandidates = function (features, at) {
+    const el = document.createElement('div');
+    el.innerHTML = closeButton;
+    features.forEach(function (feature, i) {
+      const props = feature.getProperties();
+      const entry = document.createElement('div');
+      entry.className = i ? 'mt-3 pt-3 border-t' : '';
+      entry.innerHTML = '<h3 class="m-0 pr-6"><a class="hover:underline"></a></h3><div class="mt-1 text-sm"></div>' + addButton;
+      const link = entry.querySelector('h3 a');
+      link.href = props.link; link.textContent = props.name;
+      entry.querySelector('div').textContent = props.place;
+      entry.querySelector('[data-add]').addEventListener('click', function () {
+        popup.setPosition(undefined);
+        send('{% url "tours:plan_add" tour.slug %}', props.add, true);
+      });
+      el.append(entry);
     });
-    popupEl.replaceChildren(el);
-    popup.setPosition(props.geometry.getCoordinates());
+    showPopup(el, features[0].getGeometry().getCoordinates(), null, at);
+  };
+
+  // A stop of the route: earlier or later, changing it, removing it
+  const showStop = function (feature) {
+    const props = feature.getProperties();
+    const stops = stopFeatures();
+    selected = props.stop;
+    redraw();
+    markRow();
+    const el = document.createElement('div');
+    el.innerHTML = closeButton
+      + '<h3 class="m-0 pr-6"><a class="hover:underline"></a></h3><div class="mt-1 text-sm"></div>'
+      + '<div class="flex flex-wrap gap-1 mt-2">'
+      + '<button type="button" data-move="up" class="btn btn-purple text-xs" title="{% trans "Move up"|escapejs %}" aria-label="{% trans "Move up"|escapejs %}"><i class="fa fa-arrow-up"></i></button>'
+      + '<button type="button" data-move="down" class="btn btn-purple text-xs" title="{% trans "Move down"|escapejs %}" aria-label="{% trans "Move down"|escapejs %}"><i class="fa fa-arrow-down"></i></button>'
+      + '<button type="button" data-edit class="btn btn-purple text-xs"><i class="fa fa-edit mr-1"></i>{% trans "Change"|escapejs %}</button>'
+      + '<button type="button" data-remove class="btn btn-red text-xs"><i class="fa fa-trash mr-1"></i>{% trans "Remove"|escapejs %}</button>'
+      + '</div>'
+      + (props.movable ? '<p class="mt-2 mb-0 text-xs">{% trans "Drag the pin to move this stop."|escapejs %}</p>' : '');
+    const title = el.querySelector('h3 a');
+    title.textContent = (stops.length > 1 ? props.number + '. ' : '') + props.name;
+    if (props.link) title.href = props.link; else title.removeAttribute('class');
+    const info = el.querySelector('div');
+    if (props.place && props.place !== props.name) info.append(props.place);
+    if (props.stop_dates) info.insertAdjacentHTML('beforeend', (info.textContent ? ' · ' : '') + props.stop_dates);
+    if (props.number === 1) el.querySelector('[data-move="up"]').remove();
+    if (props.number === props.stop_count) el.querySelector('[data-move="down"]').remove();
+    el.querySelectorAll('[data-move]').forEach(button => button.addEventListener('click', function () {
+      popup.setPosition(undefined);
+      send(stopUrl('{% url "tours:stop_move" tour.slug 0 "up" %}', props.stop).replace('/up/', '/' + button.dataset.move + '/'));
+    }));
+    el.querySelector('[data-edit]').addEventListener('click', function () {
+      popup.setPosition(undefined);
+      editStop(props.stop);
+    });
+    el.querySelector('[data-remove]').addEventListener('click', async function () {
+      if (!await ecobasaConfirm('{% trans "Remove this stop?"|escapejs %}')) return;
+      popup.setPosition(undefined);
+      send(stopUrl('{% url "tours:stop_delete" tour.slug 0 %}', props.stop));
+    });
+    showPopup(el, coordinate(feature));
+  };
+
+  map.on('singleclick', function (e) {
+    const hit = hitAt(e.pixel);
+    if (hit && hit.get('kind') === 'recommended') return showRecommended(hit, e.coordinate);
+    if (hit && hit.get('kind') === 'stop') return showStop(hit);
+    if (hit && hit.get('kind') === 'candidate') {
+      return showCandidates(map.getFeaturesAtPixel(e.pixel, { hitTolerance: 5, layerFilter: l => l === others }), e.coordinate);
+    }
+    // A first click beside an open popup only closes it
+    if (popup.getPosition()) {
+      popup.setPosition(undefined); selected = null; redraw(); markRow();
+      return;
+    }
+    placeNewStop(e.coordinate, hit ? positionOnLine(hit, e.coordinate) : null);
   });
 
-  document.body.addEventListener('htmx:afterSwap', function (e) {
+  document.body.addEventListener('htmx:afterSwap', function () {
     if (!document.getElementById('planner-route')) return;
     popup.setPosition(undefined);
-    load();
+    load(false);
+    // Just added: the new stop, with what can be done with it
+    if (showAdded) {
+      showAdded = false;
+      const added = stopFeatures().find(f => !known.has(f.get('stop')));
+      if (added) {
+        map.getView().animate({ center: coordinate(added), duration: 400 });
+        showStop(added);
+      }
+    }
+    // The form for a new stop or for changing one swapped in: on the map, and both in view
+    if (document.querySelector('#stop-form form') !== formEl) {
+      readForm();
+      document.getElementById('planner-map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
+  // A change that failed: the pins back where they are
+  document.body.addEventListener('htmx:responseError', () => load(false));
 });
 </script>
 {% endblock %}

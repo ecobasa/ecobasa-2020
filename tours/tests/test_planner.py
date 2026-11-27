@@ -14,6 +14,7 @@ from gift_economy.references.models import Reference
 from users.models import User
 
 from .. import recommend
+from ..geo import teaching
 from ..models import Stop
 from ..recommend import best_position, recommend_stops, suggest_order
 from .test_joining import person
@@ -83,6 +84,17 @@ def test_what_the_tour_wants_to_learn_moves_one_up(east, twins):
     skill_offer(twins[1], permaculture)
     assert names(east)[0] == "Zzz"
     assert "learn" in reason_keys(east, "Zzz")
+
+
+def test_the_map_knows_who_teaches_what_the_tour_wants_to_learn(east, twins, twin_events):
+    permaculture, yoga = get_or_create_skill("Permaculture")[0], get_or_create_skill("Yoga")[0]
+    east.learn_skills.add(permaculture)
+    skill_offer(twins[1], yoga)  # not wanted
+    skill_offer(None, permaculture, event=twin_events[0])
+    by_community, by_event = teaching(east)
+    # The event's offer counts for it and for its community
+    assert by_event == {twin_events[0].pk: {permaculture.pk}}
+    assert by_community == {twin_events[0].community_id: {permaculture.pk}}
 
 
 def test_a_need_the_travellers_can_cover_moves_one_up(east, twins, organiser):

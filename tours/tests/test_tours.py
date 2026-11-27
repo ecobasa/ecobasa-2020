@@ -160,6 +160,49 @@ def test_move_through_the_view(tour, farm, village, organiser):
     assert [s.pk for s in tour.ordered_stops()] == [b.pk, a.pk]
 
 
+def test_a_stop_put_on_the_route_goes_in_between(tour, farm, village, organiser):
+    a = add(tour, community=farm)
+    b = add(tour, community=village)
+    login(organiser).post(tour.url("plan"), {
+        "where": "place", "location": "POINT (13.4 51.7)", "location_name": "Meeting point", "position": 1,
+    })
+    stops = tour.ordered_stops()
+    assert [stops[0].pk, stops[1].name, stops[2].pk] == [a.pk, "Meeting point", b.pk]
+
+
+def test_another_place_is_dragged_elsewhere(tour, farm, organiser):
+    at_farm = add(tour, community=farm)
+    meeting = add(tour, name="Meeting point", location=Point(12.0, 51.0, srid=4326), country="DE")
+    client = login(organiser)
+    url = reverse("tours:stop_place", args=[tour.slug, meeting.pk])
+    client.post(url, {"lon": "14.5", "lat": "50.1", "name": "Market square", "country": "cz"}, HTTP_HX_REQUEST="true")
+    meeting.refresh_from_db()
+    assert (meeting.location.x, meeting.location.y, meeting.name, meeting.country) == (14.5, 50.1, "Market square", "CZ")
+    # A community's stop is where the community is
+    assert client.post(reverse("tours:stop_place", args=[tour.slug, at_farm.pk]), {"lon": "14", "lat": "50"}).status_code == 404
+
+
+def test_a_gift_circle_from_the_map_goes_where_it_adds_the_fewest_km(tour, farm, village, organiser, other):
+    add(tour, community=farm)
+    add(tour, community=village)
+    day = timezone.localdate() + timedelta(days=5)
+    circle = Event.objects.create(
+        kind=Event.KIND_GIFT_CIRCLE, title="Seed circle", host_user=other, starts_on=day, ends_on=day,
+        location=Point(13.40, 51.75, srid=4326), location_name="Gartenweg 3, 15848 Beeskow, Deutschland", country="DE",
+    )
+    login(organiser).post(reverse("tours:plan_add", args=[tour.slug]), {"event": circle.pk})
+    stop = tour.ordered_stops()[1]
+    assert (stop.event, stop.community, stop.arrive_on) == (circle, None, day)
+    # At its place as everyone sees it, not at the host's door
+    assert stop.location is not None and not stop.location.equals(circle.location)
+
+
+def test_a_stop_is_changed_on_the_planner(tour, farm, organiser):
+    stop = add(tour, community=farm)
+    html = login(organiser).get(reverse("tours:stop_edit", args=[tour.slug, stop.pk])).content.decode()
+    assert f'data-stop="{stop.pk}"' in html and 'id="planner-map"' in html
+
+
 # ── Who sees and edits what ─────────────────────────────────────────
 
 def test_a_draft_is_only_for_its_organiser(tour, organiser, other):

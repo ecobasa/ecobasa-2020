@@ -1,13 +1,14 @@
 {% load i18n %}
-{# A stop's fields, with their script below: a community (and maybe one of its events), found by name or place, or another place on the map; then the days #}
+{# A stop's fields on the planner: a community (and maybe one of its events), found by name or place, or another place, which the planner's map above shows and sets (and where in the route a new stop goes); then the days. Their script (stopWhere) is in plan.html, outside the form htmx swaps; the map hears of the choices by window events #}
 {% with chosen=form.chosen_community %}
-<div x-data="stopWhere('{{ form.where.value|default:'community' }}', {% if chosen %}'{{ chosen.name|escapejs }}'{% else %}''{% endif %})" class="space-y-4">
+<div x-data="stopWhere('{{ form.where.value|default:'community' }}', {% if chosen %}'{{ chosen.name|escapejs }}'{% else %}''{% endif %}, '{{ form.position.value|default_if_none:'' }}')" @stop-map-point.window="where = 'place'; if ($event.detail.position !== undefined) position = $event.detail.position === null ? '' : String($event.detail.position)"
+     class="space-y-4">
   {{ form.non_field_errors }}
   <fieldset class="form-group">
     <legend class="form-label">{{ form.where.label }}</legend>
     <div class="flex flex-wrap gap-6">
       {% for value, label in form.fields.where.choices %}
-        <label class="inline-flex items-center gap-2"><input type="radio" name="{{ form.where.html_name }}" value="{{ value }}" x-model="where" @change="shown()"> {{ label }}</label>
+        <label class="inline-flex items-center gap-2"><input type="radio" name="{{ form.where.html_name }}" value="{{ value }}" x-model="where"{% if value == form.where.value|default:'community' %} checked{% endif %}> {{ label }}</label>
       {% endfor %}
     </div>
   </fieldset>
@@ -40,8 +41,17 @@
 
   <div x-show="where === 'place'" x-cloak>
     <p class="text-xs">{% trans "A meeting point, a town, or a gathering that is not on ecobasa. Everyone sees this place as you enter it: choose a meeting point, not your home." %}</p>
-    {% include "maps/_location_picker.html" with map_id="stop-location-map" set_point_fn="setStopPoint" map_height="h-64" %}
+    {% trans "Or click the map above, or drag its pin." as map_hint %}
+    {% include "maps/_location_picker.html" with set_point_fn="setStopPoint" no_map=True map_hint=map_hint %}
   </div>
+
+  {% if form.position %}
+    <input type="hidden" name="{{ form.position.html_name }}" value="{{ form.position.value|default_if_none:'' }}" :value="position">
+    <p x-show="position !== ''" x-cloak class="text-sm m-0">
+      <i class="fa-solid fa-route mr-1 text-primary"></i>{% blocktrans %}Goes in as stop <span x-text="Number(position) + 1"></span> of the route.{% endblocktrans %}
+      <button type="button" @click="position = ''" class="underline ml-1">{% trans "At the end instead" %}</button>
+    </p>
+  {% endif %}
 
   {% if form.gift_circle %}
     <div class="form-group">
@@ -71,47 +81,3 @@
   </div>
 </div>
 {% endwith %}
-
-{# Choosing the community (and one of its events) by name, and another place on the map #}
-<script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
-<script>
-document.addEventListener('alpine:init', () => {
-  Alpine.data('stopWhere', (where, communityName) => ({
-    where: where, query: communityName, results: [],
-    async search() {
-      const q = this.query.trim();
-      if (q.length < 2) { this.results = []; return; }
-      const response = await fetch('{% url "tours:api-hosts" %}?q=' + encodeURIComponent(q));
-      this.results = (await response.json()).results;
-    },
-    // A community chosen: its events to choose from
-    choose(res) {
-      document.getElementById('{{ form.community.id_for_label }}').value = res.id;
-      this.query = res.name;
-      this.results = [];
-      const select = document.getElementById('{{ form.event.id_for_label }}');
-      select.length = 1;
-      res.events.forEach(event => {
-        select.add(new Option(event.title + ' (' + event.kind + ', ' + event.dates + ')', event.id));
-      });
-    },
-    // The map was hidden: let it take its size
-    shown() {
-      if (this.where === 'place') this.$nextTick(() => window.stopPicker && window.stopPicker.map.updateSize());
-    },
-  }));
-});
-document.addEventListener('DOMContentLoaded', () => {
-  const locationInput = document.getElementById('id_location');
-  window.stopPicker = EcoMap.initLocationPicker({
-    mapTarget: 'stop-location-map',
-    locationInput: locationInput,
-    countryInput: document.getElementById('id_country'),
-    nameInput: document.getElementById('id_location_name'),
-    groupName: 'stop-layer',
-    setPointFn: 'setStopPoint',
-    badge: 0xF3C5,  // fa-location-dot
-    existingWkt: locationInput ? locationInput.value : '',
-  });
-});
-</script>

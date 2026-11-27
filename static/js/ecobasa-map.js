@@ -78,7 +78,9 @@
     addRouteLayer(map, geojson, options) {
       options = options || {};
       const colors = { tour: '#da6137', ride: '#80143b', bicycle: '#4f5613' };
-      const source = new ol.source.Vector();
+      // Not repeated in the world copies: the routes are drawn the short way, also beyond
+      // 180° (unwrapRoutes), and repeating them cuts those parts off
+      const source = new ol.source.Vector({ wrapX: false });
       const format = new ol.format.GeoJSON();
       let lit = null;
       const pins = {};
@@ -225,14 +227,17 @@
         return styles;
       };
 
-      const layer = new ol.layer.Vector({ source: source, style: style, zIndex: 5 });
+      // Drawn again while panning and zooming, so no part of a route goes missing meanwhile
+      const layer = new ol.layer.Vector({ source: source, style: style, zIndex: 5, updateWhileAnimating: true, updateWhileInteracting: true });
       map.addLayer(layer);
 
       const setData = function (data) {
         source.clear();
-        source.addFeatures(format.readFeatures(data || { type: 'FeatureCollection', features: [] }, {
+        const features = format.readFeatures(data || { type: 'FeatureCollection', features: [] }, {
           dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857',
-        }));
+        });
+        EcoMap.unwrapRoutes(features);
+        source.addFeatures(features);
       };
       const highlight = function (slug) {
         if (lit === slug) return;
@@ -263,6 +268,28 @@
 
       setData(geojson);
       return { layer, source, setData, highlight, fit };
+    },
+
+    // Each route the short way, over the date line where that is shorter (California to
+    // Japan across the Pacific, not around the world): every point of the line no more
+    // than half a world from the one before, beyond 180° where needed, and the tour's
+    // stops moved to the world copy of their point of the line. The map shows the world
+    // again on both sides, so they are at the right place there.
+    unwrapRoutes(features) {
+      const world = 2 * 20037508.342789244;
+      const near = (x, ref) => x + Math.round((ref - x) / world) * world;
+      features.filter(f => f.get('kind') === 'route').forEach(function (route) {
+        const coords = route.getGeometry().getCoordinates();
+        for (let i = 1; i < coords.length; i++) coords[i][0] = near(coords[i][0], coords[i - 1][0]);
+        route.getGeometry().setCoordinates(coords);
+        const stops = features.filter(f => f.get('kind') === 'stop' && f.get('slug') === route.get('slug'))
+          .sort((a, b) => a.get('number') - b.get('number'));
+        stops.forEach(function (stop, i) {
+          if (!coords[i]) return;
+          const point = stop.getGeometry().getCoordinates();
+          stop.getGeometry().setCoordinates([near(point[0], coords[i][0]), point[1]]);
+        });
+      });
     },
 
     // ── Base tile layers ─────────────────────────────────────────────
@@ -403,21 +430,28 @@
 
       const vectorLayer = new ol.layer.Vector({
         source: vectorSource,
-        style: this.makeIconStyle(badge, pinColor)
+        style: this.makeIconStyle(badge, pinColor),
+        zIndex: 20
       });
 
-      const layers = this.buildBaseLayers();
-      const map = new ol.Map({
-        target: cfg.mapTarget,
-        layers: layers.all.concat([vectorLayer]),
-        view: new ol.View({ center: ol.proj.fromLonLat([0, 20]), zoom: 2, maxZoom: 18 })
-      });
-      layers.setBaseLayer('ecobasa');
-
-      const menu = this.buildLayerToggle(map, groupName, cfg.layerTrans);
-      menu.querySelectorAll('input').forEach(function (r) {
-        r.addEventListener('change', function (e) { if (e.target.checked) layers.setBaseLayer(e.target.value); });
-      });
+      // On a map of the page's own (cfg.map, e.g. the tour planner's), which has its base
+      // layers already; otherwise on one of its own in cfg.mapTarget
+      let map = cfg.map, layers = null;
+      if (map) {
+        map.addLayer(vectorLayer);
+      } else {
+        layers = this.buildBaseLayers();
+        map = new ol.Map({
+          target: cfg.mapTarget,
+          layers: layers.all.concat([vectorLayer]),
+          view: new ol.View({ center: ol.proj.fromLonLat([0, 20]), zoom: 2, maxZoom: 18 })
+        });
+        layers.setBaseLayer('ecobasa');
+        const menu = this.buildLayerToggle(map, groupName, cfg.layerTrans);
+        menu.querySelectorAll('input').forEach(function (r) {
+          r.addEventListener('change', function (e) { if (e.target.checked) layers.setBaseLayer(e.target.value); });
+        });
+      }
 
       const setPoint = function (lon, lat, opts) {
         opts = opts || {};
@@ -442,11 +476,14 @@
         };
       }
 
-      map.on('click', async function (evt) {
-        const lonlat = ol.proj.toLonLat(evt.coordinate);
-        setPoint(lonlat[0], lonlat[1], { skipZoom: true });
-        self.applyGeoToForm(await self.reverseGeocode(lonlat[0], lonlat[1]), cfg);
-      });
+      // A map that does more with a click (cfg.clickToSet false) calls setPoint itself
+      if (cfg.clickToSet !== false) {
+        map.on('click', async function (evt) {
+          const lonlat = ol.proj.toLonLat(evt.coordinate);
+          setPoint(lonlat[0], lonlat[1], { skipZoom: true });
+          self.applyGeoToForm(await self.reverseGeocode(lonlat[0], lonlat[1]), cfg);
+        });
+      }
 
       const modify = new ol.interaction.Modify({ source: vectorSource });
       modify.on('modifyend', async function () {

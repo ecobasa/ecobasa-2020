@@ -20,6 +20,7 @@ urlpatterns = [
     path("<slug:slug>/plan/stops/<int:pk>/edit/", views.stop_edit, name="stop_edit"),
     path("<slug:slug>/plan/stops/<int:pk>/move/<str:direction>/", views.stop_move, name="stop_move"),
     path("<slug:slug>/plan/stops/<int:pk>/delete/", views.stop_delete, name="stop_delete"),
+    path("<slug:slug>/plan/stops/<int:pk>/place/", views.stop_place, name="stop_place"),
     path("<slug:slug>/plan/add/", views.plan_add, name="plan_add"),
     path("<slug:slug>/plan/order/", views.plan_order, name="plan_order"),
     path("<slug:slug>/plan/learn/", views.learn_add, name="learn_add"),

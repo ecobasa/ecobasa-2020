@@ -138,6 +138,9 @@ class StopForm(forms.ModelForm):
     # A new stop: on to the gift-circle form (another place), or to asking its host with
     # the gift-circle in it (a community or one of its events)
     gift_circle = forms.BooleanField(label=_("Organise a gift-circle here"), required=False)
+    # A new stop: where in the route it goes (0 is the start), as the planner's map sets it
+    # when the route is dragged; without it, at the end
+    position = forms.IntegerField(required=False, min_value=0, widget=forms.HiddenInput)
 
     class Meta:
         model = Stop
@@ -175,6 +178,7 @@ class StopForm(forms.ModelForm):
         self.fields["event"].queryset = events
         if stop.pk:
             del self.fields["gift_circle"]
+            del self.fields["position"]
         _style(self.fields)
 
     def _chosen_community(self):

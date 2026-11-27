@@ -3,6 +3,7 @@ from collections import Counter
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.contrib.gis.geos import Point
 from django.core import signing
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -35,9 +36,13 @@ from .freshness import read_confirm_token
 from .forms import (
     DeliveryForm, HostForm, InviteForm, JoinForm, PlaceForm, RideForm, StopForm, TourForm, TourNeedFormSet, VehicleFormSet,
 )
-from .geo import MAX_TOURS, TourFilters, delivery_features, feature_collection, recommendation_features
+from .geo import (
+    MAX_TOURS, TourFilters, candidate_features, delivery_features, feature_collection, recommendation_features, teaching,
+)
 from .models import Delivery, Stop, Tour, Traveller, Vehicle, append_stop, insert_stop, move_stop, remove_stop, set_order
-from .recommend import AREA_CHOICES, DEFAULT_AREA_KM, hints, km_of, recommend_stops, suggest_order
+from .recommend import (
+    AREA_CHOICES, DEFAULT_AREA_KM, best_position, hints, km_of, recommend_stops, suggest_order,
+)
 from .timeline import timeline_by_stop
 
 _STOPS = ("stops__event__community", "stops__community__photos", "learn_skills", "vehicles__drivers")
@@ -467,13 +472,15 @@ def _planner(request, tour, show_order=False):
     stops = tour.ordered_stops()
     km = _area_km(request)
     recommendations = recommend_stops(tour, km)
+    teaches = teaching(tour)
     context = {
+        "teaches": teaches,
         "tour": tour, "route": _route(tour), "can_edit": True, "km": km, "area_choices": AREA_CHOICES,
         "recommendations": recommendations, "hints": hints(tour, stops),
         # Gifts that could travel along the route as it is now
         "pairs": _pairs(tour, request.user, stops), "next": tour.url("plan"),
         "geojson": feature_collection([tour], request.user),
-        "recommended_geojson": recommendation_features(recommendations, km),
+        "recommended_geojson": recommendation_features(recommendations, km, teaches),
     }
     if show_order:
         order = suggest_order(stops)
@@ -483,10 +490,16 @@ def _planner(request, tour, show_order=False):
     return context
 
 
-def _render_plan(request, tour, form, show_order=False):
-    """The planner page. htmx takes its #planner part out of it."""
+def _render_plan(request, tour, form, show_order=False, editing=None):
+    """The planner page, with the form for a new stop or for changing `editing`. htmx
+    takes its #planner or #stop-form part out of it."""
     context = _planner(request, tour, show_order=show_order)
-    return render(request, "tours/plan.html", {**context, "form": form, "learnable": _learnable(context["tour"])})
+    return render(request, "tours/plan.html", {
+        **context, "form": form, "editing": editing, "learnable": _learnable(context["tour"]),
+        "candidates_geojson": candidate_features(context["tour"], context["teaches"]),
+        # The map's filters
+        "community_types": Community.COMMUNITY_TYPE_CHOICES, "learn_skills": context["tour"].learn_skills.all(),
+    })
 
 
 def _is_htmx(request):
@@ -502,8 +515,12 @@ def plan(request, slug):
     if request.method == "POST" and form.is_valid():
         stop = form.save(commit=False)
         stop.tour = tour
+        position = form.cleaned_data.get("position")
         with transaction.atomic():
-            append_stop(stop)
+            if position is None:
+                append_stop(stop)
+            else:
+                insert_stop(stop, position)
             tour.touch()
         messages.success(request, _("The stop has been added."))
         if form.cleaned_data.get("gift_circle"):
@@ -591,12 +608,19 @@ def plan_add(request, slug):
     else:
         community = get_object_or_404(Community.objects.exclude(ambassador=None), pk=request.POST.get("community") or 0)
     stop = Stop(tour=tour, event=event, community=community)
+    if community is None:
+        # A gift-circle that is not at a community: at its place as everyone sees it
+        stop.name, stop.location = event.rough_place()
+        stop.country = event.country
     if event and event.ends_on:
         stop.arrive_on, stop.leave_on = event.starts_on or event.ends_on, event.ends_on
     try:
         position = int(request.POST.get("position", ""))
     except ValueError:
-        position = tour.stops.count()
+        # Where it adds the fewest km
+        points = [s.public_place()[1] for s in tour.ordered_stops()]
+        point = stop.public_place()[1]
+        position = best_position(points, point)[0] if point is not None else len(points)
     with transaction.atomic():
         insert_stop(stop, position)
         tour.touch()
@@ -636,7 +660,8 @@ def stop_edit(request, slug, pk):
             tour.touch()
         messages.success(request, _("The stop has been saved."))
         return redirect(tour.url("plan"))
-    return render(request, "tours/stop_form.html", {"tour": tour, "stop": stop, "form": form})
+    # On the planner, in place of the form for a new stop
+    return _render_plan(request, tour, form, editing=stop)
 
 
 @login_required
@@ -645,6 +670,8 @@ def stop_move(request, slug, pk, direction):
     tour = _editable(slug, request.user)
     move_stop(_stop(tour, pk), -1 if direction == "up" else 1)
     tour.touch()
+    if _is_htmx(request):
+        return _render_plan(request, tour, StopForm())
     return redirect(tour.url("plan"))
 
 
@@ -654,8 +681,35 @@ def stop_delete(request, slug, pk):
     tour = _editable(slug, request.user)
     remove_stop(_stop(tour, pk))
     tour.touch()
+    if _is_htmx(request):
+        return _render_plan(request, tour, StopForm())
     messages.success(request, _("The stop has been removed."))
     return redirect(tour.url("plan"))
+
+
+@login_required
+@require_POST
+def stop_place(request, slug, pk):
+    """Another place's stop dragged to a new point on the planner's map: there from now
+    on, with the name and country found for it (the old name if none was found)."""
+    tour = _editable(slug, request.user)
+    stop = _stop(tour, pk)
+    if stop.community_id or stop.event_id:
+        raise Http404
+    try:
+        lon, lat = float(request.POST["lon"]), float(request.POST["lat"])
+    except (KeyError, ValueError):
+        return HttpResponseBadRequest()
+    if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+        return HttpResponseBadRequest()
+    stop.location = Point(lon, lat, srid=4326)
+    stop.name = (request.POST.get("name") or "").strip()[:255] or stop.name
+    stop.country = (request.POST.get("country") or "").strip().upper()[:2] or stop.country
+    with transaction.atomic():
+        stop.save(update_fields=["location", "name", "country"])
+        tour.rebuild_route()
+        tour.touch()
+    return _render_plan(request, tour, StopForm())
 
 
 @login_required
@@ -729,13 +783,16 @@ def api_hosts(request):
             # Plain text: it goes into an option of the event select
             "dates": strip_tags(render_to_string("events/_event_dates.html", {"event": event})).strip(),
         })
-    return JsonResponse({"results": [
-        {
-            "id": community.pk, "name": community.name, "place": community.rough_place()[0] or "",
+    results = []
+    for community in communities:
+        place, point = community.rough_place()
+        results.append({
+            "id": community.pk, "name": community.name, "place": place or "",
             "icon": community.get_type_icon(), "events": events.get(community.pk, []),
-        }
-        for community in communities
-    ]})
+            # For the planner's map, to show where the new stop would be
+            "point": [point.x, point.y] if point else None,
+        })
+    return JsonResponse({"results": results})
 
 
 def api_suggest(request):

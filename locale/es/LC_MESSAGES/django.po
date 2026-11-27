@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:53+0100\n"
+"POT-Creation-Date: 2026-11-27 13:19+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: es\n"
@@ -373,16 +373,16 @@ msgstr ""
 "puedes añadir cada uno como evento en la página de tu comunidad, para que "
 "también aparezca en el mapa de eventos."
 
-#: communities/forms.py:203 tours/forms.py:344
+#: communities/forms.py:203 tours/forms.py:348
 msgid "Who"
 msgstr "Quién"
 
-#: communities/forms.py:204 tours/forms.py:345
+#: communities/forms.py:204 tours/forms.py:349
 msgid "Please choose someone."
 msgstr "Elige a alguien, por favor."
 
 #: communities/forms.py:207 gift_economy/gift_circles/forms.py:65
-#: tours/forms.py:348
+#: tours/forms.py:352
 msgid "A few words to them"
 msgstr "Unas palabras para esa persona"
 
@@ -449,7 +449,7 @@ msgstr "Ya vivo aquí"
 #: gift_economy/matches/templates/matches/email/match_response.html:41
 #: gift_economy/matches/templates/matches/email/match_response.txt:7
 #: homepage/contact.py:33 notifications/models.py:55
-#: templates/postman/write.html:77 tours/forms.py:444
+#: templates/postman/write.html:77 tours/forms.py:448
 #: users/templates/users/detail.html:69
 msgid "Message"
 msgstr "Mensaje"
@@ -667,7 +667,7 @@ msgid "Type of community"
 msgstr "Tipo de comunidad"
 
 #: communities/models.py:135 events/models.py:114
-#: gift_economy/gifts/filters.py:44 support/models.py:31 tours/forms.py:389
+#: gift_economy/gifts/filters.py:44 support/models.py:31 tours/forms.py:393
 #: tours/models.py:655 users/models.py:105 users/templates/users/detail.html:94
 msgid "Country"
 msgstr "País"
@@ -1010,7 +1010,7 @@ msgstr "%(actor)s ha solicitado una estancia en comunidad en %(title)s"
 #: gift_economy/gifts/models.py:536
 #: gift_economy/gifts/templates/gifts/listing_detail.html:176
 #: gift_economy/references/models.py:210 tours/models.py:636
-#: tours/templates/tours/_stop_fields.html:17
+#: tours/templates/tours/_stop_fields.html:18
 msgid "Community"
 msgstr "Comunidad"
 
@@ -1631,9 +1631,8 @@ msgstr "Imprimir la solicitud"
 #: support/templates/support/confirm.html:15 templates/base.html:45
 #: templates/postman/write.html:84 tours/templates/tours/_could_travel.html:54
 #: tours/templates/tours/ask_host.html:103 tours/templates/tours/invite.html:54
-#: tours/templates/tours/join.html:87 tours/templates/tours/plan.html:60
-#: tours/templates/tours/ride_form.html:43
-#: tours/templates/tours/stop_form.html:28
+#: tours/templates/tours/join.html:87 tours/templates/tours/plan.html:47
+#: tours/templates/tours/plan.html:145 tours/templates/tours/ride_form.html:43
 #: tours/templates/tours/tour_form.html:67
 #: users/templates/users/confirm_email.html:17
 #: users/templates/users/register.html:41 users/templates/users/update.html:95
@@ -1855,6 +1854,7 @@ msgstr "opcional"
 #: tours/templates/tours/_route.html:136
 #: tours/templates/tours/_timeline_entry.html:13
 #: tours/templates/tours/_vehicle_row.html:50
+#: tours/templates/tours/plan.html:565
 #: users/templates/pioneers/_filter_pills.html:8
 msgid "Remove"
 msgstr "Quitar"
@@ -2165,7 +2165,7 @@ msgstr "Siguiente"
 #: events/templates/events/event_list.html:287
 #: gift_economy/gifts/templates/gifts/listing_detail.html:47
 #: gift_economy/gifts/templates/gifts/search.html:502
-#: tours/templates/tours/plan.html:235
+#: tours/templates/tours/plan.html:507
 #: tours/templates/tours/tour_detail.html:29
 #: tours/templates/tours/tour_detail.html:360
 #: tours/templates/tours/tour_detail.html:395
@@ -2364,13 +2364,13 @@ msgstr "También se desea"
 #: events/templates/events/event_list.html:13 templates/postman/inbox.html:84
 #: tours/models.py:113 tours/models.py:881 tours/models.py:1004
 #: tours/templates/tours/_search_bar.html:49
-#: tours/templates/tours/tour_list.html:103 tours/views.py:1043
+#: tours/templates/tours/tour_list.html:103 tours/views.py:1096
 msgid "From"
 msgstr "Desde"
 
 #: communities/templates/communities/community_detail.html:467
 #: templates/postman/inbox.html:85 templates/postman/write.html:14
-#: tours/models.py:884 tours/models.py:1007 tours/views.py:1044
+#: tours/models.py:884 tours/models.py:1007 tours/views.py:1097
 msgid "To"
 msgstr "Hasta"
 
@@ -2472,7 +2472,7 @@ msgstr "¿Seguro?"
 #: gift_economy/gift_circles/templates/gift_circles/guest.html:28
 #: gift_economy/gifts/templates/gifts/listing_form.html:167
 #: support/templates/support/manage.html:27 tours/templates/tours/join.html:94
-#: tours/templates/tours/needs.html:75 tours/templates/tours/stop_form.html:29
+#: tours/templates/tours/needs.html:75 tours/templates/tours/plan.html:48
 #: tours/templates/tours/tour_form.html:68
 msgid "Save"
 msgstr "Guardar"
@@ -2745,7 +2745,7 @@ msgstr "Compromiso de trabajo hasta (horas por semana)"
 msgid "This community has no contact person."
 msgstr "Esta comunidad no tiene persona de contacto."
 
-#: communities/views.py:312 tours/views.py:1140
+#: communities/views.py:312 tours/views.py:1193
 #, python-format
 msgid "Your request has been sent to %(community)s!"
 msgstr "¡Tu solicitud se ha enviado a %(community)s!"
@@ -2808,7 +2808,7 @@ msgstr "%(name)s ya no es miembro."
 msgid "%(name)s is the ambassador now."
 msgstr "%(name)s es ahora embajador/a."
 
-#: communities/views.py:1043 tours/views.py:955
+#: communities/views.py:1043 tours/views.py:1008
 #, python-format
 msgid "Your invitation has been sent to %(name)s."
 msgstr "Tu invitación se ha enviado a %(name)s."
@@ -2955,11 +2955,11 @@ msgid ""
 msgstr ""
 "Elige una de las sugerencias, para que otros con lo mismo lo encuentren."
 
-#: events/forms.py:353 events/forms.py:428 tours/forms.py:441
+#: events/forms.py:353 events/forms.py:428 tours/forms.py:445
 msgid "Arrival"
 msgstr "Llegada"
 
-#: events/forms.py:354 events/forms.py:429 tours/forms.py:442
+#: events/forms.py:354 events/forms.py:429 tours/forms.py:446
 msgid "Departure"
 msgstr "Salida"
 
@@ -2974,7 +2974,7 @@ msgstr ""
 "cualquier otra cosa importante para ti."
 
 #: events/forms.py:402 events/forms.py:445 gift_economy/matches/views.py:463
-#: tours/forms.py:549
+#: tours/forms.py:553
 msgid "The stay can't end before it starts."
 msgstr "La estancia no puede terminar antes de empezar."
 
@@ -3483,7 +3483,7 @@ msgstr ""
 "Lo que la gente podría traer para compartir. Déjalo vacío si no hay comida "
 "compartida."
 
-#: events/models.py:112 tours/forms.py:137 tours/forms.py:387
+#: events/models.py:112 tours/forms.py:137 tours/forms.py:391
 #: tours/models.py:653
 msgid "Place"
 msgstr "Lugar"
@@ -3682,7 +3682,7 @@ msgid "Search events, skills, materials, places…"
 msgstr "Buscar eventos, habilidades, materiales, lugares…"
 
 #: events/templates/events/_search_bar.html:38
-#: tours/templates/tours/_search_bar.html:38 tours/templates/tours/plan.html:87
+#: tours/templates/tours/_search_bar.html:38 tours/templates/tours/plan.html:76
 msgid "Show"
 msgstr "Mostrar"
 
@@ -3970,7 +3970,7 @@ msgstr "Cómo se viene"
 msgid "What you provide"
 msgstr "Qué ofrecéis"
 
-#: events/templates/events/event_form.html:120 tours/forms.py:408
+#: events/templates/events/event_form.html:120 tours/forms.py:412
 msgid "Day"
 msgstr "Día"
 
@@ -5708,7 +5708,7 @@ msgid "With an email they get the results too."
 msgstr "Con un correo también reciben los resultados."
 
 #: gift_economy/gift_circles/templates/gift_circles/giftsheet.html:49
-#: tours/templates/tours/plan.html:120 tours/templates/tours/plan.html:237
+#: tours/templates/tours/plan.html:109 tours/templates/tours/plan.html:508
 msgid "Add"
 msgstr "Añadir"
 
@@ -5966,7 +5966,7 @@ msgid "In an hour: %(title)s"
 msgstr "Dentro de una hora: %(title)s"
 
 #: gift_economy/gift_circles/views.py:90 gift_economy/gift_circles/views.py:278
-#: tours/views.py:1171
+#: tours/views.py:1224
 msgid "Saved."
 msgstr "Guardado."
 
@@ -6272,7 +6272,7 @@ msgstr "ID aleatorio"
 msgid "Recognized as"
 msgstr "Reconocido como"
 
-#: gift_economy/gifts/models.py:415 tours/forms.py:617 tours/models.py:1156
+#: gift_economy/gifts/models.py:415 tours/forms.py:621 tours/models.py:1156
 #: tours/templates/tours/_could_travel.html:40
 msgid "How many / how much?"
 msgstr "¿Cuánto / cuántos?"
@@ -6810,7 +6810,7 @@ msgstr "Todavía no hay interés."
 #: gift_economy/gifts/templates/gifts/listing_detail.html:335
 #: tours/models.py:117 tours/templates/tours/ask_host.html:14
 #: tours/templates/tours/plan.html:4 tours/templates/tours/plan.html:19
-#: tours/templates/tours/plan.html:21 tours/templates/tours/stop_form.html:19
+#: tours/templates/tours/plan.html:21
 #: tours/templates/tours/tour_detail.html:101
 msgid "Route"
 msgstr "Ruta"
@@ -8311,7 +8311,7 @@ msgstr "Respuesta enviada."
 msgid "Please write a few words why, they were counting on you."
 msgstr "Escribe unas palabras para decir por qué, contaban contigo."
 
-#: gift_economy/matches/views.py:446 tours/views.py:1336
+#: gift_economy/matches/views.py:446 tours/views.py:1389
 msgid "Your request has been withdrawn."
 msgstr "Tu solicitud se ha retirado."
 
@@ -9614,7 +9614,6 @@ msgstr "Cómo funciona ecobasa y cómo usarlo."
 #: tours/templates/tours/invite.html:10 tours/templates/tours/join.html:10
 #: tours/templates/tours/mine.html:67 tours/templates/tours/needs.html:10
 #: tours/templates/tours/plan.html:15 tours/templates/tours/ride_form.html:13
-#: tours/templates/tours/stop_form.html:15
 #: tours/templates/tours/tour_detail.html:4
 #: tours/templates/tours/tour_detail.html:38
 #: tours/templates/tours/tour_form.html:11
@@ -13036,12 +13035,12 @@ msgstr "Ciudad, país…"
 msgid "Use my current location"
 msgstr "Usar mi ubicación actual"
 
-#: templates/maps/_location_picker.html:43
+#: templates/maps/_location_picker.html:46
 msgid "Click the map or drag the pin to set your exact location."
 msgstr ""
 "Haz clic en el mapa o arrastra el marcador para fijar tu ubicación exacta."
 
-#: templates/maps/_location_picker.html:48
+#: templates/maps/_location_picker.html:52
 msgid "Auto-filled from map — you can also set it manually."
 msgstr "Rellenado desde el mapa: también puedes escribirlo tú."
 
@@ -13232,113 +13231,113 @@ msgstr "No, una estancia en la comunidad"
 msgid "Organise a gift-circle here"
 msgstr "Organizar un círculo de regalos aquí"
 
-#: tours/forms.py:159
+#: tours/forms.py:162
 msgid "Going on from here by"
 msgstr "Desde aquí seguimos en"
 
-#: tours/forms.py:160
+#: tours/forms.py:163
 msgid "As the tour travels"
 msgstr "Como viaja el tour"
 
-#: tours/forms.py:161
+#: tours/forms.py:164
 msgid "e.g. help with the harvest, a yoga week"
 msgstr "p. ej. ayudar con la cosecha, una semana de yoga"
 
-#: tours/forms.py:194
+#: tours/forms.py:198
 msgid "Please choose a community."
 msgstr "Elige una comunidad."
 
-#: tours/forms.py:197
+#: tours/forms.py:201
 msgid "Please choose one of this community's events."
 msgstr "Elige uno de los eventos de esta comunidad."
 
-#: tours/forms.py:201 tours/forms.py:400
+#: tours/forms.py:205 tours/forms.py:404
 msgid "Please choose the place on the map."
 msgstr "Elige el lugar en el mapa."
 
-#: tours/forms.py:204
+#: tours/forms.py:208
 msgid "You can't leave before you arrive."
 msgstr "No puedes irte antes de llegar."
 
-#: tours/forms.py:227
+#: tours/forms.py:231
 msgid "A few words to the organisers"
 msgstr "Unas palabras a quienes organizan"
 
-#: tours/forms.py:228
+#: tours/forms.py:232
 msgid "Who you are, why you'd like to come along, what you could bring."
 msgstr "Quién eres, por qué te gustaría venir, qué podrías aportar."
 
-#: tours/forms.py:308
+#: tours/forms.py:312
 msgid "Get on at"
 msgstr "Subir en"
 
-#: tours/forms.py:309
+#: tours/forms.py:313
 msgid "Get off at"
 msgstr "Bajar en"
 
-#: tours/forms.py:319
+#: tours/forms.py:323
 msgid "At least one."
 msgstr "Al menos una persona."
 
-#: tours/forms.py:327
+#: tours/forms.py:331
 msgid "Choose a stop after the one you get on at."
 msgstr "Elige una parada después de la que subes."
 
-#: tours/forms.py:334
+#: tours/forms.py:338
 #, python-format
 msgid "There is no room for that many on this stretch: %(free)s free."
 msgstr "No hay sitio para tantas personas en este tramo: %(free)s libres."
 
-#: tours/forms.py:349
+#: tours/forms.py:353
 msgid "Why you'd like them to come along."
 msgstr "Por qué te gustaría que viniera."
 
-#: tours/forms.py:361
+#: tours/forms.py:365
 msgid "How many are they?"
 msgstr "¿Cuántas personas son?"
 
-#: tours/forms.py:362
+#: tours/forms.py:366
 msgid "They and whoever comes with them, children too."
 msgstr "Esa persona y quien venga con ella, también niños."
 
-#: tours/forms.py:374
+#: tours/forms.py:378
 msgid "They are on this tour already, or have been asked."
 msgstr "Esa persona ya está en el tour o ya se le ha preguntado."
 
-#: tours/forms.py:410 tours/models.py:658
+#: tours/forms.py:414 tours/models.py:658
 msgid "Setting off at"
 msgstr "Salida a las"
 
-#: tours/forms.py:412 tours/models.py:95
+#: tours/forms.py:416 tours/models.py:95
 #: tours/templates/tours/_search_bar.html:59
 msgid "How we travel"
 msgstr "Cómo viajamos"
 
-#: tours/forms.py:413
+#: tours/forms.py:417
 msgid "Free seats"
 msgstr "Plazas libres"
 
-#: tours/forms.py:415
+#: tours/forms.py:419
 msgid "Room for things"
 msgstr "Espacio para cosas"
 
-#: tours/forms.py:416
+#: tours/forms.py:420
 msgid "e.g. a full boot, a roof rack"
 msgstr "p. ej. un maletero entero, una baca"
 
-#: tours/forms.py:419
+#: tours/forms.py:423
 msgid "A few words"
 msgstr "Unas palabras"
 
-#: tours/forms.py:420
+#: tours/forms.py:424
 msgid "Where you can pick people up on the way, how you share costs."
 msgstr "Dónde puedes recoger a gente por el camino, cómo compartís los gastos."
 
-#: tours/forms.py:438
+#: tours/forms.py:442
 msgid "What we would like to learn here"
 msgstr "Lo que nos gustaría aprender aquí"
 
-#: tours/forms.py:445
+#: tours/forms.py:449
 msgid ""
 "Who you are as a group, what you would like to do and learn there, what you "
 "bring, and what you need: food (diet, allergies), where you would sleep."
@@ -13346,35 +13345,35 @@ msgstr ""
 "Quiénes sois como grupo, qué os gustaría hacer y aprender allí, qué traéis y "
 "qué necesitáis: comida (dieta, alergias), dónde dormiríais."
 
-#: tours/forms.py:449
+#: tours/forms.py:453
 msgid "We'd like to organise a gift-circle with you"
 msgstr "Nos gustaría organizar un círculo de regalos con vosotros"
 
-#: tours/forms.py:575
+#: tours/forms.py:579
 msgid "e.g. blue van"
 msgstr "p. ej. furgoneta azul"
 
-#: tours/forms.py:576
+#: tours/forms.py:580
 msgid "e.g. roof rack, about 1 m³; bench seats, a bed for two in the back"
 msgstr "p. ej. baca, aprox. 1 m³; asientos de banco, una cama para dos atrás"
 
-#: tours/forms.py:584 tours/templates/tours/tour_detail.html:322
+#: tours/forms.py:588 tours/templates/tours/tour_detail.html:322
 msgid "the start"
 msgstr "el principio"
 
-#: tours/forms.py:585 tours/templates/tours/tour_detail.html:322
+#: tours/forms.py:589 tours/templates/tours/tour_detail.html:322
 msgid "the end"
 msgstr "el final"
 
-#: tours/forms.py:594
+#: tours/forms.py:598
 msgid "Choose a stop after the first one."
 msgstr "Elige una parada después de la primera."
 
-#: tours/forms.py:618
+#: tours/forms.py:622
 msgid "To the giver"
 msgstr "A quien lo regala"
 
-#: tours/forms.py:619
+#: tours/forms.py:623
 msgid "To the receiver"
 msgstr "A quien lo recibe"
 
@@ -13648,7 +13647,7 @@ msgid "%(actor)s invited you to travel along: %(title)s"
 msgstr "%(actor)s te invitó a viajar: %(title)s"
 
 #: tours/models.py:939 tours/templates/tours/_match_summary.html:6
-#: tours/views.py:857
+#: tours/views.py:910
 msgid "the whole route"
 msgstr "toda la ruta"
 
@@ -13974,19 +13973,19 @@ msgstr "App de mapas de este móvil"
 msgid "(approximate place until the host has agreed)"
 msgstr "(lugar aproximado hasta que quienes acogen acepten)"
 
-#: tours/templates/tours/_route.html:130
+#: tours/templates/tours/_route.html:130 tours/templates/tours/plan.html:562
 msgid "Move up"
 msgstr "Subir"
 
-#: tours/templates/tours/_route.html:133
+#: tours/templates/tours/_route.html:133 tours/templates/tours/plan.html:563
 msgid "Move down"
 msgstr "Bajar"
 
-#: tours/templates/tours/_route.html:135
+#: tours/templates/tours/_route.html:135 tours/templates/tours/plan.html:564
 msgid "Change"
 msgstr "Cambiar"
 
-#: tours/templates/tours/_route.html:136
+#: tours/templates/tours/_route.html:136 tours/templates/tours/plan.html:585
 msgid "Remove this stop?"
 msgstr "¿Quitar esta parada?"
 
@@ -14026,19 +14025,19 @@ msgstr "salida a las %(time)s"
 msgid "give or take a few days"
 msgstr "unos días más o menos"
 
-#: tours/templates/tours/_stop_fields.html:20
+#: tours/templates/tours/_stop_fields.html:21
 msgid "Name or place of the community…"
 msgstr "Nombre o lugar de la comunidad…"
 
-#: tours/templates/tours/_stop_fields.html:27
+#: tours/templates/tours/_stop_fields.html:28
 msgid "events"
 msgstr "eventos"
 
-#: tours/templates/tours/_stop_fields.html:36
+#: tours/templates/tours/_stop_fields.html:37
 msgid "Its current projects and community events."
 msgstr "Sus proyectos y eventos comunitarios actuales."
 
-#: tours/templates/tours/_stop_fields.html:42
+#: tours/templates/tours/_stop_fields.html:43
 msgid ""
 "A meeting point, a town, or a gathering that is not on ecobasa. Everyone "
 "sees this place as you enter it: choose a meeting point, not your home."
@@ -14047,12 +14046,26 @@ msgstr ""
 "Todos ven este lugar tal como lo introduces: elige un punto de encuentro, no "
 "tu casa."
 
-#: tours/templates/tours/_stop_fields.html:50
+#: tours/templates/tours/_stop_fields.html:44
+msgid "Or click the map above, or drag its pin."
+msgstr "O haz clic en el mapa de arriba, o arrastra su chincheta."
+
+#: tours/templates/tours/_stop_fields.html:51
+msgid ""
+"Goes in as stop <span x-text=\"Number(position) + 1\"></span> of the route."
+msgstr ""
+"Entra como parada <span x-text=\"Number(position) + 1\"></span> de la ruta."
+
+#: tours/templates/tours/_stop_fields.html:52
+msgid "At the end instead"
+msgstr "Mejor al final"
+
+#: tours/templates/tours/_stop_fields.html:60
 #: tours/templates/tours/ask_host.html:91
 msgid "Once they agree to your visit, you can organise it on the route."
 msgstr "En cuanto acepten vuestra visita, podéis organizarlo en la ruta."
 
-#: tours/templates/tours/_stop_fields.html:62
+#: tours/templates/tours/_stop_fields.html:72
 msgid "Hosts usually gain from help after about a week."
 msgstr ""
 "Normalmente la ayuda les sirve a quienes acogen después de una semana más o "
@@ -14121,7 +14134,7 @@ msgstr "Borrador"
 msgid "Not in the list"
 msgstr "No está en la lista"
 
-#: tours/templates/tours/_tour_card.html:20 tours/templates/tours/plan.html:82
+#: tours/templates/tours/_tour_card.html:20 tours/templates/tours/plan.html:71
 msgid "Distance"
 msgstr "Distancia"
 
@@ -14255,7 +14268,7 @@ msgid "We bring"
 msgstr "Traemos"
 
 #: tours/templates/tours/deliveries.html:37
-#: tours/templates/tours/deliveries.html:42 tours/templates/tours/plan.html:135
+#: tours/templates/tours/deliveries.html:42 tours/templates/tours/plan.html:124
 #: tours/templates/tours/tour_detail.html:158
 msgid "Could travel with you"
 msgstr "Podría viajar con vosotros"
@@ -14319,7 +14332,7 @@ msgstr ""
 "regalo aparece aquí en la parada donde lo recoges y en la que lo entregas."
 
 #: tours/templates/tours/deliveries.html:122
-#: tours/templates/tours/needs.html:74 tours/templates/tours/plan.html:177
+#: tours/templates/tours/needs.html:74 tours/templates/tours/plan.html:202
 msgid "Back to tour"
 msgstr "Volver al tour"
 
@@ -14401,7 +14414,7 @@ msgstr "Ofrecer un viaje compartido"
 msgid "Vehicles and needs"
 msgstr "Vehículos y necesidades"
 
-#: tours/templates/tours/mine.html:38 tours/templates/tours/plan.html:180
+#: tours/templates/tours/mine.html:38 tours/templates/tours/plan.html:205
 #: tours/templates/tours/tour_detail.html:47
 msgid "Publish"
 msgstr "Publicar"
@@ -14455,7 +14468,7 @@ msgstr ""
 msgid "Add to what we look for"
 msgstr "Añadir a lo que buscamos"
 
-#: tours/templates/tours/needs.html:35 tours/templates/tours/plan.html:170
+#: tours/templates/tours/needs.html:35 tours/templates/tours/plan.html:195
 msgid "Add all"
 msgstr "Añadir todas"
 
@@ -14498,20 +14511,53 @@ msgstr ""
 "Añade las paradas en el orden en que viajas. Los días pueden venir después: "
 "sin ellos, el tour es una idea."
 
-#: tours/templates/tours/plan.html:39
-#, python-format
-msgid "Altogether about %(km)s km."
-msgstr "En total, unos %(km)s km."
+#: tours/templates/tours/plan.html:31
+msgid ""
+"Click the map for a new stop, drag the route for one in between, click a "
+"stop to change it."
+msgstr ""
+"Haz clic en el mapa para una nueva parada, arrastra la ruta para una "
+"intermedia, haz clic en una parada para cambiarla."
 
-#: tours/templates/tours/plan.html:42 tours/templates/tours/plan.html:54
+#: tours/templates/tours/plan.html:43
+#, python-format
+msgid "Stop %(number)s"
+msgstr "Parada %(number)s"
+
+#: tours/templates/tours/plan.html:54
+msgid "Add a stop"
+msgstr "Añadir una parada"
+
+#: tours/templates/tours/plan.html:57
+msgid "Add stop"
+msgstr "Añadir parada"
+
+#: tours/templates/tours/plan.html:69
+msgid "Recommended on the way"
+msgstr "Recomendado de camino"
+
+#: tours/templates/tours/plan.html:73
+#, python-format
+msgid "within %(km)s km of the route"
+msgstr "a menos de %(km)s km de la ruta"
+
+#: tours/templates/tours/plan.html:117
+msgid "Nothing found here yet. Try a wider area."
+msgstr "Aún no hay nada por aquí. Prueba con una zona más amplia."
+
+#: tours/templates/tours/plan.html:119
+msgid ""
+"Add a first stop, or choose countries in the tour's basics, to see "
+"communities and events worth a visit."
+msgstr ""
+"Añade una primera parada o elige países en los datos básicos del tour para "
+"ver comunidades y eventos que vale la pena visitar."
+
+#: tours/templates/tours/plan.html:139 tours/templates/tours/plan.html:164
 msgid "Suggest an order"
 msgstr "Sugerir un orden"
 
-#: tours/templates/tours/plan.html:46
-msgid "No stops yet."
-msgstr "Aún no hay paradas."
-
-#: tours/templates/tours/plan.html:58
+#: tours/templates/tours/plan.html:143
 #, python-format
 msgid ""
 "About %(new)s km instead of %(old)s km. Stops with days keep their order "
@@ -14520,11 +14566,11 @@ msgstr ""
 "Unos %(new)s km en vez de %(old)s km. Las paradas con días mantienen su "
 "orden entre ellas."
 
-#: tours/templates/tours/plan.html:62
+#: tours/templates/tours/plan.html:147
 msgid "Use this order"
 msgstr "Usar este orden"
 
-#: tours/templates/tours/plan.html:66
+#: tours/templates/tours/plan.html:151
 msgid ""
 "We found no order with fewer kilometres. Stops with days keep their order "
 "among each other."
@@ -14532,47 +14578,31 @@ msgstr ""
 "No encontramos ningún orden con menos kilómetros. Las paradas con días "
 "mantienen su orden entre ellas."
 
-#: tours/templates/tours/plan.html:80
-msgid "Recommended on the way"
-msgstr "Recomendado de camino"
-
-#: tours/templates/tours/plan.html:84
+#: tours/templates/tours/plan.html:161
 #, python-format
-msgid "within %(km)s km of the route"
-msgstr "a menos de %(km)s km de la ruta"
+msgid "Altogether about %(km)s km."
+msgstr "En total, unos %(km)s km."
 
-#: tours/templates/tours/plan.html:128
-msgid "Nothing found here yet. Try a wider area."
-msgstr "Aún no hay nada por aquí. Prueba con una zona más amplia."
-
-#: tours/templates/tours/plan.html:130
-msgid ""
-"Add a first stop, or choose countries in the tour's basics, to see "
-"communities and events worth a visit."
-msgstr ""
-"Añade una primera parada o elige países en los datos básicos del tour para "
-"ver comunidades y eventos que vale la pena visitar."
-
-#: tours/templates/tours/plan.html:147
-msgid "Add a stop"
-msgstr "Añadir una parada"
-
-#: tours/templates/tours/plan.html:150
-msgid "Add stop"
-msgstr "Añadir parada"
+#: tours/templates/tours/plan.html:168
+msgid "No stops yet."
+msgstr "Aún no hay paradas."
 
 # tours: skills to learn at the stops
-#: tours/templates/tours/plan.html:157
+#: tours/templates/tours/plan.html:182
 msgid "You can learn this on the way"
 msgstr "Esto puedes aprender por el camino"
 
-#: tours/templates/tours/plan.html:158
+#: tours/templates/tours/plan.html:183
 msgid ""
 "Skills that your stops teach. Add them to what you want to learn, so people "
 "who want to learn the same find your tour."
 msgstr ""
 "Habilidades que enseñan tus paradas. Añádelas a lo que queréis aprender, "
 "para que te encuentre gente que quiere aprender lo mismo."
+
+#: tours/templates/tours/plan.html:567
+msgid "Drag the pin to move this stop."
+msgstr "Arrastra la chincheta para mover esta parada."
 
 #: tours/templates/tours/ride_form.html:15
 msgid ""
@@ -14590,12 +14620,6 @@ msgstr ""
 "Todo el mundo ve estos lugares tal como los escribes: elige un punto de "
 "encuentro, no tu casa."
 
-#: tours/templates/tours/stop_form.html:21
-#: tours/templates/tours/stop_form.html:23
-#, python-format
-msgid "Stop %(number)s"
-msgstr "Parada %(number)s"
-
 #: tours/templates/tours/tour_detail.html:45
 msgid "This is a draft: only you can see it."
 msgstr "Esto es un borrador: solo tú puedes verlo."
@@ -14604,7 +14628,7 @@ msgstr "Esto es un borrador: solo tú puedes verlo."
 msgid "This tour is over."
 msgstr "Este tour ha terminado."
 
-#: tours/templates/tours/tour_detail.html:53 tours/views.py:197
+#: tours/templates/tours/tour_detail.html:53 tours/views.py:202
 msgid "This tour has been archived."
 msgstr "Este tour se ha archivado."
 
@@ -14826,162 +14850,162 @@ msgstr "unos"
 msgid "Tour idea, organised from around"
 msgstr "Idea de tour, organizada desde cerca de"
 
-#: tours/views.py:377
+#: tours/views.py:382
 msgid "Your tour is saved as a draft. Now add its stops."
 msgstr "Tu tour se ha guardado como borrador. Ahora añade sus paradas."
 
-#: tours/views.py:379
+#: tours/views.py:384
 msgid "The tour has been saved."
 msgstr "El tour se ha guardado."
 
-#: tours/views.py:449
+#: tours/views.py:454
 #, python-format
 msgid "Added to what you want to learn: %(skills)s"
 msgstr "Añadido a lo que queréis aprender: %(skills)s"
 
-#: tours/views.py:508 tours/views.py:605
+#: tours/views.py:521 tours/views.py:625
 msgid "The stop has been added."
 msgstr "La parada se ha añadido."
 
-#: tours/views.py:561
+#: tours/views.py:574
 #, python-format
 msgid "Your proposal has been sent to %(community)s!"
 msgstr "¡Vuestra propuesta se ha enviado a %(community)s!"
 
-#: tours/views.py:619
+#: tours/views.py:639
 msgid "The stops are in the new order."
 msgstr "Las paradas están en el nuevo orden."
 
-#: tours/views.py:637
+#: tours/views.py:657
 msgid "The stop has been saved."
 msgstr "La parada se ha guardado."
 
-#: tours/views.py:657
+#: tours/views.py:682
 msgid "The stop has been removed."
 msgstr "La parada se ha quitado."
 
-#: tours/views.py:670
+#: tours/views.py:720
 msgid "Your tour is published. Others find it in the list of tours."
 msgstr ""
 "Tu tour está publicado. Otras personas lo encuentran en la lista de tours."
 
-#: tours/views.py:672
+#: tours/views.py:722
 msgid "Your tour is published. It is not in the list, as you chose."
 msgstr "Tu tour está publicado. Como elegiste, no está en la lista."
 
-#: tours/views.py:682
+#: tours/views.py:732
 msgid "The tour has been archived."
 msgstr "El tour se ha archivado."
 
-#: tours/views.py:693 tours/views.py:710
+#: tours/views.py:743 tours/views.py:760
 msgid "This tour is over. Change the days of its stops to bring it back."
 msgstr ""
 "Este tour ha terminado. Cambia los días de sus paradas para recuperarlo."
 
-#: tours/views.py:696 tours/views.py:713
+#: tours/views.py:746 tours/views.py:763
 msgid "Thanks, the tour is marked as current."
 msgstr "Gracias, el tour está marcado como actual."
 
-#: tours/views.py:782
+#: tours/views.py:835
 msgid "You are on this tour already."
 msgstr "Ya estás en este tour."
 
-#: tours/views.py:787
+#: tours/views.py:840
 msgid "This tour doesn't look for travellers."
 msgstr "Este tour no busca compañeros de viaje."
 
-#: tours/views.py:815
+#: tours/views.py:868
 msgid "Your join request has been sent to the organisers."
 msgstr "Tu solicitud para viajar se ha enviado a quienes organizan."
 
-#: tours/views.py:821
+#: tours/views.py:874
 #, python-format
 msgid "Changed the request: %(summary)s"
 msgstr "Solicitud cambiada: %(summary)s"
 
-#: tours/views.py:824
+#: tours/views.py:877
 msgid "Your join request has been changed."
 msgstr "Tu solicitud para viajar se ha cambiado."
 
-#: tours/views.py:871
+#: tours/views.py:924
 msgid "Hand the tour over to another organiser before you leave."
 msgstr "Pasa el tour a otro/a organizador/a antes de irte."
 
-#: tours/views.py:875
+#: tours/views.py:928
 msgid "Please write a few words why, the others were counting on you."
 msgstr ""
 "Escribe unas palabras de por qué, por favor; los demás contaban contigo."
 
-#: tours/views.py:878
+#: tours/views.py:931
 msgid "You have left the tour."
 msgstr "Has dejado el tour."
 
-#: tours/views.py:892
+#: tours/views.py:945
 msgid "Your join request has been withdrawn."
 msgstr "Tu solicitud para viajar se ha retirado."
 
-#: tours/views.py:906
+#: tours/views.py:959
 msgid "Please write a few words to them why."
 msgstr "Escribe a esa persona unas palabras de por qué, por favor."
 
-#: tours/views.py:909
+#: tours/views.py:962
 #, python-format
 msgid "%(name)s is no longer on the tour."
 msgstr "%(name)s ya no está en el tour."
 
-#: tours/views.py:1007
+#: tours/views.py:1060
 #, python-format
 msgid "%(actor)s made you an organiser of %(title)s"
 msgstr "%(actor)s te hizo organizador/a de %(title)s"
 
-#: tours/views.py:1010
+#: tours/views.py:1063
 #, python-format
 msgid "%(name)s is an organiser now."
 msgstr "%(name)s ahora es organizador/a."
 
-#: tours/views.py:1025
+#: tours/views.py:1078
 #, python-format
 msgid "%(actor)s handed the tour %(title)s over to you"
 msgstr "%(actor)s te pasó el tour %(title)s"
 
-#: tours/views.py:1028
+#: tours/views.py:1081
 #, python-format
 msgid "You handed the tour over to %(name)s."
 msgstr "Has pasado el tour a %(name)s."
 
-#: tours/views.py:1071
+#: tours/views.py:1124
 msgid "Your ride is published. Others find it in the list of tours."
 msgstr ""
 "Tu viaje compartido está publicado. Otras personas lo encuentran en la lista "
 "de tours."
 
-#: tours/views.py:1120
+#: tours/views.py:1173
 msgid "This stop can't be asked to host you."
 msgstr "A esta parada no se le puede pedir que os acoja."
 
-#: tours/views.py:1138
+#: tours/views.py:1191
 msgid "The tour is on the event's list."
 msgstr "El tour está en la lista del evento."
 
-#: tours/views.py:1190
+#: tours/views.py:1243
 #, python-format
 msgid "Added to what you look for: %(skills)s"
 msgstr "Añadido a lo que buscáis: %(skills)s"
 
-#: tours/views.py:1276
+#: tours/views.py:1329
 msgid "This can't travel with you any more."
 msgstr "Esto ya no puede viajar con vosotros."
 
-#: tours/views.py:1280
+#: tours/views.py:1333
 msgid "Please check how much you take along."
 msgstr "Revisa cuánto llevas, por favor."
 
-#: tours/views.py:1286
+#: tours/views.py:1339
 msgid "Asked. Once both sides agree, it is on your packing list."
 msgstr ""
 "Preguntado. Cuando ambas partes acepten, estará en tu lista de equipaje."
 
-#: tours/views.py:1325
+#: tours/views.py:1378
 msgid "Handed over. Thank you for bringing it!"
 msgstr "Entregado. ¡Gracias por traerlo!"
 

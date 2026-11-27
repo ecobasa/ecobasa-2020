@@ -1,5 +1,5 @@
 {% load i18n %}
-{# Location picker: set_point_fn (required), map_id (required), locate_fn (optional), map_height (optional, default h-[280px]), no_label (optional) #}
+{# Location picker: set_point_fn (required), map_id (required), locate_fn (optional), map_height (optional, default h-[280px]), no_label (optional), no_map (optional: the page shows the point on a map of its own, with map_hint under the field) #}
 <div x-data="EcoMap.locationDropdown('{{ set_point_fn }}')" class="relative space-y-2">
   <div class="relative">
     {% if not no_label %}
@@ -37,10 +37,14 @@
 
   {{ form.location }}
 
-  <div class="rounded shadow overflow-hidden {{ map_height|default:'h-[280px]' }}">
-    <div id="{{ map_id }}" class="w-full h-full bg-secondary bg-opacity-40"></div>
-  </div>
-  <p class="text-xs text-brown">{% trans "Click the map or drag the pin to set your exact location." %}</p>
+  {% if no_map %}
+    {% if map_hint %}<p class="text-xs text-brown">{{ map_hint }}</p>{% endif %}
+  {% else %}
+    <div class="rounded shadow overflow-hidden {{ map_height|default:'h-[280px]' }}">
+      <div id="{{ map_id }}" class="w-full h-full bg-secondary bg-opacity-40"></div>
+    </div>
+    <p class="text-xs text-brown">{% trans "Click the map or drag the pin to set your exact location." %}</p>
+  {% endif %}
 
   <div class="mt-2">
     <label class="form-label" for="{{ form.country.id_for_label }}">{{ form.country.label }}</label>

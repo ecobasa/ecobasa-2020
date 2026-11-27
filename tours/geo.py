@@ -353,11 +353,15 @@ def tour_features(tour, user=None):
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [point.x, point.y]},
             "properties": {
-                **props, "kind": "stop", "number": number, "stop_count": len(stops), "name": label, "place": name or "",
+                **props, "kind": "stop", "stop": stop.pk, "number": number, "stop_count": len(stops), "name": label, "place": name or "",
                 "icon": icon, "color": color, "link": link, "stop_image": stop_image(stop),
                 "stop_dates": render_to_string("tours/_stop_dates.html", {"stop": stop}).strip(),
                 # Shown as an area, not a pin, so it doesn't look like an address
                 "rough": bool(stop.community_id and not stop.community.place_is_public),
+                # Another place of its own, which the planner's map can drag elsewhere
+                "movable": not stop.community_id and not stop.event_id,
+                # What it is at, as the planner's map knows the communities and gift-circles
+                "at": {"event": stop.event_id} if stop.event_id else {"community": stop.community_id} if stop.community_id else None,
             },
         })
     if not features:
@@ -376,10 +380,43 @@ def feature_collection(tours, user=None):
     return {"type": "FeatureCollection", "features": [f for tour in tours for f in tour_features(tour, user)]}
 
 
-def recommendation_features(recommendations, km):
+def teaching(tour):
+    """Who teaches what the tour wants to learn, for the planner's map filter: ({community
+    pk: {skill pk}}, {event pk: {skill pk}}) from current skill offers; a community also
+    by its current events' offers, as on its page."""
+    from events.models import Event
+    from gift_economy.gifts.models import Listing
+
+    by_community, by_event = {}, {}
+    offers = (
+        Listing.objects.current()
+        .filter(type=Listing.TYPE_OFFER, kind=Listing.KIND_SKILL, skill__in=tour.learn_skills.all())
+        .filter(Q(community__isnull=False) | Q(event__in=Event.objects.current()))
+        .select_related("event")
+        .values_list("skill_id", "community_id", "event_id", "event__community_id")
+    )
+    for skill, community, event, event_community in offers:
+        if event:
+            by_event.setdefault(event, set()).add(skill)
+        for pk in (community, event_community):
+            if pk:
+                by_community.setdefault(pk, set()).add(skill)
+    return by_community, by_event
+
+
+def _filtered(community, event, teaches):
+    """What the planner's map filters a pin by: event or community, the community's type,
+    the skills it teaches that the tour wants to learn."""
+    by_community, by_event = teaches
+    skills = by_event.get(event.pk, set()) if event else by_community.get(community.pk, set())
+    return {"is_event": event is not None, "type": community.type if community else "", "skills": sorted(skills)}
+
+
+def recommendation_features(recommendations, km, teaches=({}, {})):
     """The planner's recommended communities and events (tours.recommend) as GeoJSON
     points, at the places everyone may see, with their reasons and what adding one
-    posts (position, community or event, the area)."""
+    posts (position, community or event, the area), and what the map filters them by
+    (teaches: from teaching())."""
     features = []
     for rec in recommendations:
         icon, color = host_pin(rec.community, rec.event)
@@ -391,6 +428,7 @@ def recommendation_features(recommendations, km):
                 "community": rec.community.name if rec.event else "",
                 "link": rec.host.get_absolute_url(), "icon": icon, "color": color, "rough": rec.rough,
                 "extra_km": rec.extra_km, "reasons": [[reason.key, reason.text] for reason in rec.reasons],
+                **_filtered(rec.community, rec.event, teaches),
                 "add": {
                     "position": rec.position, "km": km,
                     **({"event": rec.event.pk} if rec.event else {"community": rec.community.pk}),
@@ -400,10 +438,51 @@ def recommendation_features(recommendations, km):
     return {"type": "FeatureCollection", "features": features}
 
 
+def candidate_features(tour, teaches=({}, {})):
+    """Every community and current gift-circle a stop could be at, for the planner's map
+    to show faintly: at the places everyone may see, with what adding one posts and what
+    the map filters them by (teaches: from teaching()). Not the tour's own gift-circles,
+    nor online ones."""
+    from communities.models import Community
+    from events.models import Event
+
+    places = []
+    for community in Community.objects.exclude(ambassador=None).exclude(location=None):
+        places.append((community, None, community.name, {"community": community.pk}))
+    circles = (
+        Event.objects.current().filter(kind=event_kinds.GIFT_CIRCLE, is_online=False)
+        .exclude(host_tour=tour).select_related("community")
+    )
+    for event in circles:
+        places.append((event.community, event, event.title, {"event": event.pk}))
+    features = []
+    for community, event, title, add in places:
+        name, point = (event or community).rough_place()
+        if point is None:
+            continue
+        icon, color = host_pin(community, event)
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [point.x, point.y]},
+            "properties": {
+                "kind": "candidate", "name": title, "place": name or "", "icon": icon, "color": color,
+                "link": (event or community).get_absolute_url(), "add": add,
+                **_filtered(community, event, teaches),
+            },
+        })
+    return {"type": "FeatureCollection", "features": features}
+
+
 def arc(a, b, bend=0.2, steps=16):
     """Coordinates of a gentle curve from point a to point b (lon/lat), bent to the left
     of the way, so it doesn't hide the route line under it."""
     (x1, y1), (x2, y2) = a.coords, b.coords
+    # The short way, over the date line if that is shorter (the map shows the world again
+    # beyond 180°)
+    if x2 - x1 > 180:
+        x2 -= 360
+    elif x1 - x2 > 180:
+        x2 += 360
     dx, dy = x2 - x1, y2 - y1
     cx, cy = (x1 + x2) / 2 - dy * bend, (y1 + y2) / 2 + dx * bend
     coords = []
