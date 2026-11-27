@@ -653,6 +653,8 @@ def email_action(request, token):
 
     return render(request, "matches/email_action_done.html", {
         "action": action,
+        "match": match,
+        "actor": actor,
         "title": match.target.get_match_display_name() if match.target else "",
         "detail_url": match.get_absolute_url(),
     })

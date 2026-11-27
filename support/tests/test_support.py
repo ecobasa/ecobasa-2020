@@ -148,3 +148,32 @@ def test_webhook_admits_records_each_payment_once_and_ends(webhook, mailoutbox):
 
 def test_webhook_needs_the_signature(client, stripe_on):
     assert client.post("/support/stripe/webhook/", b"{}", content_type="application/json").status_code == 400
+
+
+def test_current_membership_wins_over_cancelled_and_unconfirmed_ones():
+    supporter = Supporter.objects.create(name="Ole Brink", email="ole@example.com")
+    old = Membership.objects.create(supporter=supporter, amount=Decimal(5))
+    old.admit()
+    old.cancel()
+    current = Membership.objects.create(supporter=supporter, amount=Decimal(5))
+    current.admit()
+    Membership.objects.create(supporter=supporter, amount=Decimal(5))  # applied again, never confirmed
+    assert supporter.membership == current
+
+
+# After a match
+
+
+def test_pay_it_forward_thanks_active_members_by_account_or_email(django_user_model):
+    from support.templatetags.support_tags import pay_it_forward
+
+    user = django_user_model.objects.create_user(email="ole@example.com", password="x")
+    assert not pay_it_forward(user)["is_member"]
+    supporter = Supporter.objects.create(name="Ole Brink", email="other@example.com", user=user)
+    membership = Membership.objects.create(supporter=supporter, amount=Decimal(5))
+    membership.admit()
+    assert pay_it_forward(user)["is_member"]
+    guest = mock.Mock(email="OTHER@example.com")
+    assert pay_it_forward(guest)["is_member"]
+    membership.cancel()
+    assert not pay_it_forward(user)["is_member"]

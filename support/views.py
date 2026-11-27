@@ -1,10 +1,8 @@
 from datetime import timedelta
-from decimal import Decimal
 
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db import IntegrityError, transaction
-from django.db.models import Sum
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -17,8 +15,9 @@ import stripe
 import bot_check
 
 from . import emails, payments, receipts
+from .costs import costs
 from .forms import SLIDER_MAX, CancelForm, ChangeForm, SupporterForm
-from .models import UNCONFIRMED_KEEP, Donation, DonationReceipt, Membership, StripeEvent, Supporter
+from .models import UNCONFIRMED_KEEP, DonationReceipt, Membership, StripeEvent, Supporter
 
 # Per connection, (at most, within): joining and asking for the link to cancel
 LIMITS = [(5, timedelta(hours=1)), (10, timedelta(days=1))]
@@ -30,31 +29,6 @@ def _context(**extra):
         "deductible_from": settings.SUPPORTERS_DEDUCTIBLE_FROM,
         "association": settings.ASSOCIATION_NAME,
         **extra,
-    }
-
-
-def _costs():
-    """What the support page lists as our costs, in euros (the total adds up both lists),
-    and the bar: what arrived this year against them."""
-    yearly = [
-        (_("Hosting"), Decimal("160.00")),
-        (_("Domain ecobasa.org"), Decimal("17.00")),
-        (_("Domain ecobasa.net"), Decimal("21.27")),
-        (_("Domain community-tours.org"), Decimal("17.00")),
-        (_("Bank account fees"), Decimal("120.00")),
-        (_("Transaction fees"), Decimal("76.48")),
-        (_("Payment fees for online donations"), Decimal("12.72")),
-    ]
-    once = [
-        (_("Entry in the register of associations"), Decimal("50.00")),
-        (_("Notarisation of the registration"), Decimal("40.00")),
-    ]
-    total = sum(c for _l, c in yearly + once)
-    year = timezone.localdate().year
-    received = Donation.objects.filter(received_on__year=year).aggregate(sum=Sum("amount"))["sum"] or 0
-    return {
-        "costs_yearly": yearly, "costs_once": once, "costs_total": total,
-        "year": year, "received": received, "received_percent": min(100, round(received * 100 / total)),
     }
 
 
@@ -123,7 +97,7 @@ def support(request):
                 else:
                     return render(request, "support/support.html", _context(
                         form=form, slider_max=SLIDER_MAX, client_secret=client_secret,
-                        stripe_key=settings.STRIPE_PUBLISHABLE_KEY, **_costs(),
+                        stripe_key=settings.STRIPE_PUBLISHABLE_KEY, **costs(),
                     ))
             elif form.member:
                 membership.admit()
@@ -133,7 +107,7 @@ def support(request):
                 emails.send_confirmation(membership)
                 return render(request, "support/sent.html", _context(email=supporter.email))
     return render(request, "support/support.html", _context(
-        form=form, slider_max=SLIDER_MAX, already=already, **_costs(),
+        form=form, slider_max=SLIDER_MAX, already=already, **costs(),
     ))
 
 

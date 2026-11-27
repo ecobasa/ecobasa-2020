@@ -51,6 +51,7 @@
           </form>
         {% endif %}
       {% endif %}
+      {% if event.is_over and not how_it_went %}{% if own_coming or can_edit %}{% include "support/_event_nudge.html" %}{% endif %}{% endif %}
     </div>
   {% elif can_edit and event.stale_reminder_sent_at %}
     <div class="rounded-xl p-4 mb-6 border border-yellow bg-yellow bg-opacity-10 text-sm flex flex-wrap items-center gap-3">

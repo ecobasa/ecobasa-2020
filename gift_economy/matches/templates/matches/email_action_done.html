@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n support_tags %}
 
 {% block content %}
 <div class="container-form text-center text-brown">
@@ -15,5 +15,9 @@
   <a href="{{ detail_url }}" class="mt-6 inline-flex items-center bg-primary text-secondary rounded px-4 py-2 font-semibold hover:opacity-90">
     <i class="fa fa-comments mr-2"></i>{% trans "View conversation" %}
   </a>
+  {% if action == "accept" %}
+    {% pay_it_forward actor seed=match.pk as nudge %}
+    <div class="text-left mt-8">{% include "support/_pay_it_forward.html" %}</div>
+  {% endif %}
 </div>
 {% endblock %}

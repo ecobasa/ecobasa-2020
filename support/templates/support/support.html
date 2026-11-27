@@ -4,10 +4,10 @@
 {% block content %}
 <div class="container-page md:mt-20">
   <h1>{% trans "We need your help!" %}</h1>
-  <div class="sm:grid sm:grid-cols-2 sm:gap-5">
+  <div class="sm:grid sm:grid-cols-2 sm:gap-20">
     <div>
-      <p><strong>{% trans "We try to cover running costs through donations:" %}</strong></p>
-      <div class="mb-6">
+      <p><strong>{% trans "We are building a moneyless economy here, but ironically we need to pay money to keep this precious niche on the internet. In the spirit of the gift-economy we try to cover our costs through donations:" %}</strong></p>
+      <div class="my-12">
         <p class="mb-1">{% blocktrans with received=received|floatformat:2 total=costs_total|floatformat:2 %}<strong>{{ received }} €</strong> of {{ total }} € received in {{ year }}{% endblocktrans %}</p>
         <div class="h-4 rounded-full bg-brown-20 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ received_percent }}">
           <div class="h-full rounded-full bg-primary" style="width: {{ received_percent }}%"></div>
@@ -16,12 +16,12 @@
       <table class="w-full mb-6">
         <tbody>
           {% for label, amount in costs_yearly %}
-            <tr class="border-b border-current border-opacity-25"><td class="py-1">{{ label }}</td><td class="py-1 text-right whitespace-nowrap">{{ amount|floatformat:2 }} €</td></tr>
+            <tr class="border-b border-current border-opacity-25"><td class="py-3">{{ label }}</td><td class="py-3 text-right whitespace-nowrap">{{ amount|floatformat:2 }} €</td></tr>
           {% endfor %}
           {% for label, amount in costs_once %}
-            <tr class="border-b border-current border-opacity-25"><td class="py-1">{{ label }} ({% trans "one-time" %})</td><td class="py-1 text-right whitespace-nowrap">{{ amount|floatformat:2 }} €</td></tr>
+            <tr class="border-b border-current border-opacity-25"><td class="py-3">{{ label }} ({% trans "one-time" %})</td><td class="py-3 text-right whitespace-nowrap">{{ amount|floatformat:2 }} €</td></tr>
           {% endfor %}
-          <tr class="font-bold"><td class="py-1">{% trans "Total" %}</td><td class="py-1 text-right whitespace-nowrap">{{ costs_total|floatformat:2 }} €</td></tr>
+          <tr class="font-bold"><td class="py-3">{% trans "Total" %}</td><td class="py-3 text-right whitespace-nowrap">{{ costs_total|floatformat:2 }} €</td></tr>
         </tbody>
       </table>
       {% blocktrans %}

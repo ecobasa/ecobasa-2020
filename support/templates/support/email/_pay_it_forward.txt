@@ -1,0 +1,3 @@
+{% load i18n %}{% if nudge.is_member %}{% trans "As a supporting member you help make matches like this one happen. Thank you!" %}{% else %}{% trans "Pay it forward" %}: {{ nudge.line }}
+{% if nudge.percent >= 100 %}{% trans "This year's costs are covered, thanks to all who contributed!" %}{% else %}{% blocktrans with percent=nudge.percent %}{{ percent }}% of this year's costs covered{% endblocktrans %}{% endif %}
+{% trans "support with a donation" %}: {{ nudge.url }}{% endif %}

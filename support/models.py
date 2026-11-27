@@ -59,7 +59,7 @@ class Supporter(models.Model):
     @property
     def membership(self):
         """The current one, or else the latest."""
-        return self.memberships.order_by("cancelled_at", "-applied_at").first()
+        return self.memberships.active().first() or self.memberships.first()
 
 
 class MembershipQuerySet(models.QuerySet):

@@ -1,4 +1,4 @@
-{% extends "gift_circles/email/_layout.html" %}{% load i18n %}
+{% extends "gift_circles/email/_layout.html" %}{% load i18n support_tags %}
 {% block body %}
 <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% blocktrans with title=event.title day=event.starts_on|date:"DATE_FORMAT" %}Thank you for coming to the gift-circle {{ title }} on {{ day }}! Here is what happened.{% endblocktrans %}</p>
 
@@ -28,4 +28,8 @@
   <p style="margin:0 0 16px;"><a href="{{ next_url }}" style="display:inline-block;background-color:#da6137;color:#fcf3e5;text-decoration:none;padding:10px 20px;border-radius:6px;font-size:15px;font-weight:bold;">{% trans "Plan the next one" %}</a></p>
 {% endif %}
 <p style="margin:0;font-size:15px;line-height:1.6;">{% trans "Something good came out of it? Share the story on the page, it shows others what a gift-circle can do:" %} <a href="{{ stories_url }}" style="color:#da6137;">{{ stories_url }}</a></p>
+{% if parts %}
+  {% pay_it_forward recipient seed=event.pk as nudge %}
+  <div style="margin-top:24px;">{% include "support/email/_pay_it_forward.html" %}</div>
+{% endif %}
 {% endblock %}

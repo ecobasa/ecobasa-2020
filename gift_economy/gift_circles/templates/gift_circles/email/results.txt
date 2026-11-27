@@ -1,4 +1,4 @@
-{% load i18n %}{% autoescape off %}{% blocktrans with name=recipient.name|default:recipient.email %}Hello {{ name }},{% endblocktrans %}
+{% load i18n support_tags %}{% autoescape off %}{% blocktrans with name=recipient.name|default:recipient.email %}Hello {{ name }},{% endblocktrans %}
 
 {% blocktrans with title=event.title day=event.starts_on|date:"DATE_FORMAT" %}Thank you for coming to the gift-circle {{ title }} on {{ day }}! Here is what happened.{% endblocktrans %}
 {% if parts %}
@@ -25,6 +25,8 @@
 {% trans "Plan the next one" %}: {{ next_url }}{% endif %}
 
 {% trans "Something good came out of it? Share the story on the page, it shows others what a gift-circle can do:" %} {{ stories_url }}
-
+{% if parts %}{% pay_it_forward recipient seed=event.pk as nudge %}
+{% include "support/email/_pay_it_forward.txt" %}
+{% endif %}
 --
 ecobasa.org{% endautoescape %}

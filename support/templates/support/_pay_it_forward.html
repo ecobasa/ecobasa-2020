@@ -1,0 +1,21 @@
+{% load i18n %}{# A nudge after a match or an event: `nudge` from {% pay_it_forward %}; `line` and `member_line` replace its words #}
+<div class="mt-4 pt-4 border-t border-green border-opacity-40">
+  {% if nudge.is_member %}
+    <p class="m-0 text-sm"><i class="fa-solid fa-heart text-primary mr-2"></i>{% if member_line %}{{ member_line }}{% else %}{% trans "As a supporting member you help make matches like this one happen. Thank you!" %}{% endif %}</p>
+  {% else %}
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex-1 min-w-[12rem]">
+        <p class="m-0 text-sm"><i class="fa-solid fa-seedling text-green mr-2"></i><strong>{% trans "Pay it forward" %}</strong> · {% firstof line nudge.line %}</p>
+        <div class="flex items-center gap-2 mt-2 text-xs">
+          <div class="h-2 w-24 rounded-full bg-brown-20 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ nudge.percent }}">
+            <div class="h-full rounded-full bg-primary" style="width: {{ nudge.percent }}%"></div>
+          </div>
+          <span>{% if nudge.percent >= 100 %}{% trans "This year's costs are covered, thanks to all who contributed!" %}{% else %}{% blocktrans with percent=nudge.percent %}{{ percent }}% of this year's costs covered{% endblocktrans %}{% endif %}</span>
+        </div>
+      </div>
+      <a href="{% url 'support:support' %}#give" class="btn btn-lg inline-flex items-center whitespace-nowrap">
+        <i class="fa-solid fa-heart mr-2"></i>{% trans "support with a donation" %}
+      </a>
+    </div>
+  {% endif %}
+</div>

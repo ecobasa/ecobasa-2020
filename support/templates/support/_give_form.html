@@ -58,7 +58,7 @@
 
       <h2 class="text-xl text-primary mb-0 pt-2">{{ form.payment.label }}</h2>
       <div class="space-y-2">
-        {% for radio in form.payment %}<label class="flex items-center gap-2 cursor-pointer">{{ radio.tag }}{% if radio.data.value == 'standing_order' %}<span x-show="interval !== '0'">{% trans "Standing order" %}</span><span x-show="interval === '0'" x-cloak>{% trans "Bank transfer" %}</span>{% else %}{{ radio.choice_label }}{% endif %}</label>{% endfor %}
+        {% for radio in form.payment %}<label class="flex items-center gap-2 cursor-pointer">{{ radio.tag }}{% if radio.data.value == 'standing_order' %}<span x-show="interval !== '0'">{% trans "I'll set up a standing order myself" %}</span><span x-show="interval === '0'" x-cloak>{% trans "I'll transfer it myself" %}</span>{% else %}{% trans "Online, we collect it: card or SEPA direct debit" %}{% endif %}</label>{% endfor %}
       </div>
       <p class="text-sm" x-show="payment === 'online'">{% trans "You pay through Stripe, by card or SEPA direct debit." %} <span x-show="interval !== '0'">{% trans "You can change or end your contribution at any time." %}</span></p>
       <p class="text-sm" x-show="payment === 'standing_order' && interval !== '0'" x-cloak>{% trans "You set up a standing order with your bank, and change or stop it yourself whenever you like. We send you our account details by email. Our new association account is being opened right now: if it isn't ready yet, the details follow as soon as it is." %}</p>

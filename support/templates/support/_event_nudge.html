@@ -1,0 +1,5 @@
+{% load i18n support_tags %}{# After an event, for who came or hosts #}
+{% pay_it_forward request.user seed=event.pk as nudge %}
+{% trans "Gifts went round today, and nobody paid. Our servers do, though. Keep the circle going for the next one?" as line %}
+{% trans "As a supporting member you keep all of this running. Thank you!" as member_line %}
+{% include "support/_pay_it_forward.html" %}

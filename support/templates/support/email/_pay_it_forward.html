@@ -1,0 +1,15 @@
+{% load i18n %}{# A nudge in an email after a match: `nudge` from {% pay_it_forward %} #}
+{% if nudge.is_member %}
+<p style="margin:0 0 24px;font-size:14px;line-height:1.6;">{% trans "As a supporting member you help make matches like this one happen. Thank you!" %}</p>
+{% else %}
+<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d4b896;margin-bottom:8px;">
+  <tr>
+    <td style="padding:20px 0 0;">
+      <p style="margin:0 0 8px;font-size:16px;font-weight:bold;font-family:'Bree Serif',Georgia,serif;">{% trans "Pay it forward" %}</p>
+      <p style="margin:0 0 8px;font-size:14px;line-height:1.6;">{{ nudge.line }}</p>
+      <p style="margin:0 0 16px;font-size:12px;opacity:0.7;">{% if nudge.percent >= 100 %}{% trans "This year's costs are covered, thanks to all who contributed!" %}{% else %}{% blocktrans with percent=nudge.percent %}{{ percent }}% of this year's costs covered{% endblocktrans %}{% endif %}</p>
+      <p style="margin:0;"><a href="{{ nudge.url }}" style="display:inline-block;border:2px solid #da6137;color:#da6137;text-decoration:none;font-size:14px;font-weight:bold;padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;">{% trans "support with a donation" %}</a></p>
+    </td>
+  </tr>
+</table>
+{% endif %}

@@ -1,0 +1,16 @@
+{% load i18n support_tags %}{# Under the dashboard menu: a quiet line on what keeps ecobasa running #}
+{% pay_it_forward request.user as nudge %}
+<div class="mt-4 px-4 text-xs">
+  {% if nudge.is_member %}
+    <p class="m-0"><i class="fa-solid fa-heart text-primary mr-2"></i>{% trans "As a supporting member you keep all of this running. Thank you!" %}</p>
+  {% else %}
+    <p class="m-0 mb-2"><i class="fa-solid fa-seedling text-green mr-2"></i>{% trans "ecobasa runs on gifts only." %}</p>
+    <a href="{% url 'support:support' %}#give" class="block hover:underline">
+      <span class="block h-2 rounded-full bg-brown-20 overflow-hidden mb-1" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ nudge.percent }}">
+        <span class="block h-full rounded-full bg-primary" style="width: {{ nudge.percent }}%"></span>
+      </span>
+      {% if nudge.percent >= 100 %}{% trans "This year's costs are covered, thanks to all who contributed!" %}{% else %}{% blocktrans with percent=nudge.percent %}{{ percent }}% of this year's costs covered{% endblocktrans %}{% endif %}
+      · {% trans "support with a donation" %}
+    </a>
+  {% endif %}
+</div>

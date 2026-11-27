@@ -1,5 +1,5 @@
 {% extends 'matches/base.html' %}
-{% load i18n l10n references_tags tours_tags %}
+{% load i18n l10n references_tags support_tags tours_tags %}
 
 {% block head_title %}{% trans "Match" %} — ecobasa{% endblock %}
 
@@ -114,6 +114,10 @@
               <i class="fa fa-pencil mr-2"></i>{% trans "Write a reference" %}
             </a>
           </div>
+        {% endif %}
+        {% if is_party %}
+          {% pay_it_forward request.user seed=match.pk as nudge %}
+          {% include "support/_pay_it_forward.html" %}
         {% endif %}
 
       {% elif match.status == 'counter' and latest_status_msg %}
