@@ -35,6 +35,7 @@ uses (`ecobasa`/`ecobasa`/`ecobasa` in the example).
 - `mailpit`: catches all emails, at http://localhost:8025
 - `watch`: rebuilds the CSS on changes
 - `scheduler`: the [scheduled jobs](#scheduled-jobs), only with `docker compose --profile scheduler up`
+- `stripe`: forwards Stripe's test-mode webhooks to `django`, only with `docker compose --profile stripe up`
 
 Commands and tests run in the `django` container:
 ```
@@ -140,8 +141,12 @@ add `docker compose exec django` before the following commands for a docker setu
 - `SUPPORTERS_EMAIL` (`DJANGO_CONTACT_EMAIL`): where the board's notices about new supporters go
 - `SUPPORTERS_IBAN`, `SUPPORTERS_BIC`, `SUPPORTERS_BANK`: the account for standing orders; until
   it is set, supporters are told the details follow
-- `SUPPORTERS_CREDITOR_ID`, `SUPPORTERS_MANDATE_PREFIX` (`ECOBASA`): for direct debits, the
-  creditor identifier from the Bundesbank and the start of mandate references
+- `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`: online payments by card or SEPA direct debit
+  through Stripe; without a key only the standing order is offered. The webhook endpoint is
+  `/support/stripe/webhook/` with the events `checkout.session.completed`,
+  `checkout.session.async_payment_succeeded`, `invoice.paid` and `customer.subscription.deleted`.
+  Locally: `docker compose --profile stripe up` forwards them; the signing secret it prints
+  goes into `STRIPE_WEBHOOK_SECRET`
 - `SUPPORTERS_DEDUCTIBLE_FROM` (2027): until the tax office's notice is set, contributions are
   "expected to be tax-deductible from" this year
 - `SUPPORTERS_TAX_NOTICE` (`60a` or `exemption`), `SUPPORTERS_TAX_NOTICE_DATE` (YYYY-MM-DD),

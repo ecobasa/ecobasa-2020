@@ -1,29 +1,36 @@
-import re
-
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from bot_check import LINK
 
-from .models import Supporter
+from . import payments
+from .models import MIN_AMOUNT, Membership, Supporter
 
 # The slider reaches this; more can be typed in
 SLIDER_MAX = 100
 
 
-def clean_iban(value):
-    """Without spaces, upper case; its check digits have to add up (ISO 13616)."""
-    iban = re.sub(r"\s+", "", value).upper()
-    if not re.fullmatch(r"[A-Z]{2}\d{2}[A-Z0-9]{11,30}", iban):
-        raise forms.ValidationError(_("This doesn't look like an IBAN."))
-    digits = "".join(str(int(char, 36)) for char in iban[4:] + iban[:4])
-    if int(digits) % 97 != 1:
-        raise forms.ValidationError(_("This IBAN has a typo: its check digits don't fit."))
-    return iban
+ONCE = 0
+INTERVAL_CHOICES = [(ONCE, _("once")), *Membership.INTERVAL_CHOICES]
 
 
 class SupporterForm(forms.ModelForm):
-    mandate = forms.BooleanField(required=False)
+    """Giving: once is a donation, regularly a supporting membership. Paid online through
+    Stripe, or by bank transfer or standing order."""
+
+    amount = forms.DecimalField(
+        label=_("Amount in euros"), min_value=MIN_AMOUNT, max_value=9999, decimal_places=2, initial=10,
+        widget=forms.NumberInput(attrs={"min": "1", "max": "9999", "step": "1", "inputmode": "decimal",
+                                        "class": "form-input", "x-model": "amount"}),
+    )
+    interval = forms.TypedChoiceField(
+        label=_("How often"), choices=INTERVAL_CHOICES, coerce=int, initial=Membership.INTERVAL_MONTHLY,
+        widget=forms.RadioSelect(attrs={"x-model": "interval"}),
+    )
+    payment = forms.ChoiceField(
+        label=_("How you pay"), choices=Membership.PAYMENT_CHOICES, initial=Membership.PAYMENT_ONLINE,
+        widget=forms.RadioSelect(attrs={"x-model": "payment"}),
+    )
     privacy = forms.BooleanField(
         label=_("I have read the note on privacy."),
         error_messages={"required": _("Please confirm you have read the note on privacy.")},
@@ -31,19 +38,12 @@ class SupporterForm(forms.ModelForm):
 
     class Meta:
         model = Supporter
-        fields = ["name", "email", "street", "postcode", "town", "country", "amount", "interval", "payment",
-                  "account_holder", "iban"]
-        widgets = {
-            "email": forms.EmailInput(attrs={"class": "form-input"}),
-            "amount": forms.NumberInput(attrs={"min": "1", "max": "9999", "step": "1", "inputmode": "decimal",
-                                               "class": "form-input"}),
-            "payment": forms.RadioSelect,
-            "interval": forms.RadioSelect,
-        }
+        fields = ["name", "email", "street", "postcode", "town", "country"]
+        widgets = {"email": forms.EmailInput(attrs={"class": "form-input"})}
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
-        # Who is logged in with a confirmed address joins with it: no email to confirm
+        # Who is logged in with a confirmed address gives with it: no email to confirm
         self.member = user if user is not None and user.is_authenticated and user.email_confirmed else None
         if self.member:
             del self.fields["email"]
@@ -51,17 +51,16 @@ class SupporterForm(forms.ModelForm):
             self.fields["name"].initial = user.name
             if "email" in self.fields:
                 self.fields["email"].initial = user.email
-            # The address from an earlier membership, or at least the country from the profile
-            earlier = user.supporter_rows.order_by("-applied_at").first()
+            # The address they gave before, or at least the country from the profile
+            earlier = user.supporter_rows.first()
             for name in ["street", "postcode", "town", "country"]:
                 self.fields[name].initial = getattr(earlier, name, None)
             if not earlier and user.country:
                 self.fields["country"].initial = user.country
-        self.fields["amount"].initial = 10
-        self.fields["amount"].widget.attrs["x-model"] = "amount"
-        self.fields["payment"].widget.attrs["x-model"] = "payment"
+        if not payments.enabled():
+            self.fields["payment"].choices = [(Membership.PAYMENT_STANDING_ORDER, _("Standing order"))]
+            self.fields["payment"].initial = Membership.PAYMENT_STANDING_ORDER
         self.fields["country"].widget.attrs["class"] = "form-select"
-        self.fields["iban"].widget.attrs.update({"autocomplete": "off", "spellcheck": "false"})
 
     def clean_name(self):
         name = " ".join(self.cleaned_data["name"].split())
@@ -71,25 +70,35 @@ class SupporterForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
-        if data.get("payment") == Supporter.PAYMENT_DIRECT_DEBIT:
-            for field in ("account_holder", "iban"):
+        # A membership needs the address; a donation only for the receipt
+        if data.get("interval") not in (None, ONCE):
+            for field in ("street", "postcode", "town"):
                 if not data.get(field) and field not in self.errors:
-                    self.add_error(field, _("Needed for a direct debit."))
-            if data.get("iban") and "iban" not in self.errors:
-                try:
-                    data["iban"] = clean_iban(data["iban"])
-                except forms.ValidationError as error:
-                    self.add_error("iban", error)
-            if not data.get("mandate"):
-                self.add_error("mandate", _("Please agree to the direct debit mandate, or choose a standing order."))
-        else:
-            # Only what is needed: no bank details for a standing order
-            data["account_holder"] = data["iban"] = ""
+                    self.add_error(field, _("Needed for a supporting membership."))
         return data
+
+    @property
+    def once(self):
+        return self.cleaned_data["interval"] == ONCE
+
+    @property
+    def online(self):
+        return self.cleaned_data["payment"] == Membership.PAYMENT_ONLINE
 
     @property
     def email(self):
         return self.member.email if self.member else self.cleaned_data["email"]
+
+
+class ChangeForm(forms.Form):
+    amount = forms.DecimalField(
+        label=_("Contribution in euros"), min_value=MIN_AMOUNT, max_value=9999, decimal_places=2,
+        widget=forms.NumberInput(attrs={"min": "1", "max": "9999", "step": "1", "inputmode": "decimal",
+                                        "class": "form-input"}),
+    )
+    interval = forms.TypedChoiceField(
+        label=_("How often"), choices=Membership.INTERVAL_CHOICES, coerce=int, widget=forms.RadioSelect,
+    )
 
 
 class CancelForm(forms.Form):

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Thank you!" %} — ecobasa{% endblock %}
+
+{% block content %}
+<div class="container-form">
+  <h1 class="text-2xl text-primary mb-2"><i class="fa-solid fa-heart mr-2"></i>{% trans "Thank you!" %}</h1>
+  <div class="border rounded-xl bg-secondary p-6">
+    {% if membership %}
+      <p>{% blocktrans with name=supporter.name %}Thank you, {{ name }}! Your supporting membership is being set up: as soon as the payment has gone through, the welcome email is on its way to you.{% endblocktrans %}</p>
+    {% else %}
+      <p>{% blocktrans with name=supporter.name %}Thank you, {{ name }}! Your donation helps us cover our running costs. Stripe sends you a receipt for the payment by email.{% endblocktrans %}</p>
+      {% if supporter.has_address %}<p class="text-sm">{% include "support/_deductible.html" %}</p>{% endif %}
+    {% endif %}
+    <p class="mb-0"><a href="{% url 'support:support' %}">{% trans "Back to the support page" %}</a></p>
+  </div>
+</div>
+{% endblock %}

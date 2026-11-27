@@ -2,15 +2,15 @@ from django.contrib import admin, messages
 from django.urls import reverse
 from django.utils.html import format_html
 
-from . import emails
-from .models import Donation, DonationReceipt, Supporter
+from . import emails, payments
+from .models import Donation, DonationReceipt, Membership, Supporter
 
 
 class DonationInline(admin.TabularInline):
     model = Donation
     extra = 1
-    fields = ["received_on", "amount", "kind", "note", "receipt"]
-    readonly_fields = ["receipt"]
+    fields = ["received_on", "amount", "kind", "note", "receipt", "stripe_id"]
+    readonly_fields = ["receipt", "stripe_id"]
 
 
 class ReceiptInline(admin.TabularInline):
@@ -32,12 +32,34 @@ def _pdf_link(receipt):
     return format_html('<a href="{}" target="_blank">PDF</a>', reverse("support:receipt_pdf", args=[receipt.pk]))
 
 
+class MembershipInline(admin.TabularInline):
+    model = Membership
+    extra = 0
+    fields = ["amount", "interval", "payment", "applied_at", "confirmed_at", "cancelled_at"]
+    readonly_fields = ["payment", "applied_at", "confirmed_at", "cancelled_at"]
+    can_delete = False
+    show_change_link = True
+
+
+@admin.register(Supporter)
+class SupporterAdmin(admin.ModelAdmin):
+    list_display = ["name", "email", "town", "member", "created_at"]
+    search_fields = ["name", "email", "town"]
+    readonly_fields = ["created_at", "language", "user", "stripe_customer"]
+    exclude = ["token"]
+    inlines = [MembershipInline, DonationInline, ReceiptInline]
+
+    @admin.display(boolean=True)
+    def member(self, supporter):
+        return supporter.memberships.active().exists()
+
+
 class StatusFilter(admin.SimpleListFilter):
     title = "status"
     parameter_name = "status"
 
     def lookups(self, request, model_admin):
-        return [("active", "Active"), ("unconfirmed", "Email not confirmed"), ("cancelled", "Cancelled"),
+        return [("active", "Active"), ("unconfirmed", "Not confirmed or not paid yet"), ("cancelled", "Cancelled"),
                 ("waiting", "Waiting for our bank details")]
 
     def queryset(self, request, queryset):
@@ -45,20 +67,18 @@ class StatusFilter(admin.SimpleListFilter):
             "active": queryset.active(),
             "unconfirmed": queryset.filter(confirmed_at=None),
             "cancelled": queryset.filter(cancelled_at__isnull=False),
-            "waiting": queryset.active().filter(payment=Supporter.PAYMENT_STANDING_ORDER, bank_details_sent_at=None),
+            "waiting": queryset.active().filter(payment=Membership.PAYMENT_STANDING_ORDER, bank_details_sent_at=None),
             None: queryset,
         }[self.value()]
 
 
-@admin.register(Supporter)
-class SupporterAdmin(admin.ModelAdmin):
-    list_display = ["name", "email", "amount", "interval", "payment", "confirmed_at", "cancelled_at"]
+@admin.register(Membership)
+class MembershipAdmin(admin.ModelAdmin):
+    list_display = ["supporter", "amount", "interval", "payment", "confirmed_at", "cancelled_at"]
     list_filter = [StatusFilter, "payment", "interval"]
-    search_fields = ["name", "email", "town"]
-    readonly_fields = ["mandate_reference", "applied_at", "confirmed_at", "mandate_signed_at", "bank_details_sent_at",
-                       "cancelled_at", "language", "user"]
-    exclude = ["token"]
-    inlines = [DonationInline, ReceiptInline]
+    search_fields = ["supporter__name", "supporter__email"]
+    readonly_fields = ["supporter", "payment", "stripe_subscription", "applied_at", "confirmed_at",
+                       "bank_details_sent_at", "cancelled_at"]
     actions = ["send_bank_details", "cancel"]
 
     @admin.action(description="Send our bank details to who pays by standing order")
@@ -66,17 +86,18 @@ class SupporterAdmin(admin.ModelAdmin):
         if not emails.bank_details():
             self.message_user(request, "SUPPORTERS_IBAN is not set yet.", messages.ERROR)
             return
-        waiting = queryset.active().filter(payment=Supporter.PAYMENT_STANDING_ORDER, bank_details_sent_at=None)
-        for supporter in waiting:
-            emails.send_bank_details(supporter)
+        waiting = queryset.active().filter(payment=Membership.PAYMENT_STANDING_ORDER, bank_details_sent_at=None)
+        for membership in waiting:
+            emails.send_bank_details(membership)
         self.message_user(request, f"Sent to {len(waiting)}.")
 
-    @admin.action(description="End the membership (and tell them)")
+    @admin.action(description="End the membership (and tell them; online also at Stripe)")
     def cancel(self, request, queryset):
         ended = list(queryset.active())
-        for supporter in ended:
-            supporter.cancel()
-            emails.send_cancelled(supporter)
+        for membership in ended:
+            payments.cancel(membership)
+            membership.cancel()
+            emails.send_cancelled(membership)
         self.message_user(request, f"Ended {len(ended)}.")
 
 

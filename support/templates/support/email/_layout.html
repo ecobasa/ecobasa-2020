@@ -22,7 +22,7 @@
             <td style="padding:32px;font-family:Arial,Helvetica,sans-serif;color:#452912;">
               <p style="margin:0 0 16px;font-size:16px;">{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}</p>
               {% block body %}{% endblock %}
-              {% block cancel %}<p style="margin:24px 0 0;font-size:12px;line-height:1.5;opacity:0.7;">{% blocktrans %}You can end your supporting membership at any time: <a href="{{ cancel_url }}" style="color:#452912;">end it here</a>.{% endblocktrans %}</p>{% endblock %}
+              {% block cancel %}{% if membership and not membership.cancelled_at %}<p style="margin:24px 0 0;font-size:12px;line-height:1.5;opacity:0.7;">{% blocktrans %}You can change or end your supporting membership at any time: <a href="{{ manage_url }}" style="color:#452912;">manage it here</a>.{% endblocktrans %}</p>{% endif %}{% endblock %}
             </td>
           </tr>
           <tr>

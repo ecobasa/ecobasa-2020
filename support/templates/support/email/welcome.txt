@@ -11,7 +11,7 @@
 {% trans "Warm wishes," %}
 {% blocktrans %}the board of {{ association }}{% endblocktrans %}
 
-{% trans "You can end your supporting membership at any time" %}: {{ cancel_url }}
+{% trans "You can change or end your supporting membership at any time" %}: {{ manage_url }}
 
 --
 {{ association }} · ecobasa.org{% endautoescape %}

@@ -4,17 +4,8 @@
 {% block content %}
 <div class="container-page md:mt-20">
   <h1>{% trans "We need your help!" %}</h1>
-  <div class="rounded-xl bg-secondary bg-opacity-75 p-4 sm:p-6 mb-10 sm:flex sm:items-center sm:justify-between sm:gap-6">
-    <div>
-      <h2 class="text-3xl hyphens-auto mt-0"><i class="fa-solid fa-seedling mr-2"></i>{% trans "Become a supporting member" %}</h2>
-      <p class="mb-2">{% trans "A regular contribution, as much as you like, is the best support there is: it lets us plan ahead and costs us nothing to manage. No duties, and you can end it at any time." %}</p>
-      <p class="text-sm mb-0">{% include "support/_deductible.html" %}</p>
-    </div>
-    <a class="btn btn-lg inline-block mt-4 sm:mt-0 shrink-0" href="{% url 'support:donate' %}"><i class="fa-solid fa-heart mr-2"></i>{% trans "Become a supporting member" %}</a>
-  </div>
   <div class="sm:grid sm:grid-cols-2 sm:gap-5">
     <div>
-      <h2>{% trans "Your gifts keep us giving" %}</h2>
       <p><strong>{% trans "We try to cover running costs through donations:" %}</strong></p>
       <div class="mb-6">
         <p class="mb-1">{% blocktrans with received=received|floatformat:2 total=costs_total|floatformat:2 %}<strong>{{ received }} €</strong> of {{ total }} € received in {{ year }}{% endblocktrans %}</p>
@@ -54,8 +45,24 @@
       {% endblocktrans %}
     </div>
     <div>
-      <script src="https://donorbox.org/widget.js" paypalExpress="true"></script><iframe allowpaymentrequest="" frameborder="0" height="900px" name="donorbox" scrolling="no" seamless="seamless" src="https://donorbox.org/embed/ecobasa-hosting-2021" class="float-right" style="max-width: 500px; min-width: 250px; max-height:none!important" width="100%"></iframe>
+      <h2>{% trans "Your gifts keep us giving" %}</h2>
+      {% include "support/_give_form.html" %}
     </div>
   </div>
 </div>
 {% endblock content %}
+
+{% block javascript %}
+  {{ block.super }}
+  {% if client_secret %}
+    <script src="https://js.stripe.com/endive/stripe.js"></script>
+    <script>
+      Stripe("{{ stripe_key|escapejs }}").createEmbeddedCheckoutPage({
+        fetchClientSecret: async () => "{{ client_secret|escapejs }}",
+      }).then((checkout) => {
+        checkout.mount("#checkout");
+        document.getElementById("give").scrollIntoView();
+      });
+    </script>
+  {% endif %}
+{% endblock javascript %}

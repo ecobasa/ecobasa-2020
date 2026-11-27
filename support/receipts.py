@@ -34,8 +34,11 @@ def enabled():
 
 
 def receiptable(year):
-    """The donations of `year` no receipt covers yet, from the notice's date on."""
-    return Donation.objects.filter(received_on__year=year, received_on__gte=notice_date(), receipt=None)
+    """The donations of `year` no receipt covers yet, from the notice's date on. Only who
+    gave their address gets one: a receipt names it."""
+    return Donation.objects.filter(
+        received_on__year=year, received_on__gte=notice_date(), receipt=None,
+    ).exclude(supporter__street="").exclude(supporter__town="")
 
 
 def make_receipts(year):

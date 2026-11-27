@@ -1,8 +1,6 @@
-{% load i18n %}{# How a supporter pays: our account for a standing order, or what happens with the direct debit #}
-{% if supporter.is_direct_debit %}
-  <p>{% blocktrans with reference=supporter.mandate_reference %}We collect your contribution by direct debit, with the mandate reference {{ reference }}.{% endblocktrans %}
-    {% if creditor_id %}{% blocktrans %}Our creditor identifier is {{ creditor_id }}.{% endblocktrans %}{% endif %}
-    {% trans "Before the first collection we tell you the date." %}</p>
+{% load i18n %}{# How a member pays: our account for a standing order, or the link to manage paying online #}
+{% if membership.is_online %}
+  <p>{% blocktrans %}You pay online. To change the amount, your card or account, or to see your payments: <a href="{{ manage_url }}">manage your contribution</a>.{% endblocktrans %}</p>
 {% elif bank %}
   <p>{% trans "Please set up a standing order with your bank to this account:" %}</p>
   <p style="margin-left:1em;">{% trans "Account holder" %}: {{ bank.holder }}<br>IBAN: {{ bank.iban }}{% if bank.bic %}<br>BIC: {{ bank.bic }}{% endif %}{% if bank.bank %}<br>{{ bank.bank }}{% endif %}<br>

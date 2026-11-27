@@ -7,15 +7,15 @@
 <div class="container-form">
   <h1 class="text-2xl text-primary mb-2"><i class="fa-solid fa-door-open mr-2"></i>{% trans "End your supporting membership" %}</h1>
   <div class="border rounded-xl bg-secondary p-6">
-    {% if supporter.cancelled_at %}
-      <p>{% blocktrans with day=supporter.cancelled_at|date:"DATE_FORMAT" %}Your supporting membership ended on {{ day }}. Thank you for carrying ecobasa!{% endblocktrans %}</p>
-      {% if not supporter.is_direct_debit %}<p>{% trans "Please remember to stop your standing order with your bank." %}</p>{% endif %}
+    {% if membership.cancelled_at %}
+      <p>{% blocktrans with day=membership.cancelled_at|date:"DATE_FORMAT" %}Your supporting membership ended on {{ day }}. Thank you for carrying ecobasa!{% endblocktrans %}</p>
+      {% if not membership.is_online %}<p>{% trans "Please remember to stop your standing order with your bank." %}</p>{% endif %}
       <p class="mb-0"><a href="{% url 'support:donate' %}">{% trans "Become a supporting member again" %}</a></p>
     {% else %}
       <form method="post">
         {% csrf_token %}
         <p><strong>{{ supporter.name }}</strong>, {{ supporter.email }}<br>{% include "support/_contribution.html" %}</p>
-        <p>{% if supporter.is_direct_debit %}{% trans "From now on we don't collect anything more from your account." %}{% else %}{% trans "Please also stop your standing order with your bank." %}{% endif %}</p>
+        <p>{% if membership.is_online %}{% trans "From now on we don't collect anything more from your account." %}{% else %}{% trans "Please also stop your standing order with your bank." %}{% endif %}</p>
         <div class="flex justify-between gap-3">
           <a href="{% url 'support:support' %}" class="btn btn-lg btn-purple"><i class="fa-solid fa-ban mr-2"></i>{% trans "Cancel" %}</a>
           <button type="submit" class="btn btn-lg btn-red"><i class="fa-solid fa-door-open mr-2"></i>{% trans "End my supporting membership" %}</button>

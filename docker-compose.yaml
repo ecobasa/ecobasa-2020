@@ -48,6 +48,21 @@ services:
     profiles:
       - scheduler
 
+  # Forwards Stripe's test-mode webhooks to django; the signing secret it prints goes into
+  # STRIPE_WEBHOOK_SECRET. Optional in development: docker compose --profile stripe up
+  stripe:
+    image: stripe/stripe-cli
+    env_file:
+      - ./django.env
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["stripe listen --api-key \"$$STRIPE_SECRET_KEY\" --latest --events checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,customer.subscription.deleted --forward-to django:8000/support/stripe/webhook/"]
+    depends_on:
+      - django
+    networks:
+      - backend
+    profiles:
+      - stripe
+
   mailpit:
     image: axllent/mailpit
     networks:

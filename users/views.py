@@ -69,6 +69,10 @@ class DetailView(LoginRequiredMixin, DetailView):
             own = ctx["own_place"] = user == self.request.user
             ctx["place_name"] = user.location_name if own else town(user.location_name)
             ctx["place_point"] = user.location if own else approximate(user.location, user.pk)
+            if own:
+                from support.models import Membership
+
+                ctx["membership"] = Membership.objects.active().filter(supporter__user=user).first()
         except Exception:
             ctx["listings"] = []
             ctx["communities"] = []

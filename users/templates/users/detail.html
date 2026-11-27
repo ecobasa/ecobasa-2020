@@ -17,9 +17,16 @@
 			{% if user.looking_for_community %}<span class="pill bg-green"><i class="fa-solid fa-door-open mr-1"></i>{% trans "Looking for a community" %}</span>{% endif %}
 		</div>
 		{% if request.user.is_authenticated and request.user.pk == user.pk %}
-			<a href="{% url 'users:update' %}" class="btn btn-lg">
-				<i class="fa fa-pencil mr-2"></i>{% trans "Edit profile" %}
-			</a>
+			<div class="flex flex-wrap justify-end gap-3">
+				{% if membership %}
+					<a href="{% url 'support:manage' membership.supporter.token %}" class="btn btn-lg btn-purple">
+						<i class="fa-solid fa-seedling mr-2"></i>{% trans "Manage your contribution" %}
+					</a>
+				{% endif %}
+				<a href="{% url 'users:update' %}" class="btn btn-lg">
+					<i class="fa fa-pencil mr-2"></i>{% trans "Edit profile" %}
+				</a>
+			</div>
 		{% elif request.user.is_authenticated and request.user.is_staff %}
 			<a href="{% url 'admin:users_user_change' user.pk %}" class="btn btn-lg">
 				<i class="fa fa-pencil mr-2"></i>{% trans "Edit profile" %}

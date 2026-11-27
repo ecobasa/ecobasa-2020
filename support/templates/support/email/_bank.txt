@@ -1,4 +1,4 @@
-{% load i18n %}{% if supporter.is_direct_debit %}{% blocktrans with reference=supporter.mandate_reference %}We collect your contribution by direct debit, with the mandate reference {{ reference }}.{% endblocktrans %}{% if creditor_id %} {% blocktrans %}Our creditor identifier is {{ creditor_id }}.{% endblocktrans %}{% endif %} {% trans "Before the first collection we tell you the date." %}{% elif bank %}{% trans "Please set up a standing order with your bank to this account:" %}
+{% load i18n %}{% if membership.is_online %}{% trans "You pay online. To change the amount, your card or account, or to see your payments:" %} {{ manage_url }}{% elif bank %}{% trans "Please set up a standing order with your bank to this account:" %}
 {% trans "Account holder" %}: {{ bank.holder }}
 IBAN: {{ bank.iban }}{% if bank.bic %}
 BIC: {{ bank.bic }}{% endif %}{% if bank.bank %}

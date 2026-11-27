@@ -10,6 +10,11 @@
 
 @import "tailwindcss/utilities";
 
+/* Alpine: hidden until it has started */
+[x-cloak] {
+  display: none !important;
+}
+
 
 body {
 	background: url('../images/back.jpg') repeat;

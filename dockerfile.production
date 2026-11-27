@@ -36,7 +36,8 @@ RUN case "${TARGETARCH}" in \
 
 # install Python deps via pipenv using the lockfile
 COPY Pipfile Pipfile.lock ./
-RUN pip install --no-cache-dir pipenv \
+# pipenv pinned to the version the lockfile is written with: newer ones hash it differently
+RUN pip install --no-cache-dir pipenv==2025.1.1 \
 	&& PIPENV_VENV_IN_PROJECT=0 pipenv install --system --deploy
 
 # copy our project code

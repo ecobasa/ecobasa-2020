@@ -6,7 +6,7 @@
 
 {% include "support/_contribution.html" %}
 
-{% trans "You can end your supporting membership at any time" %}: {{ cancel_url }}
+{% trans "You can change or end your supporting membership at any time" %}: {{ manage_url }}
 
 --
 {{ association }} · ecobasa.org{% endautoescape %}

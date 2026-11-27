@@ -7,13 +7,14 @@
 <div class="container-form">
   <h1 class="text-2xl text-primary mb-2"><i class="fa-solid fa-heart mr-2"></i>{% trans "Welcome as a supporting member" %}</h1>
   <div class="border rounded-xl bg-secondary p-6">
-    {% if supporter.cancelled_at %}
+    {% if membership.cancelled_at %}
       <p class="mb-0">{% trans "Your supporting membership has ended." %}</p>
     {% else %}
       <p>{% blocktrans with name=supporter.name %}Thank you, {{ name }}! You are a supporting member of {{ association }} now; the confirmation is on its way to you by email.{% endblocktrans %}</p>
       <p>{% include "support/_contribution.html" %}</p>
       {% include "support/_bank.html" %}
-      <p class="text-sm mb-0">{% include "support/_deductible.html" %}</p>
+      <p class="text-sm">{% include "support/_deductible.html" %}</p>
+      <p class="mb-0"><a href="{{ manage_url }}">{% trans "Change or end your contribution" %}</a></p>
     {% endif %}
   </div>
 </div>

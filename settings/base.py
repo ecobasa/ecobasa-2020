@@ -333,9 +333,12 @@ SUPPORTERS_EMAIL = env("SUPPORTERS_EMAIL", default="") or CONTACT_EMAIL
 SUPPORTERS_IBAN = env("SUPPORTERS_IBAN", default="")
 SUPPORTERS_BIC = env("SUPPORTERS_BIC", default="")
 SUPPORTERS_BANK = env("SUPPORTERS_BANK", default="")
-# Direct debits: the creditor identifier from the Bundesbank, and the start of mandate references
-SUPPORTERS_CREDITOR_ID = env("SUPPORTERS_CREDITOR_ID", default="")
-SUPPORTERS_MANDATE_PREFIX = env("SUPPORTERS_MANDATE_PREFIX", default="ECOBASA")
+# Online payments (card, SEPA direct debit) through Stripe Checkout, embedded in the support
+# page: the secret and publishable keys and the signing secret of the webhook endpoint
+# /support/stripe/webhook/. Without a key, only the standing order is offered.
+STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY", default="")
+STRIPE_PUBLISHABLE_KEY = env("STRIPE_PUBLISHABLE_KEY", default="")
+STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET", default="")
 # Until the tax office's notice is set, contributions are "expected to be tax-deductible from" this year
 SUPPORTERS_DEDUCTIBLE_FROM = env.int("SUPPORTERS_DEDUCTIBLE_FROM", default=2027)
 # The tax office's notice, for donation receipts (send_donation_receipts, in January, see

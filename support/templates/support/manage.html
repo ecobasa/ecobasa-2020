@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Your supporting membership" %} — ecobasa{% endblock %}
+
+{% block content %}
+<div class="container-form">
+  <h1 class="text-2xl text-primary mb-2"><i class="fa-solid fa-seedling mr-2"></i>{% trans "Your supporting membership" %}</h1>
+  <p class="text-brown mb-6"><strong>{{ supporter.name }}</strong>, {{ supporter.email }}<br>{% include "support/_contribution.html" %}</p>
+  {% if changed %}<p class="mb-4"><i class="fa-solid fa-check mr-1"></i>{% if membership.is_online %}{% trans "Changed: from the next payment on, this is what we collect." %}{% else %}{% trans "Changed. Please also change your standing order with your bank." %}{% endif %}</p>{% endif %}
+  <form method="post" class="border rounded-xl bg-secondary p-4 sm:p-6 space-y-4 mb-6">
+    {% csrf_token %}
+    <h2 class="text-xl text-primary mb-0">{% trans "Change your contribution" %}</h2>
+    {% for error in form.non_field_errors %}<p class="field-error"><i class="fa-solid fa-circle-exclamation mr-1"></i>{{ error }}</p>{% endfor %}
+    <div class="form-group">
+      <label class="form-label" for="{{ form.amount.id_for_label }}">{{ form.amount.label }}</label>
+      <div class="flex items-center gap-1"><div class="w-24">{{ form.amount }}</div><span>€</span></div>
+      {% for error in form.amount.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-group">
+      <span class="form-label">{{ form.interval.label }}</span>
+      <div class="flex flex-wrap gap-4">
+        {% for radio in form.interval %}<label class="inline-flex items-center gap-2 cursor-pointer">{{ radio.tag }}{{ radio.choice_label }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="flex justify-end">
+      <button type="submit" class="btn"><i class="fa-solid fa-check mr-2"></i>{% trans "Save" %}</button>
+    </div>
+  </form>
+  <div class="flex flex-wrap justify-between gap-3">
+    <a href="{% url 'support:cancel' supporter.token %}" class="btn btn-purple"><i class="fa-solid fa-door-open mr-2"></i>{% trans "End my supporting membership" %}</a>
+    {% if membership.is_online and supporter.stripe_customer %}
+      <form method="post">{% csrf_token %}
+        <button type="submit" name="portal" value="1" class="btn"><i class="fa-solid fa-credit-card mr-2"></i>{% trans "Payment method and payments" %}</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
