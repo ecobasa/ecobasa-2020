@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db import models
 from django.contrib.gis.db.models.functions import SnapToGrid
+from django.contrib.postgres.fields import ArrayField
 from django.db.models import Case, Exists, OuterRef, Q, Subquery, Sum, When
 from django.db.models.functions import Cast, Coalesce
 from django.urls import reverse
@@ -382,6 +383,9 @@ class Listing(RandomIdMixin, models.Model):
         KIND_MATERIAL: 0xF1B3, KIND_TOOL: 0xF7D9, KIND_VEHICLE: 0xF5B6, KIND_SEEDS_PLANTS: 0xF4D8, KIND_FOOD: 0xF5D1, KIND_CHILDREN: 0xF1AE, KIND_SKILL: 0xF19D, KIND_KNOWLEDGE: 0xF0EB, KIND_HANDS: 0xF4C4,
     }
 
+    # The skill whose offers and wishes say which languages (Listing.languages)
+    LANGUAGE_TEACHING = "language-teaching"
+
     LEVEL_BEGINNER = "beginner"
     LEVEL_INTERMEDIATE = "intermediate"
     LEVEL_ADVANCED = "advanced"
@@ -436,6 +440,9 @@ class Listing(RandomIdMixin, models.Model):
     seats = models.PositiveSmallIntegerField(_("Seats besides the driver"), null=True, blank=True)
     others_may_drive = models.BooleanField(_("Others may drive too"), default=False)
     needs_driver = models.BooleanField(_("I come along, but someone else has to drive"), default=False)
+    # Language teaching: the languages taught (offer) or to learn (wish); matched when they
+    # share one, or when the offer names none
+    languages = ArrayField(models.CharField(max_length=12), verbose_name=_("Languages"), default=list, blank=True)
     # A skill or knowledge that can also be shared by video call or phone: matched however
     # far apart, when the other side says so too
     from_afar = models.BooleanField(_("Also from afar"), default=False)
@@ -656,6 +663,11 @@ class Listing(RandomIdMixin, models.Model):
         if self.skill_id:
             return self.skill.get_name()
         return f"{self.title} ‘{self.variety}’" if self.variety else self.title
+
+    def language_names(self):
+        """The languages it teaches or wants to learn, by name in the current language."""
+        from communities.models import language_name
+        return [name for name in map(language_name, self.languages) if name]
 
     @property
     def kind_icon(self):

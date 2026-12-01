@@ -1,16 +1,17 @@
 """
-Seeds the local dev database with a small, tongue-in-cheek but structurally
-complete demo dataset: users, communities (every type/status, one with a public
-place), listings (offers & wishes, some with photos, categorized as the listing form
-does), seeds & plants (every plant form, from temperate to tropical climates, with
-hardiness zones), vehicles and tools to lend and borrow (with loans, by the day and by
-the hour, also a community's), vehicles that come with their owner (every way of
-driving) and one given away, a public good, things salvaged from houses taken down
-and common goods in places of their own around the map (every kind), skills (every
-level), skill wishes (user + community), skills and knowledge shared from afar (with an
-online skill-sharing), matches (every status, every target type), match messages,
-volunteer details, notifications (every tag), and references (every impression and
-subject type, with confirmed/pending/declined skill tags and gift names).
+Seeds the local dev database with a small, tongue-in-cheek but structurally complete
+demo dataset: users (the languages they speak, some with age and gender), communities
+(every type/status, one with a public place), listings (offers & wishes, some with
+photos, categorized as the listing form does), seeds & plants (every plant form, from
+temperate to tropical climates, with hardiness zones), vehicles and tools to lend and
+borrow (with loans, by the day and by the hour, also a community's), vehicles that come
+with their owner (every way of driving) and one given away, a public good, things
+salvaged from houses taken down and common goods in places of their own around the map
+(every kind), skills (every level), skill wishes (user + community), skills and
+knowledge shared from afar (with an online skill-sharing), matches (every status, every
+target type), match messages, volunteer details, notifications (every tag), and
+references (every impression and subject type, with confirmed/pending/declined skill
+tags and gift names).
 
 Safe to re-run — everything is get_or_create'd on a natural-ish key, so
 running it twice won't duplicate data.
@@ -135,6 +136,7 @@ class Command(BaseCommand):
                 world="Turns kitchen scraps into arguments about soil pH.",
                 ecobasa_what="Finding a home for 17kg of zucchini before it finds one for me.",
                 location_name="Görlitz, Germany", point=(14.9857, 51.1642),
+                languages=["de", "en"],
                 gender="female", birth_date="1988-04-12",
             ),
             dict(
@@ -143,6 +145,7 @@ class Command(BaseCommand):
                 world="Redistributes firewood with more enthusiasm than technique.",
                 ecobasa_what="Trading spreadsheets for compost heaps, one day at a time.",
                 location_name="Bautzen, Germany", point=(14.4290, 51.1810),
+                languages=["de", "en", "nl"],
             ),
             dict(
                 email="ida@ecobasa.demo", name="Ida Wróbel",
@@ -150,6 +153,7 @@ class Command(BaseCommand):
                 world="Carries spare inner tubes for strangers.",
                 ecobasa_what="Meeting the people across the bridge.",
                 location_name="Zgorzelec, Poland", point=(15.0083, 51.1496),
+                languages=["pl", "en"],
             ),
             dict(
                 email="mireille@ecobasa.demo", name="Mireille Dubois",
@@ -157,6 +161,7 @@ class Command(BaseCommand):
                 world="Believes most conflicts can be resolved with a jar of sauerkraut.",
                 ecobasa_what="Finding someone whose sourdough starter has better boundaries than my ex.",
                 location_name="Ariège, France", point=(1.6069, 42.9622),
+                languages=["fr", "en", "es"],
                 gender="female", birth_date="1971-06-30",
             ),
             dict(
@@ -165,6 +170,7 @@ class Command(BaseCommand):
                 world="Builds things out of mud and stubbornness.",
                 ecobasa_what="A wheelbarrow whose wheels still believe in themselves.",
                 location_name="Extremadura, Spain", point=(-6.3372, 39.4750),
+                languages=["es", "pt"],
                 gender="male", birth_date="1979-09-03",
             ),
             dict(
@@ -173,6 +179,7 @@ class Command(BaseCommand):
                 world="Manifesting an ecovillage via group chat and vibes.",
                 ecobasa_what="A single, solitary plan for anything at all.",
                 location_name="Alentejo, Portugal", point=(-7.9147, 38.5667),
+                languages=["pt", "es", "en"],
             ),
             dict(
                 email="sam@ecobasa.demo", name="Sam de Groot",
@@ -180,6 +187,7 @@ class Command(BaseCommand):
                 world="Fights the printer so nobody else has to.",
                 ecobasa_what="A printer that isn't possessed by a bureaucratic demon.",
                 location_name="Utrecht, Netherlands", point=(5.1214, 52.0907),
+                languages=["nl", "en", "de"],
                 gender="non_binary", birth_date="1995-01-20",
             ),
             dict(
@@ -188,6 +196,7 @@ class Command(BaseCommand):
                 world="Keeps a seed bank in a fridge that also, regrettably, holds the cheese.",
                 ecobasa_what="Sending moringa north to people who think a frost is a personality trait.",
                 location_name="Puerto Viejo de Talamanca, Costa Rica", point=(-82.7539, 9.6560),
+                languages=["es", "en"],
             ),
             dict(
                 email="nils@ecobasa.demo", name="Nils Haugen",
@@ -195,6 +204,7 @@ class Command(BaseCommand):
                 world="Lends his ketch to anyone who promises to talk to her nicely.",
                 ecobasa_what="Someone to sail 'Albatroz' back to Europe before her barnacles unionise.",
                 location_name="Bocas del Toro, Panama", point=(-82.2479, 9.3403),
+                languages=["nb", "en", "es"],
             ),
             dict(
                 email="freja@ecobasa.demo", name="Freja Holm",
@@ -202,6 +212,7 @@ class Command(BaseCommand):
                 world="Runs a repair café where nothing leaves without a darned elbow.",
                 ecobasa_what="Wool that hasn't seen a factory, for jumpers that outlive me.",
                 location_name="Copenhagen, Denmark", point=(12.5683, 55.6761),
+                languages=["da", "en", "sv"],
             ),
             dict(
                 email="jules@ecobasa.demo", name="Jules Arnaud",
@@ -209,6 +220,7 @@ class Command(BaseCommand):
                 world="Leaves jars of something fermented on the neighbours' doorsteps.",
                 ecobasa_what="A kombucha culture that survives a teacher's holidays.",
                 location_name="Montpellier, France", point=(3.8767, 43.6108),
+                languages=["fr", "en"],
             ),
         ]
 
@@ -226,6 +238,7 @@ class Command(BaseCommand):
                     # Voluntary: some say, some don't
                     "gender": spec.get("gender", ""),
                     "birth_date": spec.get("birth_date"),
+                    "languages": spec["languages"],
                 },
             )
             if created:
@@ -236,6 +249,9 @@ class Command(BaseCommand):
             if country and not user.country:
                 user.country = country
                 user.save(update_fields=["country"])
+            if not user.languages:
+                user.languages = spec["languages"]
+                user.save(update_fields=["languages"])
             if spec.get("gender") and not user.gender:
                 user.gender, user.birth_date = spec["gender"], spec["birth_date"]
                 user.save(update_fields=["gender", "birth_date"])
@@ -703,7 +719,7 @@ class Command(BaseCommand):
         names = [
             "Permaculture Design", "Natural Building", "Beekeeping", "Bread Baking",
             "Yoga", "Herbal Medicine", "Nonviolent Communication",
-            "Solar Panel Installation", "Woodworking", "Fermentation",
+            "Solar Panel Installation", "Woodworking", "Fermentation", "Language Teaching",
         ]
         skills = {}
         for name in names:
@@ -744,6 +760,15 @@ class Command(BaseCommand):
                 owner=users[email], community=None, type=Listing.TYPE_OFFER, kind=Listing.KIND_SKILL,
                 skill=skills[skill_name], defaults={"level": level, "description": desc},
             )
+        # Language teaching says which languages, and meets the learners of one of them
+        for email, languages, desc in (
+            ("luna@ecobasa.demo", ["de", "en"], "German for the neighbours across the bridge, mostly while weeding."),
+            ("mireille@ecobasa.demo", ["fr"], "French for people who think they can't learn French. Conversation over sauerkraut."),
+        ):
+            Listing.objects.get_or_create(
+                owner=users[email], community=None, type=Listing.TYPE_OFFER, kind=Listing.KIND_SKILL,
+                skill=skills["Language Teaching"], defaults={"languages": languages, "description": desc},
+            )
 
     def _seed_community_skills(self, communities, skills):
         self.stdout.write("Seeding community skills…")
@@ -780,6 +805,11 @@ class Command(BaseCommand):
                 owner=users[email], community=None, type=Listing.TYPE_WISH, kind=Listing.KIND_SKILL,
                 skill=skills[skill_name], defaults={"level": level, "description": desc},
             )
+        Listing.objects.get_or_create(
+            owner=users["ida@ecobasa.demo"], community=None, type=Listing.TYPE_WISH, kind=Listing.KIND_SKILL,
+            skill=skills["Language Teaching"],
+            defaults={"languages": ["de"], "description": "Enough German to argue about bike gears with the people across the river."},
+        )
 
         community_specs = [
             ("Three Goats and a Dream Farm", "Nonviolent Communication",

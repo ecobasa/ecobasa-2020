@@ -3,6 +3,7 @@ import datetime
 
 from django.conf import settings
 from django.contrib.gis.db import models
+from django.contrib.postgres.fields import ArrayField
 from django.core.mail import send_mail
 from django.urls import reverse
 from django.utils import timezone
@@ -125,6 +126,8 @@ class User(AbstractUser):
     ]
     gender = models.CharField(_("Gender"), max_length=12, choices=GENDER_CHOICES, blank=True)
     birth_date = models.DateField(_("Birth date"), null=True, blank=True)
+    # The languages they speak, as codes Django knows (like Community.languages)
+    languages = ArrayField(models.CharField(max_length=12), verbose_name=_("Languages"), default=list, blank=True)
     # Last language picked in the language switcher; emails to this user are sent in it.
     language = models.CharField(_("Language"), max_length=10, choices=settings.LANGUAGES, blank=True)
     # When they last used the site while logged in (LastSeenMiddleware, at most every few
@@ -185,6 +188,12 @@ class User(AbstractUser):
             return None
         today = timezone.localdate()
         return today.year - self.birth_date.year - ((today.month, today.day) < (self.birth_date.month, self.birth_date.day))
+
+    def language_names(self):
+        """The languages they speak, by name in the current language."""
+        from communities.models import language_name
+
+        return [name for name in map(language_name, self.languages) if name]
 
     @property
     def last_active(self):

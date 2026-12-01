@@ -1,4 +1,3 @@
-import json
 from functools import cache
 from zoneinfo import available_timezones
 
@@ -6,8 +5,7 @@ from django import forms
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
-from communities.forms import LanguagesField
-from communities.models import language_choices
+from communities.forms import LanguagesField, language_whitelist
 from gift_economy.gifts import units
 from gift_economy.gifts.models import Listing, ListingCategory, themed_choices
 from gift_economy.gifts.things import WHITELISTED_KINDS, thing_named
@@ -78,9 +76,7 @@ class EventForm(forms.ModelForm):
         self.fields["skills_to_learn"].widget.attrs["placeholder"] = _("e.g. Clay building, Welding")
         self.fields["timezone"].widget.choices = zone_choices()
         self.fields["timezone"].help_text = _("The times are in this timezone; everyone sees which it is.")
-        self.fields["languages"].widget.attrs["data-languages"] = json.dumps(
-            [{"value": name, "code": code} for code, name in language_choices()]
-        )
+        self.fields["languages"].widget.attrs["data-languages"] = language_whitelist()
         # Its own, else the one at its host's place, else (on the page) the browser's: any,
         # or in a country with several clocks one of the country's
         self.browser_zones = None

@@ -1,0 +1,9 @@
+{% load i18n %}{# What they said about themselves, if they did: age (never the birth date), gender, the languages they speak #}
+{% with languages=who.language_names %}
+{% if who.age is not None or who.gender or languages %}
+<p class="text-xs">
+  {% if who.age is not None %}{% blocktrans count years=who.age %}{{ years }} year old{% plural %}{{ years }} years old{% endblocktrans %}{% endif %}{% if who.age is not None and who.gender %} · {% endif %}{{ who.get_gender_display }}
+  {% if languages %}{% if who.age is not None or who.gender %} · {% endif %}<span class="whitespace-nowrap"><i class="fa-solid fa-language mr-1"></i>{{ languages|join:", " }}</span>{% endif %}
+</p>
+{% endif %}
+{% endwith %}

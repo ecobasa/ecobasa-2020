@@ -136,6 +136,18 @@ def test_a_material_does_not_fit_a_tool(anna, ben):
 
 
 @pytest.mark.django_db
+def test_language_teaching_meets_learners_of_a_language_it_teaches(anna, ben):
+    teaching = _skill("Language Teaching")
+    offer = skill_offer(ben, teaching, languages=["en", "de"])
+    skill_wish(anna, teaching, languages=["es"])
+    assert match(offer, notify=False) == []
+    # A language both name, or a learner who doesn't say which
+    skill_wish(_user("cleo@example.com", "Cleo"), teaching, languages=["de"])
+    skill_wish(_user("dana@example.com", "Dana"), teaching)
+    assert len(match(offer, notify=False)) == 4
+
+
+@pytest.mark.django_db
 def test_skill_wishes_and_needs_meet_the_skills_of_people_and_communities(anna, ben):
     masonry = _skill("Masonry")
     wish = skill_wish(anna, masonry)

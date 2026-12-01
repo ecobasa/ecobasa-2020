@@ -88,6 +88,7 @@
         <span class="text-xs">{% include "events/_freshness.html" with when=listing.updated_at label_updated=True %}</span>
       </div>
       {% if listing.level %}<p class="mb-2"><strong>{% trans "Level" %}:</strong> {{ listing.get_level_display }}</p>{% endif %}
+      {% with languages=listing.language_names %}{% if languages %}<p class="mb-2"><i class="fa-solid fa-language mr-1"></i>{{ languages|join:", " }}</p>{% endif %}{% endwith %}
       {% if listing.from_afar and listing.kind in listing.FROM_AFAR_KINDS %}<p class="mb-2"><i class="fa-solid fa-globe mr-1"></i>{% trans "Also from afar" %} · {% trans "By video call or phone" %}</p>{% endif %}
       {% if listing.best_before %}
         <p class="mb-2 flex flex-wrap gap-2 text-sm">

@@ -1,2 +1,0 @@
-{% load i18n %}{# Age and gender, if they said: the age, never the birth date #}
-{% if who.age is not None or who.gender %}<p class="text-xs">{% if who.age is not None %}{% blocktrans count years=who.age %}{{ years }} year old{% plural %}{{ years }} years old{% endblocktrans %}{% endif %}{% if who.age is not None and who.gender %} · {% endif %}{{ who.get_gender_display }}</p>{% endif %}

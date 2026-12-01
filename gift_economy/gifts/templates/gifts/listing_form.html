@@ -4,6 +4,7 @@
 {% block extrahead %}
 {{ block.super }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.2.2/ol.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 {% endblock %}
 
 {% block content %}
@@ -25,10 +26,13 @@
   {% if gift_circle %}<p class="text-sm"><i class="fa-solid fa-hands-holding-circle mr-1"></i>{% blocktrans with name=gift_circle.title %}For {{ name }}{% endblocktrans %}</p>{% endif %}
 
   {# Which fields show depends on the kind: things have a title, amount and categories; a skill names the skill, with a level #}
+  <script>const LANGUAGE_TEACHING_NAMES = {{ form.language_teaching_names|safe }};</script>
   <form enctype="multipart/form-data" method="post" class="w-full form-control-w-full space-y-4"
         x-data="{ type: '{{ form.type.value|default:'offer'|escapejs }}', kind: '{{ form.kind.value|default:'other'|escapejs }}',
                   plantForm: '{{ form.plant_form.value|default:'seeds'|escapejs }}',
                   vehicleUse: '{{ form.vehicle_use.value|default:form.vehicle_use.initial|escapejs }}',
+                  skillName: '{{ form.skill_name.value|default:''|escapejs }}',
+                  get teachesLanguages() { return LANGUAGE_TEACHING_NAMES.includes(this.skillName.trim().toLowerCase()) },
                   get isThing() { return ['material', 'tool', 'vehicle', 'seeds_plants', 'food', 'children', 'other'].includes(this.kind) },
                   get isSkill() { return this.kind === 'skill' },
                   // What the title is recognized as, the categories that sets and the sizes it comes in (see the script)
@@ -65,7 +69,16 @@
       <p class="text-xs mt-1" x-show="kind === 'hands'" x-cloak>{% trans "Help on site, with or without a particular skill." %}</p>
     </fieldset>
 
-    <div x-show="!isThing" x-cloak>{{ form.skill_name|as_crispy_field }}</div>
+    <div x-show="!isThing" x-cloak @input="skillName = $event.target.value" @change="skillName = $event.target.value">{{ form.skill_name|as_crispy_field }}</div>
+    {# Language teaching: which languages are taught or to be learnt, so teacher and learner meet #}
+    <div x-show="!isThing && teachesLanguages" x-cloak class="form-group">
+      <label for="{{ form.languages.id_for_label }}" class="form-label">
+        <span x-show="type === 'offer'">{% trans "Which languages do you teach?" %}</span>
+        <span x-show="type === 'wish'" x-cloak>{% trans "Which language do you want to learn?" %}</span>
+      </label>
+      {{ form.languages }}
+      {% for error in form.languages.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
     {# A thing's name; for knowledge or helping hands what they're for, if no skill says it #}
     <div x-show="!isSkill" id="div_id_title" class="form-group">
       <label for="id_title" class="col-form-label">
@@ -186,6 +199,8 @@
 {% block javascript %}
   {{ block.super }}
   <script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.min.js"></script>
+  {% include "_languages_tagify.html" with input_id=form.languages.id_for_label %}
   {% include "_vocabulary_select_js.html" %}
   <script>
     // Suggestions under the field: a skill only from the skill list; a seed, food, a

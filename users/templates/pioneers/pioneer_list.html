@@ -14,6 +14,7 @@
     {% for flag, label, icon in flag_choices %}{{ flag }}: '{{ label|escapejs }}',{% endfor %}
   };
   const PIONEER_FLAG_ICONS = { {% for flag, label, icon in flag_choices %}{{ flag }}: '{{ icon }}',{% endfor %} };
+  const PIONEER_LANGUAGES = { {% for code, name in languages %}'{{ code }}': '{{ name|escapejs }}',{% endfor %} };
   const PIONEER_COUNTRIES = { {% for code, name in countries %}'{{ code }}': '{{ name|escapejs }}',{% endfor %} };
   const PIONEER_FLAGS = Object.keys(PIONEER_FLAG_ICONS);
 
@@ -26,6 +27,7 @@
       country: '{{ filters.country|escapejs }}',
       skills: '{{ filters.skills|join:","|escapejs }}',
       learn: '{{ filters.learn|join:","|escapejs }}',
+      language: '{{ filters.language|escapejs }}',
       looking: {{ filters.looking|yesno:'true,false' }},
       tours: {{ filters.tours|yesno:'true,false' }},
       vehicle: {{ filters.vehicle|yesno:'true,false' }},
@@ -35,7 +37,7 @@
       loading: false,
       count: 0,
       get filterCount() {
-        return [this.skills, this.learn].concat(PIONEER_FLAGS.map(flag => this[flag])).filter(Boolean).length;
+        return [this.skills, this.learn, this.language].concat(PIONEER_FLAGS.map(flag => this[flag])).filter(Boolean).length;
       },
       get anything() { return this.filterCount > 0 || !!this.q || !!this.near || !!this.country; },
       // The filters in use, as small pills to take off one by one
@@ -45,6 +47,7 @@
         if (this.country) pills.push({ key: 'country', icon: 'fa-earth-europe', label: PIONEER_COUNTRIES[this.country] || this.country });
         this.skills.split(',').filter(Boolean).forEach(name => pills.push({ key: 'skills:' + name, icon: 'fa-graduation-cap', label: name, skill: true }));
         this.learn.split(',').filter(Boolean).forEach(name => pills.push({ key: 'learn:' + name, icon: 'fa-book', label: name, wish: true }));
+        if (this.language) pills.push({ key: 'language', icon: 'fa-language', label: PIONEER_LANGUAGES[this.language] || this.language });
         PIONEER_FLAGS.forEach(flag => { if (this[flag]) pills.push({ key: flag, icon: PIONEER_FLAG_ICONS[flag], label: PIONEER_LABELS[flag] }); });
         return pills;
       },
@@ -60,7 +63,7 @@
       },
       params() {
         const params = new URLSearchParams();
-        ['q', 'near', 'country', 'skills', 'learn', 'invite'].forEach(key => { if (this[key]) params.set(key, this[key]); });
+        ['q', 'near', 'country', 'skills', 'learn', 'language', 'invite'].forEach(key => { if (this[key]) params.set(key, this[key]); });
         PIONEER_FLAGS.forEach(flag => { if (this[flag]) params.set(flag, '1'); });
         return params;
       },
@@ -68,6 +71,7 @@
       clear(all) {
         this.skills = '';
         this.learn = '';
+        this.language = '';
         PIONEER_FLAGS.forEach(flag => { this[flag] = false; });
         if (all) Object.assign(this, { q: '', near: '', country: '' });
         document.querySelectorAll('[data-pioneer-skills], [data-pioneer-learn]').forEach(input => input.__tagify && input.__tagify.removeAllTags());

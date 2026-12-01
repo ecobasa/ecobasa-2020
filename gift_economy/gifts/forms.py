@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 from crispy_forms.layout import Fieldset as CrispyFieldset
 from django.contrib.gis import forms
 
+from communities.forms import LanguagesField, language_whitelist
 from gift_economy.gifts.skills.models import get_or_create_skill
 from gift_economy.gifts.things import WHITELISTED_KINDS, thing_named
 from .models import Listing
@@ -46,6 +47,8 @@ class ListingForm(forms.ModelForm):
             (VEHICLE_RIDE, _("Ride along: I come with it")),
         ],
     )
+    # Language teaching only: which languages are taught or to be learnt
+    languages = LanguagesField(required=False, label=_("Languages"))
     driving = forms.ChoiceField(
         label=_("Who drives?"), required=False, widget=forms.RadioSelect, choices=[
             (DRIVE_SELF, _("I drive it myself")),
@@ -66,7 +69,7 @@ class ListingForm(forms.ModelForm):
         model = Listing
         fields = (
             "type", "kind", "skill_name", "title", "plant_form", "variety", "harvest_year", "open_pollinated",
-            "hardiness_zone", "best_before", "size", "lend", "seats", "from_afar",
+            "hardiness_zone", "best_before", "size", "lend", "seats", "from_afar", "languages",
             "quantity", "unit", "level", "available",
             "description", "image", "categories", "public_good", "location_name", "location", "location_public",
         )
@@ -121,6 +124,7 @@ class ListingForm(forms.ModelForm):
         self.fields["size"].help_text = _("Clothes by height in cm, shoes in EU sizes. A wish also finds one size bigger.")
         if self.instance.pk and self.instance.skill_id:
             self.initial["skill_name"] = self.instance.skill.get_name()
+        self.fields["languages"].widget.attrs.update({"class": "form-input w-full", "data-languages": language_whitelist()})
         if not self.instance.pk and self.initial.get("kind", self.instance.kind) == Listing.KIND_KNOWLEDGE:
             # Advice usually works by call
             self.initial["from_afar"] = True
@@ -178,6 +182,9 @@ class ListingForm(forms.ModelForm):
             cleaned["seats"] = None
         if kind not in Listing.FROM_AFAR_KINDS:
             cleaned["from_afar"] = False
+        from gift_economy.gifts.skills.models import skill_slug_for_name
+        if kind not in Listing.SKILL_KINDS or skill_slug_for_name(skill_name) != Listing.LANGUAGE_TEACHING:
+            cleaned["languages"] = []
         if kind in Listing.PIECE_KINDS:
             cleaned["unit"] = ""
         if kind in Listing.CATEGORY_KINDS and title and not self.has_error("title"):
@@ -241,6 +248,14 @@ class ListingForm(forms.ModelForm):
             cleaned["size"] = None
         elif cleaned.get("size") and cleaned["size"] not in sizes:
             self.add_error("size", _("Shoes take a shoe size, clothes a size in cm."))
+
+    @property
+    def language_teaching_names(self):
+        """The names of Language Teaching in every language, lower case, as JSON: the form
+        asks which languages once one of them is the skill."""
+        import json
+        from gift_economy.gifts.skills.models import _taxonomy
+        return json.dumps([name.lower() for name in _taxonomy()[0].get(Listing.LANGUAGE_TEACHING, {}).values()])
 
     def _known_skill(self, name):
         """A skill of the taxonomy (in any language), or the one it already has."""

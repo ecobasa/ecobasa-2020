@@ -42,6 +42,12 @@ class LanguagesField(forms.Field):
         return list(dict.fromkeys(codes))
 
 
+def language_whitelist():
+    """The languages for a LanguagesField's Tagify (data-languages), by name in the current
+    language: set per request, in the form's __init__."""
+    return json.dumps([{"value": name, "code": code} for code, name in language_choices()])
+
+
 class MultiFileInput(ClearableFileInput):
     allow_multiple_selected = True
 
@@ -87,9 +93,7 @@ class CommunityForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["languages"].widget.attrs["data-languages"] = json.dumps(
-            [{"value": name, "code": code} for code, name in language_choices()]
-        )
+        self.fields["languages"].widget.attrs["data-languages"] = language_whitelist()
         if self.instance and self.instance.pk:
             from gift_economy.gifts.models import Listing
             wishes_initial = ', '.join(

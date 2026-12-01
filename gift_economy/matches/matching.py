@@ -65,6 +65,8 @@ class Side:
     climate: str = ""
     size: int | None = None
     from_afar: bool = False
+    # Language teaching: the languages taught or to be learnt
+    languages: tuple = ()
 
     @property
     def is_thing(self):
@@ -88,7 +90,7 @@ def side_of(listing):
                 route=route, countries=tuple(listing.countries) if listing.tour_id else (),
                 skill_id=listing.skill_id, title=listing.display_title if not listing.skill_id else "", kind=listing.kind,
                 thing_id=listing.thing_id, climate=listing.climate, size=listing.size,
-                from_afar=listing.from_afar and listing.kind in Listing.FROM_AFAR_KINDS)
+                from_afar=listing.from_afar and listing.kind in Listing.FROM_AFAR_KINDS, languages=tuple(listing.languages))
 
 
 def reaches(recipient, other, km):
@@ -148,7 +150,12 @@ def fit(a, b):
     if a.want == b.want or bool(a.skill_id) != bool(b.skill_id):
         return None
     if a.skill_id:
-        return Suggestion.REASON_SKILL if a.skill_id == b.skill_id else None
+        if a.skill_id != b.skill_id:
+            return None
+        # Language teaching: a language both name, unless one of them names none
+        if a.languages and b.languages and not set(a.languages) & set(b.languages):
+            return None
+        return Suggestion.REASON_SKILL
     if a.is_thing != b.is_thing:
         return None
     if a.is_thing:

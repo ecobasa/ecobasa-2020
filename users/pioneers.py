@@ -64,7 +64,8 @@ def pioneers():
 class PioneerFilters:
     """The filters of the pioneer map and list, from the query string: a search (name,
     about them, skills they offer), a country, skills they offer and skills they want to
-    learn (any of them), looking for a community, open to tour suggestions, with a vehicle. `near` (lat,lng) is where distances are measured
+    learn (any of them), a language they speak, looking for a community, open to tour
+    suggestions, with a vehicle. `near` (lat,lng) is where distances are measured
     from, `bbox` the map's visible area, `invite` the invitation page someone picks for."""
 
     FLAGS = ("looking", "tours", "vehicle")
@@ -76,6 +77,8 @@ class PioneerFilters:
         self.country = country if len(country) == 2 and country.isalpha() else ""
         self.skills = [name.strip('"') for name in _list(params.get("skills")) if name.strip('"')]
         self.learn = [name.strip('"') for name in _list(params.get("learn")) if name.strip('"')]
+        language = (params.get("language") or "").strip()
+        self.language = language if language and language.replace("-", "").isalpha() and len(language) <= 12 else ""
         self.looking, self.tours, self.vehicle = (params.get(flag) == "1" for flag in self.FLAGS)
         self.near = _point(params.get("near"))
         self.bbox = _bbox(params.get("bbox"))
@@ -93,6 +96,8 @@ class PioneerFilters:
             people = people.filter(pk__in=_skill_offers().filter(_any_skill(self.skills)).values("owner_id"))
         if self.learn:
             people = people.filter(pk__in=_skill_wishes().filter(_any_skill(self.learn)).values("owner_id"))
+        if self.language:
+            people = people.filter(languages__contains=[self.language])
         if self.looking:
             people = people.filter(looking_for_community=True)
         if self.tours:
@@ -142,9 +147,14 @@ def pioneer_list(request):
     countries = sorted(
         ((code, all_countries.name(code)) for code in codes if all_countries.name(code)), key=lambda pair: pair[1],
     )
+    from communities.models import language_name
+
+    spoken = {code for codes in pioneers().exclude(languages=[]).values_list("languages", flat=True) for code in codes}
+    languages = sorted(((code, language_name(code)) for code in spoken if language_name(code)), key=lambda pair: pair[1].lower())
     return render(request, "pioneers/pioneer_list.html", {
         "filters": filters,
         "countries": countries,
+        "languages": languages,
         "flag_choices": [
             ("looking", _("Looking for a community"), "fa-door-open"),
             ("tours", _("Open to tour suggestions"), "fa-route"),

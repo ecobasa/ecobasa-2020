@@ -225,6 +225,7 @@
   <script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.min.js"></script>
   {% include "users/_skill_tagify_js.html" %}
+  {% include "_languages_tagify.html" with input_id="id_languages" %}
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const locationInput = document.getElementById('id_location');
@@ -256,22 +257,6 @@
 
       applyTypeStyle();
       document.getElementById('id_type')?.addEventListener('change', applyTypeStyle);
-
-      // Languages by name, only ones Django knows; the input holds their codes
-      const languagesInput = document.getElementById('id_languages');
-      if (languagesInput && window.Tagify) {
-        const known = JSON.parse(languagesInput.dataset.languages || '[]');
-        const chosen = (languagesInput.value || '').split(',').map(s => s.trim()).filter(Boolean);
-        languagesInput.value = '';
-        const tagify = new Tagify(languagesInput, {
-          enforceWhitelist: true,
-          editTags: false,
-          whitelist: known,
-          dropdown: { enabled: 1, maxItems: 15, closeOnSelect: true, searchKeys: ['value'], highlightFirst: true },
-          originalInputValueFormat: vals => vals.map(v => v.code).join(','),
-        });
-        tagify.addTags(known.filter(language => chosen.includes(language.code)));
-      }
     });
   </script>
 {% endblock %}

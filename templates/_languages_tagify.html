@@ -1,0 +1,18 @@
+{# Languages by name, only ones Django knows (LanguagesField); the input `input_id` holds their codes. Needs Tagify. #}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('{{ input_id }}');
+  if (!input || !window.Tagify) return;
+  const known = JSON.parse(input.dataset.languages || '[]');
+  const chosen = (input.value || '').split(',').map(s => s.trim()).filter(Boolean);
+  input.value = '';
+  const tagify = new Tagify(input, {
+    enforceWhitelist: true,
+    editTags: false,
+    whitelist: known,
+    dropdown: { enabled: 1, maxItems: 15, closeOnSelect: true, searchKeys: ['value'], highlightFirst: true },
+    originalInputValueFormat: vals => vals.map(v => v.code).join(','),
+  });
+  tagify.addTags(known.filter(language => chosen.includes(language.code)));
+});
+</script>

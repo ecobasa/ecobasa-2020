@@ -199,6 +199,7 @@
 {% include "_vocabulary_select_js.html" %}
 {% include "events/_need_rows_js.html" %}
 <script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
+{% include "_languages_tagify.html" with input_id=form.languages.id_for_label %}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   // Back with an error: show the first one, it may be far down (under the map)
@@ -215,22 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const end = (h * 60 + m + durations[kind]) % (24 * 60);
     endsAt.value = String(Math.floor(end / 60)).padStart(2, '0') + ':' + String(end % 60).padStart(2, '0');
   });
-
-  // Languages by name, only ones Django knows; the input holds their codes
-  const languagesInput = document.getElementById('{{ form.languages.id_for_label }}');
-  if (languagesInput && window.Tagify) {
-    const known = JSON.parse(languagesInput.dataset.languages || '[]');
-    const chosen = (languagesInput.value || '').split(',').map(s => s.trim()).filter(Boolean);
-    languagesInput.value = '';
-    const tagify = new Tagify(languagesInput, {
-      enforceWhitelist: true,
-      editTags: false,
-      whitelist: known,
-      dropdown: { enabled: 1, maxItems: 15, closeOnSelect: true, searchKeys: ['value'], highlightFirst: true },
-      originalInputValueFormat: vals => vals.map(v => v.code).join(','),
-    });
-    tagify.addTags(known.filter(language => chosen.includes(language.code)));
-  }
 
   const locationInput = document.getElementById('{{ form.location.id_for_label }}');
   window.eventPicker = EcoMap.initLocationPicker({

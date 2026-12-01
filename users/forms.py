@@ -9,6 +9,7 @@ from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Layout, Field
 from croppie.fields import CroppieField
 
+from communities.forms import LanguagesField, language_whitelist
 from gift_economy.gifts.forms import Fieldset
 from .models import User
 from gift_economy.gifts.models import Listing, add_skill_offer, sync_skill_listings
@@ -156,10 +157,11 @@ class ProfileUpdateForm(forms.ModelForm):
         widget=forms.TextInput(attrs={"data-skill-tags": _("Popular skills to explore")}),
         help_text=_("Sharing what you need helps communities match you with the right people and experiences."),
     )
+    languages = LanguagesField(required=False, label=_("Languages"), help_text=_("The languages you speak."))
 
     class Meta:
         model = User
-        fields = ["name", "image", "about", "world", "ecobasa_what", "gender", "birth_date", "skills", "skill_wishes",
+        fields = ["name", "image", "about", "world", "ecobasa_what", "gender", "birth_date", "languages", "skills", "skill_wishes",
                   "location_name", "location", "country", "shows_on_map", "looking_for_community", "match_emails", "match_radius", "match_global"]
         widgets = {
             "location": forms.HiddenInput(),
@@ -195,6 +197,7 @@ class ProfileUpdateForm(forms.ModelForm):
         self.fields['birth_date'].widget.attrs.update({'class': 'form-input'})
         self.fields['gender'].help_text = _("Shown on your profile.")
         self.fields['birth_date'].help_text = _("Shown as your age on your profile, not the exact date.")
+        self.fields['languages'].widget.attrs.update({'class': text_input_class, 'data-languages': language_whitelist()})
         for fname in ('about', 'world', 'ecobasa_what'):
             if fname in self.fields:
                 self.fields[fname].widget.attrs.update({'class': textarea_class})
@@ -216,6 +219,7 @@ class ProfileUpdateForm(forms.ModelForm):
             Field("world"),
             Field("ecobasa_what"),
             Div(Field("gender"), Field("birth_date"), css_class="grid sm:grid-cols-2 gap-x-6"),
+            Field("languages"),
             Field("skills"),
             Field("skill_wishes"),
         )

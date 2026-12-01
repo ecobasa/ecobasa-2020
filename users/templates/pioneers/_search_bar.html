@@ -43,6 +43,15 @@
           <input data-pioneer-learn class="form-input w-full text-brown" value="{{ filters.learn|join:', ' }}"
                  data-skill-tags="{% trans 'Popular skills to explore' %}" placeholder="{% trans 'e.g. Permaculture, Yoga' %}">
         </div>
+        {% if languages %}
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider opacity-70 mb-2">{% trans "Speaks" %}</div>
+            <select class="form-select w-full rounded text-sm text-brown" x-model="$store.pioneerMap.language" @change="window.pioneerFiltersChanged()">
+              <option value="">{% trans "Any language" %}</option>
+              {% for code, name in languages %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+            </select>
+          </div>
+        {% endif %}
         <div class="space-y-1">
           {% for flag, label, icon in flag_choices %}
             <label class="flex items-center gap-2 cursor-pointer text-sm hover:bg-secondary hover:bg-opacity-10 rounded px-1 py-0.5">
