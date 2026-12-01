@@ -95,6 +95,7 @@ TOOLS = [
     ("scaffolding", "", "building-renovation", "Scaffolding", "Gerüst", "Andamio", "Échafaudage", "Rollgerüst|Baugerüst|Gerüstteile|scaffold"),
     ("trestle", "", "building-renovation", "Trestle", "Arbeitsbock", "Caballete", "Tréteau", "Böcke|sawhorse|Sägebock"),
     ("wheelbarrow", "", "garden-farm", "Wheelbarrow", "Schubkarre", "Carretilla", "Brouette", "Schubkarren|Karre"),
+    ("bucket", "", "garden-farm", "Bucket", "Eimer", "Cubo", "Seau", "pail|Wassereimer|balde"),
     ("concrete-mixer", "", "building-renovation", "Concrete mixer", "Betonmischer", "Hormigonera", "Bétonnière", "Mischmaschine|cement mixer"),
     ("mortar-mixer", "", "building-renovation", "Paddle mixer", "Rührwerk", "Batidora de mortero", "Malaxeur", "Rührquirl|Mörtelrührer"),
     ("plate-compactor", "", "building-renovation", "Plate compactor", "Rüttelplatte", "Compactadora", "Plaque vibrante", "Rüttler|compactor"),

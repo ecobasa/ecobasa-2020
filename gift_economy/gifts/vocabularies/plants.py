@@ -24,8 +24,10 @@ G = "garden-farm"
 H = "health-body"
 
 PLANTS = [
+    # A tree of any kind for all trees without an entry of their own
+    ("tree", "", S, "Tree", "Baum", "Árbol", "Arbre", "Laubbaum|Nadelbaum|Jungbaum|sapling|young tree|Setzling|árbol joven|jeune arbre"),
     # --- Pome fruit -----------------------------------------------------------------
-    ("fruit-tree", "", S, "Fruit tree", "Obstbaum", "Árbol frutal", "Arbre fruitier", "Obstgehölz|Hochstamm|Halbstamm|Buschbaum|Spindelbaum|Säulenobst|Streuobst|Spalierobst|Frutal"),
+    ("fruit-tree", "tree", S, "Fruit tree", "Obstbaum", "Árbol frutal", "Arbre fruitier", "Obstgehölz|Hochstamm|Halbstamm|Buschbaum|Spindelbaum|Säulenobst|Streuobst|Spalierobst|Frutal"),
     ("pome-fruit", "fruit-tree", S, "Pome fruit", "Kernobst", "Fruta de pepita", "Fruit à pépins", "Pomoideae"),
     ("apple", "pome-fruit", S, "Apple", "Apfel", "Manzano", "Pommier", "Malus domestica|Apfelbaum|Manzana|Pomme|Boskoop|Gravensteiner|Goldparmäne|Jakob Fischer|Topaz|Ontario|Berlepsch|Kaiser Wilhelm|Rheinischer Bohnapfel|Öpfel"),
     ("crab-apple", "apple", S, "Crab apple", "Holzapfel", "Manzano silvestre", "Pommier sauvage", "Malus sylvestris|Wildapfel|Zierapfel|Malus baccata|Beerenapfel"),
@@ -149,7 +151,7 @@ PLANTS = [
     ("ebbinge-silverberry", "elaeagnus", G, "Ebbinge's silverberry", "Wintergrüne Ölweide", "Eleagno de Ebbinge", "Chalef d'Ebbinge", "Elaeagnus × ebbingei|Elaeagnus ebbingei|Immergrüne Ölweide|Elaeagnus pungens"),
 
     # --- Nuts -----------------------------------------------------------------------
-    ("nut-tree", "", S, "Nut tree", "Schalenobst", "Fruto seco", "Fruit à coque", "Nussgehölz|Nussstrauch|Nüsse|nut tree|Frutos secos"),
+    ("nut-tree", "tree", S, "Nut tree", "Schalenobst", "Fruto seco", "Fruit à coque", "Nussgehölz|Nussstrauch|Nüsse|nut tree|Frutos secos"),
     ("walnut", "nut-tree", S, "Walnut", "Walnuss", "Nogal", "Noyer", "Juglans regia|Walnussbaum|Nussbaum|Baumnuss|Welschnuss|Nuez|Noix|Geisenheimer|Weinsberg|Franquette|Broadview|Red Moravian|Czerniowicki"),
     ("black-walnut", "walnut", S, "Black walnut", "Schwarznuss", "Nogal negro", "Noyer noir", "Juglans nigra|Amerikanische Schwarznuss"),
     ("heartnut", "walnut", S, "Heartnut", "Herznuss", "Nogal japonés", "Noyer du Japon", "Juglans ailantifolia|Japanische Walnuss|Juglans cinerea|Graunuss|Butternussbaum|Buartnut"),
