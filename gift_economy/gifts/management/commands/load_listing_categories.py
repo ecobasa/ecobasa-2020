@@ -25,7 +25,7 @@ CATEGORIES = [
     ("home", "children-toys",         "Children & Toys",         "Kinder & Spielzeug",          "Infancia y juguetes",        "Enfants & jouets", "fa-puzzle-piece"),
     ("home", "health-body",           "Health & Body care",      "Gesundheit & Körperpflege",   "Salud y cuidado personal",   "Santé & soins du corps", "fa-spa"),
     # ── On the Move ─────────────────────────────────────────────────────
-    ("move", "bikes-vehicles",        "Bikes & Vehicles",        "Fahrräder & Fahrzeuge",       "Bicicletas y vehículos",     "Vélos & véhicules", "fa-bicycle"),
+    ("move", "vehicles",              "Vehicles",                "Fahrzeuge",                   "Vehículos",                  "Véhicules", "fa-van-shuttle"),
     ("move", "camping-travel",        "Camping & Travel gear",   "Camping & Reisebedarf",       "Camping y viaje",            "Camping & voyage", "fa-campground"),
     # ── Culture & Learning ──────────────────────────────────────────────
     ("culture", "books-learning",     "Books & Learning",        "Bücher & Lernen",             "Libros y aprendizaje",       "Livres & apprentissage", "fa-book"),

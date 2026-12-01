@@ -53,7 +53,7 @@ TOOLS = [
     ("pliers", "", "workshop-repair", "Pliers", "Zange", "Alicates", "Pince", "Kombizange|Wasserpumpenzange"),
     ("wrench", "", "workshop-repair", "Wrench", "Schraubenschlüssel", "Llave inglesa", "Clé", "spanner|Maulschlüssel|Ringschlüssel|Gabelschlüssel"),
     ("socket-set", "wrench", "workshop-repair", "Socket set", "Steckschlüsselsatz", "Juego de llaves de vaso", "Coffret de douilles", "Knarrenkasten|Ratschenkasten|ratchet set"),
-    ("torque-wrench", "wrench", "bikes-vehicles", "Torque wrench", "Drehmomentschlüssel", "Llave dinamométrica", "Clé dynamométrique", ""),
+    ("torque-wrench", "wrench", "vehicles", "Torque wrench", "Drehmomentschlüssel", "Llave dinamométrica", "Clé dynamométrique", ""),
     ("clamp", "", "workshop-repair", "Clamp", "Schraubzwinge", "Sargento", "Serre-joint", "Zwinge|Klemme|Spannzwinge"),
     ("vice", "", "workshop-repair", "Vice", "Schraubstock", "Tornillo de banco", "Étau", "vise"),
     ("workbench", "", "workshop-repair", "Workbench", "Werkbank", "Banco de trabajo", "Établi", "Hobelbank"),
@@ -106,7 +106,7 @@ TOOLS = [
     ("pallet-truck", "", "building-renovation", "Pallet truck", "Hubwagen", "Transpaleta", "Transpalette", "Palettenhubwagen|Ameise"),
     ("hand-truck", "", "building-renovation", "Hand truck", "Sackkarre", "Carretilla de mano", "Diable", "dolly|Treppensackkarre"),
     ("block-and-tackle", "", "building-renovation", "Hoist", "Flaschenzug", "Polipasto", "Palan", "Kettenzug|Seilwinde|winch|Winde"),
-    ("jack", "", "bikes-vehicles", "Jack", "Wagenheber", "Gato hidráulico", "Cric", "Rangierwagenheber|car jack"),
+    ("jack", "", "vehicles", "Jack", "Wagenheber", "Gato hidráulico", "Cric", "Rangierwagenheber|car jack"),
     ("safety-gear", "", "building-renovation", "Safety gear", "Schutzausrüstung", "Equipo de protección", "Équipement de protection", "Schutzbrille|Gehörschutz|Atemschutz|Helm|safety goggles|ear defenders"),
     ("harness", "safety-gear", "building-renovation", "Safety harness", "Auffanggurt", "Arnés de seguridad", "Harnais", "Sicherungsgurt|Klettergurt"),
     # ── Energy, heating, water ───────────────────────────────────────────
@@ -164,7 +164,7 @@ TOOLS = [
     ("tent-party", "", "camping-travel", "Party tent", "Partyzelt", "Carpa", "Barnum", "Pavillon|Festzelt|marquee|gazebo"),
     ("folding-tables", "", "furniture", "Folding tables and benches", "Bierzeltgarnitur", "Mesas plegables", "Tables pliantes", "Festzeltgarnitur|Biertischgarnitur"),
     # ── On the move, camping ─────────────────────────────────────────────
-    ("bike-tools", "", "bikes-vehicles", "Bike tools", "Fahrradwerkzeug", "Herramientas de bicicleta", "Outils vélo", "Montageständer|repair stand|Kettennieter|Reifenheber|Konusschlüssel"),
+    ("bike-tools", "", "vehicles", "Bike tools", "Fahrradwerkzeug", "Herramientas de bicicleta", "Outils vélo", "Montageständer|repair stand|Kettennieter|Reifenheber|Konusschlüssel"),
     ("tent", "", "camping-travel", "Tent", "Zelt", "Tienda de campaña", "Tente", "Jurte|yurt|Tipi"),
     # ── Culture, electronics, children ───────────────────────────────────
     ("sound-system", "", "music-instruments", "Sound system", "Musikanlage", "Equipo de sonido", "Sono", "PA-Anlage|Lautsprecher|speaker|Verstärker|amplifier|Mischpult|mixer desk|Boxen"),
@@ -299,10 +299,10 @@ TOOLS = [
     ("post-driver", "", "garden-farm", "Post driver", "Pfahlramme", "Hincapostes", "Enfonce-pieux", "Pfostenramme|Pfahltreiber|fence post driver|Erdanker"),
     ("post-hole-digger", "auger", "garden-farm", "Post hole digger", "Pfostenlochspaten", "Cavahoyos", "Bêche tarière", "Lochspaten|Erdlochspaten"),
     # ── Air, lifting, tyres, drains ──────────────────────────────────────
-    ("bike-pump", "bike-tools", "bikes-vehicles", "Bike pump", "Fahrradpumpe", "Bomba de bicicleta", "Pompe à vélo", "Luftpumpe|Standpumpe|Minipumpe|track pump|floor pump|Fahrradluftpumpe"),
-    ("tyre-pump", "", "bikes-vehicles", "Car tyre pump", "Autopumpe", "Bomba de neumáticos", "Pompe à pneus", "Reifenpumpe|Fußpumpe|foot pump|Autoluftpumpe|12V-Luftpumpe"),
-    ("car-lift", "", "bikes-vehicles", "Car lift", "Hebebühne", "Elevador de coches", "Pont élévateur", "Autohebebühne|Scherenhebebühne|car lift|Zweisäulenhebebühne"),
-    ("tyre-changer", "", "bikes-vehicles", "Tyre changer", "Reifenmontiergerät", "Desmontadora de neumáticos", "Démonte-pneu", "Entreifer|Montiereisen|tyre lever|Reifenmontierhebel|Reifenwechsler"),
+    ("bike-pump", "bike-tools", "vehicles", "Bike pump", "Fahrradpumpe", "Bomba de bicicleta", "Pompe à vélo", "Luftpumpe|Standpumpe|Minipumpe|track pump|floor pump|Fahrradluftpumpe"),
+    ("tyre-pump", "", "vehicles", "Car tyre pump", "Autopumpe", "Bomba de neumáticos", "Pompe à pneus", "Reifenpumpe|Fußpumpe|foot pump|Autoluftpumpe|12V-Luftpumpe"),
+    ("car-lift", "", "vehicles", "Car lift", "Hebebühne", "Elevador de coches", "Pont élévateur", "Autohebebühne|Scherenhebebühne|car lift|Zweisäulenhebebühne"),
+    ("tyre-changer", "", "vehicles", "Tyre changer", "Reifenmontiergerät", "Desmontadora de neumáticos", "Démonte-pneu", "Entreifer|Montiereisen|tyre lever|Reifenmontierhebel|Reifenwechsler"),
     ("plunger", "", "water-sanitation", "Plunger", "Pömpel", "Desatascador", "Ventouse", "Saugglocke|Saugpfropf|Saugpfropfen|plunger|Gummisauger|Abflusssauger"),
     ("drain-snake", "drain-cleaner", "water-sanitation", "Drain snake", "Rohrreinigungsspirale", "Sonda desatascadora", "Furet", "Abflussspirale|Spirale|drain auger|Rohrspirale"),
     # ── Electronics tools ────────────────────────────────────────────────

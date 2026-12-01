@@ -189,7 +189,7 @@ MATERIALS = [
     ("clothes", "", "clothing-textiles", "Clothes", "Kleidung", "Ropa", "Vêtements", "Klamotten|Jacke|Hosen|Jeans|Pullover|jacket|Schuhe|shoes|Arbeitskleidung"),
     ("blanket", "", "clothing-textiles", "Blanket", "Decke", "Manta", "Couverture", "Decken|Wolldecke|Bettdecke|duvet|Steppdecke|Kuscheldecke|throw|Tagesdecke"),
     # ── On the move, camping ─────────────────────────────────────────────
-    ("bike-parts", "", "bikes-vehicles", "Bike parts", "Fahrradteile", "Piezas de bicicleta", "Pièces de vélo", "Fahrradschlauch|Reifen|tyre|Felge|Kette|Sattel"),
+    ("bike-parts", "", "vehicles", "Bike parts", "Fahrradteile", "Piezas de bicicleta", "Pièces de vélo", "Fahrradschlauch|Reifen|tyre|Felge|Kette|Sattel"),
     # ── Culture, electronics, children ───────────────────────────────────
     ("craft-supplies", "", "arts-crafts", "Craft supplies", "Bastelmaterial", "Material de manualidades", "Matériel de bricolage créatif", "Bastelfarben|Bastelbedarf|Wolle zum Basteln"),
     ("baby-clothes", "clothes", "children-toys", "Baby clothes", "Babykleidung", "Ropa de bebé", "Vêtements bébé", "Kinderkleidung|kids clothes"),
@@ -456,7 +456,7 @@ MATERIALS = [
     ("3d-filament", "", "electronics-computers", "3D printing filament", "3D-Filament", "Filamento 3D", "Filament 3D", "Filament|3D-Druck-Filament|PLA|PETG|ABS-Filament|TPU|filament spool|Filamentrolle"),
     ("lubricants", "", "workshop-repair", "Lubricants", "Schmierstoffe", "Lubricantes", "Lubrifiants", "Schmiermittel|Öle|oil|lubricant|Schmieröl"),
     ("chain-oil", "lubricants", "workshop-repair", "Chain oil", "Kettenöl", "Aceite de cadena", "Huile de chaîne", "Sägekettenöl|Kettensägenöl|Haftöl|Fahrradkettenöl|Kettenspray|chainsaw oil|bike chain oil|Bio-Kettenöl"),
-    ("motor-oil", "lubricants", "bikes-vehicles", "Motor oil", "Motoröl", "Aceite de motor", "Huile moteur", "engine oil|Zweitaktöl|2-Takt-Öl|Getriebeöl|gear oil|Hydrauliköl|hydraulic oil|Kompressoröl"),
+    ("motor-oil", "lubricants", "vehicles", "Motor oil", "Motoröl", "Aceite de motor", "Huile moteur", "engine oil|Zweitaktöl|2-Takt-Öl|Getriebeöl|gear oil|Hydrauliköl|hydraulic oil|Kompressoröl"),
     ("grease", "lubricants", "workshop-repair", "Grease", "Schmierfett", "Grasa", "Graisse", "Fett|grease|Lagerfett|Kupferpaste|copper grease|Fettpresse|Mehrzweckfett"),
     ("penetrating-oil", "lubricants", "workshop-repair", "Penetrating oil", "Rostlöser", "Aceite penetrante", "Dégrippant", "WD40|Kriechöl|Multifunktionsöl|penetrating oil|Rostentferner|rust remover|Kontaktspray"),
     ("silicone-spray", "lubricants", "workshop-repair", "Silicone spray", "Silikonspray", "Spray de silicona", "Spray silicone", "silicone spray|Gleitspray|Teflonspray|PTFE-Spray|Gummipflege"),

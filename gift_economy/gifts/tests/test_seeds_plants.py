@@ -255,7 +255,7 @@ def test_a_project_needs_a_vehicle_from_the_vocabulary():
     ("seeds_plants", "Tomate", ["seeds-plants"]),
     ("seeds_plants", "Kamille", ["health-body", "seeds-plants"]),  # a medicinal herb
     ("seeds_plants", "Färberwaid", ["clothing-textiles", "seeds-plants"]),  # a dye plant
-    ("vehicle", "Lastenrad", ["bikes-vehicles"]),
+    ("vehicle", "Lastenrad", ["vehicles"]),
     ("vehicle", "Wohnmobil", ["camping-travel"]),
 ])
 def test_seeds_and_vehicles_get_their_categories_from_what_they_are(kind, title, categories):
