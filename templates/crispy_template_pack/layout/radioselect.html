@@ -6,8 +6,8 @@
     <div>
       {% for choice in field.field.choices %}
         <div>
-          <label for="id_{{ field.id_for_label }}_{{ forloop.counter }}" class="inline-flex items-center">
-            <input type="radio" class="form-radio"{% if choice.0|stringformat:"s" == field.value|default_if_none:""|stringformat:"s" %} checked="checked"{% endif %} name="{{ field.html_name }}" id="id_{{ field.id_for_label }}_{{ forloop.counter }}" value="{{ choice.0|unlocalize }}" {{ field.field.widget.attrs|flatatt }}>
+          <label for="id_{{ field.html_name }}_{{ forloop.counter }}" class="inline-flex items-center">
+            <input type="radio" class="form-radio"{% if choice.0|stringformat:"s" == field.value|default_if_none:""|stringformat:"s" %} checked="checked"{% endif %} name="{{ field.html_name }}" id="id_{{ field.html_name }}_{{ forloop.counter }}" value="{{ choice.0|unlocalize }}" {{ field.field.widget.attrs|flatatt }}>
             <span class="ml-2">{{ choice.1|unlocalize }}</span>
           </label>
         </div>
