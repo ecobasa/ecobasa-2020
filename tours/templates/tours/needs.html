@@ -55,7 +55,13 @@
         {% for form in vehicles %}{% include "tours/_vehicle_row.html" %}{% endfor %}
       </div>
       <template id="vehicle-row-template">{% include "tours/_vehicle_row.html" with form=vehicles.empty_form %}</template>
-      <button type="button" class="btn btn-purple" @click="add()"><i class="fa fa-plus mr-1"></i>{% trans "Add a vehicle" %}</button>
+      <div class="flex flex-wrap gap-2">
+        {# The vehicles one offers with oneself at the wheel, a click to add #}
+        {% for listing in own_vehicles %}
+          <button type="submit" formaction="{% url 'tours:needs_vehicle' tour.slug %}" formnovalidate name="listing" value="{{ listing.pk }}" class="btn btn-purple"><i class="fa-solid fa-van-shuttle mr-1"></i>{% blocktrans with vehicle=listing.display_title %}Add your vehicle: {{ vehicle }}{% endblocktrans %}</button>
+        {% endfor %}
+        <button type="button" class="btn btn-purple" @click="add()"><i class="fa fa-plus mr-1"></i>{% trans "Add a vehicle" %}</button>
+      </div>
     </div>
 
     <h2>{% trans "We're still looking for" %}</h2>

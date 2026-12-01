@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.text import slugify
 
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Field
+from crispy_forms.layout import Div, Layout, Field
 from croppie.fields import CroppieField
 
 from gift_economy.gifts.forms import Fieldset
@@ -159,10 +159,11 @@ class ProfileUpdateForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["name", "image", "about", "world", "ecobasa_what", "skills", "skill_wishes",
+        fields = ["name", "image", "about", "world", "ecobasa_what", "gender", "birth_date", "skills", "skill_wishes",
                   "location_name", "location", "country", "shows_on_map", "looking_for_community", "match_emails", "match_radius", "match_global"]
         widgets = {
             "location": forms.HiddenInput(),
+            "birth_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }
 
     clear_image = forms.BooleanField(required=False, label=_("Remove current photo"))
@@ -188,8 +189,12 @@ class ProfileUpdateForm(forms.ModelForm):
         for fname in ('name', 'skills', 'skill_wishes', 'location_name'):
             if fname in self.fields:
                 self.fields[fname].widget.attrs.update({'class': text_input_class})
-        if 'country' in self.fields:
-            self.fields['country'].widget.attrs.update({'class': 'form-select'})
+        for fname in ('country', 'gender'):
+            if fname in self.fields:
+                self.fields[fname].widget.attrs.update({'class': 'form-select'})
+        self.fields['birth_date'].widget.attrs.update({'class': 'form-input'})
+        self.fields['gender'].help_text = _("Shown on your profile.")
+        self.fields['birth_date'].help_text = _("Shown as your age on your profile, not the exact date.")
         for fname in ('about', 'world', 'ecobasa_what'):
             if fname in self.fields:
                 self.fields[fname].widget.attrs.update({'class': textarea_class})
@@ -210,6 +215,7 @@ class ProfileUpdateForm(forms.ModelForm):
             Field("about"),
             Field("world"),
             Field("ecobasa_what"),
+            Div(Field("gender"), Field("birth_date"), css_class="grid sm:grid-cols-2 gap-x-6"),
             Field("skills"),
             Field("skill_wishes"),
         )

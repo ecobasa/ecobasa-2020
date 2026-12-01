@@ -113,6 +113,28 @@ def test_a_vehicle_lent_to_the_tour_becomes_its_vehicle(tour, organiser, boat_le
     assert not Tour.objects.get(pk=tour.pk).vehicles.exists()
 
 
+def test_a_vehicle_with_its_driver_brings_its_seats_and_its_owner(tour, organiser, django_capture_on_commit_callbacks):
+    ruth = person("Ruth")
+    need = Listing.objects.create(tour=tour, type=Listing.TYPE_WISH, kind=Listing.KIND_VEHICLE, title="Van")
+    bus = Listing.objects.create(owner=ruth, type=Listing.TYPE_OFFER, kind=Listing.KIND_VEHICLE, title="Van",
+                                 with_driver=True, seats=5)
+    with django_capture_on_commit_callbacks(execute=True):
+        match = Match(from_user=ruth, recipient=organiser, message="I'll drive")
+        match.target = need
+        match.save()
+        Contribution.objects.bulk_create([Contribution(match=match, listing=need), Contribution(match=match, listing=bus)])
+    answer(match, Match.STATUS_ACCEPTED, django_capture_on_commit_callbacks)
+    vehicle = tour.vehicles.get()
+    # Its own seats, its owner at the wheel and on the tour
+    assert (vehicle.seats, list(vehicle.drivers.all())) == (5, [ruth])
+    assert tour.travellers.filter(user=ruth).exists()
+    # It stays offered: not given away
+    assert bus.status == Listing.STATUS_OPEN
+    # Called off, the vehicle and its driver go again
+    answer(match, Match.STATUS_WITHDRAWN, django_capture_on_commit_callbacks)
+    assert not tour.vehicles.exists() and not tour.travellers.filter(user=ruth).exists()
+
+
 def test_a_reference_after_a_gift_taken_along_names_no_stay(visited, organiser):
     tour = visited.tour
     gift = Listing.objects.create(owner=person("Ana"), type=Listing.TYPE_WISH, kind=Listing.KIND_FOOD, title="Honey")

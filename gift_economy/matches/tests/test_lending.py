@@ -349,3 +349,12 @@ def test_vehicles_have_their_own_kind_and_are_lent_by_default(lender):
     client.post(reverse("gifts:create"), {"type": "offer", "kind": "vehicle", "title": "Transporter", "lend": "on"})
     van = Listing.objects.get(title="Transporter")
     assert list(Listing.objects.to_lend()) == [van]
+
+
+@pytest.mark.django_db
+def test_a_vehicle_can_come_with_its_owner_who_lets_someone_else_drive(lender):
+    _client_for(lender).post(reverse("gifts:create"), {
+        "type": "offer", "kind": "vehicle", "title": "Transporter", "vehicle_use": "ride", "driving": "other", "seats": "3",
+    })
+    van = Listing.objects.get(title="Transporter")
+    assert (van.with_driver, van.lend, van.seats, van.needs_driver, van.others_may_drive) == (True, False, 3, True, True)

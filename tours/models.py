@@ -1012,6 +1012,18 @@ class Vehicle(models.Model):
         verbose_name = _("Vehicle")
         verbose_name_plural = _("Vehicles")
 
+    @classmethod
+    def from_offer(cls, tour, listing):
+        """The vehicle someone offers with themself at the wheel (Listing.with_driver),
+        on the tour as it is on their offer."""
+        vehicle = cls.objects.create(
+            tour=tour, listing=listing, label=listing.display_title[:100], note=listing.description[:255],
+            image=listing.image or None, seats=listing.seats or 0,
+            others_may_drive=listing.others_may_drive, needs_driver=listing.needs_driver,
+        )
+        if listing.owner_id and not listing.needs_driver:
+            vehicle.drivers.add(listing.owner_id)
+        return vehicle
     def __str__(self):
         return self.label
 
@@ -1030,7 +1042,8 @@ def vehicle_from_match(match):
     """A match that covers a tour's vehicle need brings the tour its vehicle once it is
     accepted, and takes it away again if it is called off. Named after the offer it
     brings, else the need. Its seats fill the tour up to `max_people` (else the people on
-    it), the organiser at the wheel; the organisers can change that."""
+    it), the organiser at the wheel; the organisers can change that. A vehicle offered with
+    its driver brings its own seats, and its owner travels along at the wheel."""
     from gift_economy.gifts.models import Listing
 
     listings = [c.listing for c in match.contributions.select_related("listing__tour")]
@@ -1045,11 +1058,19 @@ def vehicle_from_match(match):
         others = vehicle_listing.contributions.filter(match__status=match.STATUS_ACCEPTED).exclude(match=match)
         if match.is_closed and not others.exists():
             tour.vehicles.filter(listing=vehicle_listing).delete()
+            if vehicle_listing.with_driver:
+                # Who only came with it (others come through a match, the organiser is one)
+                tour.travellers.filter(user_id=vehicle_listing.owner_id, match=None, is_organiser=False).delete()
         return None
     vehicle = tour.vehicles.filter(listing=vehicle_listing).first()
     if vehicle is not None:
         return vehicle
     people = tour.max_people or sum(t.people for t in tour.counted_travellers()) or 1
+    if vehicle_listing.with_driver:
+        owner_id = vehicle_listing.owner_id
+        if owner_id and not tour.travellers.filter(user_id=owner_id).exists():
+            Traveller.objects.create(tour=tour, user_id=owner_id)
+        return Vehicle.from_offer(tour, vehicle_listing)
     vehicle = Vehicle.objects.create(
         tour=tour, listing=vehicle_listing, label=vehicle_listing.display_title[:100],
         note=vehicle_listing.description[:255], seats=max(people - 1, 0), image=vehicle_listing.image or None,

@@ -26,6 +26,7 @@ urlpatterns = [
     path("<slug:slug>/plan/learn/", views.learn_add, name="learn_add"),
     path("<slug:slug>/looking-for/", views.needs, name="needs"),
     path("<slug:slug>/looking-for/add/", views.needs_add, name="needs_add"),
+    path("<slug:slug>/looking-for/vehicle/", views.needs_vehicle, name="needs_vehicle"),
     path("<slug:slug>/deliveries/", views.deliveries, name="deliveries"),
     path("<slug:slug>/deliveries/take/", views.delivery_take, name="delivery_take"),
     path("<slug:slug>/deliveries/not-this/", views.delivery_dismiss, name="delivery_dismiss"),

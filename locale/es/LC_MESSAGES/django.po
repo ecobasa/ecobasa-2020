@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:19+0100\n"
+"POT-Creation-Date: 2026-12-01 22:04+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: es\n"
@@ -326,11 +326,11 @@ msgstr "Habilidades populares para descubrir"
 #: communities/templates/communities/application_print.html:111
 #: communities/templates/communities/community_detail.html:342
 #: gift_economy/gifts/filters.py:45 gift_economy/gifts/filters.py:47
-#: gift_economy/gifts/models.py:547
-#: gift_economy/gifts/templates/gifts/listing_detail.html:335
-#: gift_economy/gifts/templates/gifts/listing_form.html:146
-#: gift_economy/matches/templates/matches/match_detail.html:245
-#: users/models.py:106 users/templates/users/detail.html:94
+#: gift_economy/gifts/models.py:562
+#: gift_economy/gifts/templates/gifts/listing_detail.html:343
+#: gift_economy/gifts/templates/gifts/listing_form.html:157
+#: gift_economy/matches/templates/matches/match_detail.html:246
+#: users/models.py:106 users/templates/users/detail.html:95
 msgid "Location"
 msgstr "Ubicación"
 
@@ -397,9 +397,10 @@ msgstr "Ya es miembro o ya se le ha preguntado."
 #: communities/forms.py:233 communities/models.py:1161
 #: communities/templates/communities/community_list.html:238
 #: communities/templates/communities/community_list.html:482
-#: gift_economy/gifts/models.py:397
+#: gift_economy/gifts/models.py:405
 #: gift_economy/gifts/templates/gifts/_filter_popover.html:21
 #: gift_economy/matches/templates/matches/matches_list.html:12
+#: tours/templates/tours/plan.html:40
 msgid "Type"
 msgstr "Tipo"
 
@@ -426,8 +427,8 @@ msgstr "Orden"
 #: events/templates/events/event_form.html:179
 #: gift_economy/gift_circles/templates/gift_circles/giftsheet.html:74
 #: gift_economy/gifts/templates/gifts/listing_delete_confirm.html:30
-#: gift_economy/gifts/templates/gifts/listing_detail.html:119
-#: gift_economy/gifts/templates/gifts/listing_form.html:164
+#: gift_economy/gifts/templates/gifts/listing_detail.html:127
+#: gift_economy/gifts/templates/gifts/listing_form.html:175
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -440,7 +441,7 @@ msgstr "Ya vivo aquí"
 #: communities/forms.py:318
 #: communities/templates/communities/community_detail.html:470
 #: events/forms.py:356 events/forms.py:415
-#: gift_economy/gifts/templates/gifts/listing_detail.html:222
+#: gift_economy/gifts/templates/gifts/listing_detail.html:230
 #: gift_economy/matches/forms.py:88 gift_economy/matches/models.py:104
 #: gift_economy/matches/models.py:407
 #: gift_economy/matches/templates/matches/email/match_message.html:35
@@ -450,7 +451,7 @@ msgstr "Ya vivo aquí"
 #: gift_economy/matches/templates/matches/email/match_response.txt:7
 #: homepage/contact.py:33 notifications/models.py:55
 #: templates/postman/write.html:77 tours/forms.py:448
-#: users/templates/users/detail.html:69
+#: users/templates/users/detail.html:70
 msgid "Message"
 msgstr "Mensaje"
 
@@ -541,7 +542,7 @@ msgstr "Slug"
 #: gift_economy/references/forms.py:15
 #: gift_economy/references/templates/references/email/reference_created.html:36
 #: gift_economy/references/templates/references/email/reference_created.txt:9
-#: users/templates/users/detail.html:132
+#: users/templates/users/detail.html:133
 msgid "Skills"
 msgstr "Habilidades"
 
@@ -553,7 +554,7 @@ msgstr ""
 "comunidad"
 
 #: communities/models.py:60 events/models.py:80
-#: gift_economy/gifts/models.py:413 gift_economy/gifts/skills/models.py:112
+#: gift_economy/gifts/models.py:421 gift_economy/gifts/skills/models.py:112
 #: gift_economy/gifts/templates/skills/_userskill_add_several_row.html:20
 #: tours/models.py:86
 msgid "Description"
@@ -596,7 +597,7 @@ msgid "Link to a video showing your community"
 msgstr "Enlace a un vídeo que muestre vuestra comunidad"
 
 #: communities/models.py:83 communities/templates/communities/_members.html:16
-#: gift_economy/gifts/templates/gifts/listing_detail.html:179
+#: gift_economy/gifts/templates/gifts/listing_detail.html:187
 #: gift_economy/matches/templates/matches/_person.html:11
 msgid "Ambassador"
 msgstr "Embajador·a"
@@ -668,12 +669,12 @@ msgstr "Tipo de comunidad"
 
 #: communities/models.py:135 events/models.py:114
 #: gift_economy/gifts/filters.py:44 support/models.py:31 tours/forms.py:393
-#: tours/models.py:655 users/models.py:105 users/templates/users/detail.html:94
+#: tours/models.py:655 users/models.py:105 users/templates/users/detail.html:95
 msgid "Country"
 msgstr "País"
 
 #: communities/models.py:140 events/models.py:113
-#: gift_economy/gifts/models.py:551 tours/models.py:654 users/models.py:107
+#: gift_economy/gifts/models.py:566 tours/models.py:654 users/models.py:107
 msgid "Geo Location"
 msgstr "Geolocalización"
 
@@ -758,7 +759,7 @@ msgstr "Solo adultos"
 
 #: communities/models.py:186
 #: communities/templates/communities/community_detail.html:316
-#: gift_economy/gifts/models.py:110 gift_economy/gifts/models.py:330
+#: gift_economy/gifts/models.py:110 gift_economy/gifts/models.py:338
 msgid "Children"
 msgstr "Niños"
 
@@ -893,7 +894,7 @@ msgid "A leader decides"
 msgstr "Decide una persona responsable"
 
 #: communities/models.py:250 communities/onboarding.py:223
-#: gift_economy/gifts/models.py:331
+#: gift_economy/gifts/models.py:339 users/models.py:124
 msgid "Other"
 msgstr "Otro"
 
@@ -1007,8 +1008,8 @@ msgstr "%(actor)s ha solicitado una estancia en comunidad en %(title)s"
 
 #: communities/models.py:515 events/models.py:63
 #: events/templates/events/event_detail.html:240
-#: gift_economy/gifts/models.py:536
-#: gift_economy/gifts/templates/gifts/listing_detail.html:176
+#: gift_economy/gifts/models.py:551
+#: gift_economy/gifts/templates/gifts/listing_detail.html:184
 #: gift_economy/references/models.py:210 tours/models.py:636
 #: tours/templates/tours/_stop_fields.html:18
 msgid "Community"
@@ -1019,7 +1020,7 @@ msgstr "Comunidad"
 #: communities/templates/communities/onboarding.html:10
 #: homepage/templates/homepage/search.html:40 templates/_navbar.html:40
 #: templates/_navbar.html:305 templates/dashboard/base.html:64
-#: users/templates/users/detail.html:76
+#: tours/templates/tours/plan.html:36 users/templates/users/detail.html:77
 msgid "Communities"
 msgstr "Comunidades"
 
@@ -1115,7 +1116,7 @@ msgid "Make member"
 msgstr "Aceptar como miembro"
 
 #: communities/models.py:789
-#: gift_economy/matches/templates/matches/match_detail.html:493
+#: gift_economy/matches/templates/matches/match_detail.html:494
 msgid "Please fill in or delete the part in brackets first."
 msgstr "Primero rellena o borra la parte entre corchetes."
 
@@ -1149,11 +1150,11 @@ msgid "I asked for a volunteer stay on these days."
 msgstr "He pedido una estancia en comunidad en estos días."
 
 #: communities/models.py:1047
-#: gift_economy/gifts/templates/gifts/listing_detail.html:311
+#: gift_economy/gifts/templates/gifts/listing_detail.html:319
 #: gift_economy/matches/models.py:78
 #: gift_economy/matches/templates/matches/_match_row.html:61
-#: gift_economy/matches/templates/matches/match_detail.html:162
-#: gift_economy/matches/templates/matches/match_detail.html:291
+#: gift_economy/matches/templates/matches/match_detail.html:163
+#: gift_economy/matches/templates/matches/match_detail.html:292
 #: gift_economy/matches/views.py:51
 msgid "Accepted"
 msgstr "Aceptado"
@@ -1620,19 +1621,19 @@ msgstr "Imprimir la solicitud"
 #: gift_economy/gift_circles/templates/gift_circles/invite.html:68
 #: gift_economy/gift_circles/templates/gift_circles/write.html:21
 #: gift_economy/gifts/templates/gifts/listing_delete_confirm.html:29
-#: gift_economy/gifts/templates/gifts/listing_form.html:162
+#: gift_economy/gifts/templates/gifts/listing_form.html:173
 #: gift_economy/gifts/templates/skills/userskill_add_several.html:41
-#: gift_economy/matches/templates/matches/match_detail.html:496
-#: gift_economy/matches/templates/matches/match_detail.html:521
-#: gift_economy/matches/templates/matches/match_detail.html:575
+#: gift_economy/matches/templates/matches/match_detail.html:497
+#: gift_economy/matches/templates/matches/match_detail.html:522
+#: gift_economy/matches/templates/matches/match_detail.html:576
 #: gift_economy/references/templates/references/_references.html:41
 #: support/templates/support/cancel.html:20
 #: support/templates/support/cancel_request.html:16
 #: support/templates/support/confirm.html:15 templates/base.html:45
 #: templates/postman/write.html:84 tours/templates/tours/_could_travel.html:54
 #: tours/templates/tours/ask_host.html:103 tours/templates/tours/invite.html:54
-#: tours/templates/tours/join.html:87 tours/templates/tours/plan.html:47
-#: tours/templates/tours/plan.html:145 tours/templates/tours/ride_form.html:43
+#: tours/templates/tours/join.html:87 tours/templates/tours/plan.html:76
+#: tours/templates/tours/plan.html:174 tours/templates/tours/ride_form.html:43
 #: tours/templates/tours/tour_form.html:67
 #: users/templates/users/confirm_email.html:17
 #: users/templates/users/register.html:41 users/templates/users/update.html:95
@@ -1802,8 +1803,8 @@ msgstr "No se pregunta con lo que habéis rellenado en «Así vivimos»."
 #: communities/templates/communities/community_detail.html:101
 #: events/templates/events/event_detail.html:81
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:46
-#: gift_economy/gifts/templates/gifts/listing_detail.html:115
 #: gift_economy/gifts/templates/gifts/listing_detail.html:123
+#: gift_economy/gifts/templates/gifts/listing_detail.html:131
 #: gift_economy/gifts/templates/gifts/mine.html:46
 #: gift_economy/references/templates/references/_reference_card.html:30
 #: tours/templates/tours/mine.html:30 tours/templates/tours/tour_detail.html:80
@@ -1854,7 +1855,7 @@ msgstr "opcional"
 #: tours/templates/tours/_route.html:136
 #: tours/templates/tours/_timeline_entry.html:13
 #: tours/templates/tours/_vehicle_row.html:50
-#: tours/templates/tours/plan.html:565
+#: tours/templates/tours/plan.html:675
 #: users/templates/pioneers/_filter_pills.html:8
 msgid "Remove"
 msgstr "Quitar"
@@ -1872,7 +1873,7 @@ msgid "Waiting for %(name)s's application"
 msgstr "Esperando la solicitud de %(name)s"
 
 #: communities/templates/communities/_visit_answer.html:7
-#: gift_economy/matches/templates/matches/match_detail.html:308
+#: gift_economy/matches/templates/matches/match_detail.html:309
 msgid "Agreed stay"
 msgstr "Fechas acordadas"
 
@@ -1880,7 +1881,7 @@ msgstr "Fechas acordadas"
 #: communities/views.py:877
 #: gift_economy/matches/templates/matches/email/match_response.html:33
 #: gift_economy/matches/templates/matches/email/match_response.txt:5
-#: gift_economy/matches/templates/matches/match_detail.html:330
+#: gift_economy/matches/templates/matches/match_detail.html:331
 msgid "Suggested stay"
 msgstr "Fechas propuestas"
 
@@ -1903,13 +1904,13 @@ msgstr "Proponer días para la visita"
 
 #: communities/templates/communities/_visit_answer.html:27
 #: communities/templates/communities/_visit_days.html:5
-#: gift_economy/matches/templates/matches/match_detail.html:380
+#: gift_economy/matches/templates/matches/match_detail.html:381
 msgid "Stay from"
 msgstr "Estancia desde"
 
 #: communities/templates/communities/_visit_answer.html:30
 #: communities/templates/communities/_visit_days.html:8
-#: gift_economy/matches/templates/matches/match_detail.html:385
+#: gift_economy/matches/templates/matches/match_detail.html:386
 msgid "Stay until"
 msgstr "Estancia hasta"
 
@@ -1920,7 +1921,7 @@ msgstr "Unas palabras, si quieres"
 #: communities/templates/communities/_visit_answer.html:37
 #: communities/templates/communities/apply.html:157
 #: gift_economy/gift_circles/templates/gift_circles/write.html:22
-#: gift_economy/matches/templates/matches/match_detail.html:483
+#: gift_economy/matches/templates/matches/match_detail.html:484
 #: templates/postman/write.html:87
 msgid "Send"
 msgstr "Enviar"
@@ -2065,17 +2066,17 @@ msgid "No gifts offered yet."
 msgstr "Todavía no ofrece regalos."
 
 #: communities/templates/communities/application_print.html:112
-#: users/templates/users/detail.html:117
+#: users/templates/users/detail.html:118
 msgid "About me"
 msgstr "Sobre mí"
 
 #: communities/templates/communities/application_print.html:113
-#: users/models.py:114 users/templates/users/detail.html:121
+#: users/models.py:114 users/templates/users/detail.html:122
 msgid "What do you do to make the world a better place?"
 msgstr "¿Qué haces para que el mundo sea un lugar mejor?"
 
 #: communities/templates/communities/application_print.html:114
-#: users/models.py:113 users/templates/users/detail.html:125
+#: users/models.py:113 users/templates/users/detail.html:126
 msgid "What would you like to use ecobasa mainly for?"
 msgstr "¿Para qué te gustaría usar ecobasa principalmente?"
 
@@ -2165,12 +2166,12 @@ msgstr "Siguiente"
 #: events/templates/events/event_list.html:287
 #: gift_economy/gifts/templates/gifts/listing_detail.html:47
 #: gift_economy/gifts/templates/gifts/search.html:502
-#: tours/templates/tours/plan.html:507
+#: tours/templates/tours/plan.html:604
 #: tours/templates/tours/tour_detail.html:29
 #: tours/templates/tours/tour_detail.html:360
 #: tours/templates/tours/tour_detail.html:395
-#: users/templates/pioneers/pioneer_list.html:315
-#: users/templates/users/detail.html:53
+#: users/templates/pioneers/pioneer_list.html:316
+#: users/templates/users/detail.html:54
 msgid "Close"
 msgstr "Cerrar"
 
@@ -2364,13 +2365,13 @@ msgstr "También se desea"
 #: events/templates/events/event_list.html:13 templates/postman/inbox.html:84
 #: tours/models.py:113 tours/models.py:881 tours/models.py:1004
 #: tours/templates/tours/_search_bar.html:49
-#: tours/templates/tours/tour_list.html:103 tours/views.py:1096
+#: tours/templates/tours/tour_list.html:103 tours/views.py:1100
 msgid "From"
 msgstr "Desde"
 
 #: communities/templates/communities/community_detail.html:467
 #: templates/postman/inbox.html:85 templates/postman/write.html:14
-#: tours/models.py:884 tours/models.py:1007 tours/views.py:1097
+#: tours/models.py:884 tours/models.py:1007 tours/views.py:1101
 msgid "To"
 msgstr "Hasta"
 
@@ -2470,9 +2471,9 @@ msgstr "¿Seguro?"
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:99
 #: gift_economy/gift_circles/templates/gift_circles/giftsheet.html:61
 #: gift_economy/gift_circles/templates/gift_circles/guest.html:28
-#: gift_economy/gifts/templates/gifts/listing_form.html:167
+#: gift_economy/gifts/templates/gifts/listing_form.html:178
 #: support/templates/support/manage.html:27 tours/templates/tours/join.html:94
-#: tours/templates/tours/needs.html:75 tours/templates/tours/plan.html:48
+#: tours/templates/tours/needs.html:81 tours/templates/tours/plan.html:77
 #: tours/templates/tours/tour_form.html:68
 msgid "Save"
 msgstr "Guardar"
@@ -2481,7 +2482,7 @@ msgstr "Guardar"
 #: events/templates/events/event_list.html:152
 #: gift_economy/gifts/templates/gifts/search.html:182
 #: tours/templates/tours/tour_list.html:174
-#: users/templates/pioneers/pioneer_list.html:133
+#: users/templates/pioneers/pioneer_list.html:134
 msgid "Map"
 msgstr "Mapa"
 
@@ -2489,7 +2490,7 @@ msgstr "Mapa"
 #: events/templates/events/event_list.html:156
 #: gift_economy/gifts/templates/gifts/search.html:195
 #: tours/templates/tours/tour_list.html:178
-#: users/templates/pioneers/pioneer_list.html:137
+#: users/templates/pioneers/pioneer_list.html:138
 msgid "List"
 msgstr "Lista"
 
@@ -2501,7 +2502,7 @@ msgstr "Nombre, lugar o habilidad…"
 #: communities/templates/communities/community_list.html:468
 #: events/templates/events/_search_bar.html:31
 #: gift_economy/gifts/templates/gifts/_filter_popover.html:8
-#: tours/templates/tours/_search_bar.html:31
+#: tours/templates/tours/_search_bar.html:31 tours/templates/tours/plan.html:30
 #: users/templates/pioneers/_search_bar.html:30
 msgid "Filters"
 msgstr "Filtros"
@@ -2518,7 +2519,7 @@ msgstr "Estado"
 #: events/templates/events/_search_bar.html:80
 #: gift_economy/gifts/templates/gifts/_filter_popover.html:76
 #: gift_economy/gifts/templates/gifts/search.html:247
-#: tours/templates/tours/_search_bar.html:74
+#: tours/templates/tours/_search_bar.html:74 tours/templates/tours/plan.html:57
 #: tours/templates/tours/tour_list.html:191
 #: tours/templates/tours/tour_list.html:228
 #: users/templates/pioneers/_search_bar.html:54
@@ -2533,7 +2534,7 @@ msgstr "Mostrar comunidades cerca de mí"
 #: communities/templates/communities/community_list.html:327
 #: events/templates/events/event_list.html:167
 #: gift_economy/gifts/templates/gifts/search.html:242
-#: users/templates/pioneers/pioneer_list.html:148
+#: users/templates/pioneers/pioneer_list.html:149
 msgid "results on map"
 msgstr "resultados en el mapa"
 
@@ -2543,7 +2544,7 @@ msgstr "Añadir comunidad"
 
 #: communities/templates/communities/community_list.html:360
 #: gift_economy/gifts/templates/gifts/search.html:271
-#: users/templates/pioneers/pioneer_list.html:175
+#: users/templates/pioneers/pioneer_list.html:176
 msgid "Switch map layer"
 msgstr "Cambiar estilo del mapa"
 
@@ -2551,26 +2552,26 @@ msgstr "Cambiar estilo del mapa"
 #: events/templates/events/event_list.html:371
 #: gift_economy/gifts/templates/gifts/search.html:276
 #: tours/templates/tours/tour_list.html:358
-#: users/templates/pioneers/pioneer_list.html:180
+#: users/templates/pioneers/pioneer_list.html:181
 msgid "Map style"
 msgstr "Estilo del mapa"
 
 #: communities/templates/communities/community_list.html:374
-#: gift_economy/gifts/templates/gifts/search.html:281 users/pioneers.py:145
+#: gift_economy/gifts/templates/gifts/search.html:281 users/pioneers.py:153
 msgid "ecobasa"
 msgstr "ecobasa"
 
 #: communities/templates/communities/community_list.html:383
 #: events/templates/events/event_list.html:371
 #: gift_economy/gifts/templates/gifts/search.html:286
-#: tours/templates/tours/tour_list.html:358 users/pioneers.py:145
+#: tours/templates/tours/tour_list.html:358 users/pioneers.py:153
 msgid "OpenStreetMap"
 msgstr "OpenStreetMap"
 
 #: communities/templates/communities/community_list.html:390
 #: events/templates/events/event_list.html:371
 #: gift_economy/gifts/templates/gifts/search.html:291
-#: tours/templates/tours/tour_list.html:358 users/pioneers.py:145
+#: tours/templates/tours/tour_list.html:358 users/pioneers.py:153
 msgid "Satellite"
 msgstr "Satélite"
 
@@ -2578,7 +2579,7 @@ msgstr "Satélite"
 #: events/templates/events/event_list.html:180
 #: gift_economy/gifts/templates/gifts/search.html:299
 #: tours/templates/tours/tour_list.html:207
-#: users/templates/pioneers/pioneer_list.html:193
+#: users/templates/pioneers/pioneer_list.html:194
 msgid "Loading…"
 msgstr "Cargando…"
 
@@ -2590,7 +2591,7 @@ msgstr "Buscar por nombre, lugar o habilidad"
 #: events/templates/events/event_list.html:195
 #: gift_economy/gifts/templates/gifts/search.html:350
 #: tours/templates/tours/tour_list.html:222
-#: users/templates/pioneers/pioneer_list.html:208
+#: users/templates/pioneers/pioneer_list.html:209
 msgid "All countries"
 msgstr "Todos los países"
 
@@ -2598,8 +2599,8 @@ msgstr "Todos los países"
 #: events/templates/events/event_list.html:168
 #: events/templates/events/event_list.html:201
 #: gift_economy/gifts/templates/gifts/search.html:364
-#: users/templates/pioneers/pioneer_list.html:149
-#: users/templates/pioneers/pioneer_list.html:216
+#: users/templates/pioneers/pioneer_list.html:150
+#: users/templates/pioneers/pioneer_list.html:217
 msgid "Clear all filters"
 msgstr "Quitar todos los filtros"
 
@@ -2745,7 +2746,7 @@ msgstr "Compromiso de trabajo hasta (horas por semana)"
 msgid "This community has no contact person."
 msgstr "Esta comunidad no tiene persona de contacto."
 
-#: communities/views.py:312 tours/views.py:1193
+#: communities/views.py:312 tours/views.py:1197
 #, python-format
 msgid "Your request has been sent to %(community)s!"
 msgstr "¡Tu solicitud se ha enviado a %(community)s!"
@@ -2808,7 +2809,7 @@ msgstr "%(name)s ya no es miembro."
 msgid "%(name)s is the ambassador now."
 msgstr "%(name)s es ahora embajador/a."
 
-#: communities/views.py:1043 tours/views.py:1008
+#: communities/views.py:1043 tours/views.py:1012
 #, python-format
 msgid "Your invitation has been sent to %(name)s."
 msgstr "Tu invitación se ha enviado a %(name)s."
@@ -2820,7 +2821,7 @@ msgstr "Vuestro proceso de admisión se ha guardado."
 #: events/apps.py:8 events/models.py:145
 #: events/templates/events/event_list.html:4
 #: homepage/templates/homepage/search.html:43 templates/_navbar.html:52
-#: templates/_navbar.html:308
+#: templates/_navbar.html:308 tours/templates/tours/plan.html:37
 msgid "Events"
 msgstr "Eventos"
 
@@ -2881,29 +2882,29 @@ msgstr "Elige una zona horaria de la lista."
 msgid "Please choose a picture."
 msgstr "Elige una imagen."
 
-#: events/forms.py:264 gift_economy/gifts/models.py:334
+#: events/forms.py:264 gift_economy/gifts/models.py:342
 msgid "Helping hands"
 msgstr "Manos que ayudan"
 
-#: events/forms.py:265 gift_economy/gifts/models.py:333
+#: events/forms.py:265 gift_economy/gifts/models.py:341
 #: gift_economy/matches/templates/matches/_stay_legend.html:4
 msgid "Knowledge"
 msgstr "Conocimiento"
 
 #: events/forms.py:266 gift_economy/gifts/models.py:177
-#: gift_economy/gifts/models.py:325
+#: gift_economy/gifts/models.py:333
 #: gift_economy/matches/templates/matches/_stay_legend.html:5
 msgid "Material"
 msgstr "Material"
 
 #: events/forms.py:267 gift_economy/gifts/models.py:167
-#: gift_economy/gifts/models.py:326
+#: gift_economy/gifts/models.py:334
 #: gift_economy/matches/templates/matches/_stay_legend.html:6
 msgid "Tool"
 msgstr "Herramienta"
 
 #: events/forms.py:268 gift_economy/gifts/models.py:187
-#: gift_economy/gifts/models.py:327 tours/models.py:1012
+#: gift_economy/gifts/models.py:335 tours/models.py:1012
 msgid "Vehicle"
 msgstr "Vehículo"
 
@@ -2912,7 +2913,7 @@ msgid "Something else"
 msgstr "Otra cosa"
 
 #: events/forms.py:271 events/models.py:75 gift_economy/gifts/filters.py:39
-#: gift_economy/gifts/models.py:399
+#: gift_economy/gifts/models.py:407
 msgid "Kind"
 msgstr "Tipo"
 
@@ -2932,7 +2933,7 @@ msgstr "p. ej. Carpintería, arcilla, una hormigonera"
 msgid "How many?"
 msgstr "¿Cuántos?"
 
-#: events/forms.py:288 gift_economy/gifts/models.py:416
+#: events/forms.py:288 gift_economy/gifts/models.py:424
 msgid "Unit"
 msgstr "Unidad"
 
@@ -2948,8 +2949,8 @@ msgstr "Detalles, p. ej. 15 cm de diámetro"
 msgid "Gift category (optional)"
 msgstr "Categoría de regalo (opcional)"
 
-#: events/forms.py:315 gift_economy/gifts/forms.py:129
-#: gift_economy/gifts/forms.py:136
+#: events/forms.py:315 gift_economy/gifts/forms.py:157
+#: gift_economy/gifts/forms.py:164
 msgid ""
 "Please choose one from the suggestions, so others with the same can find it."
 msgstr ""
@@ -3402,16 +3403,16 @@ msgid "Host"
 msgstr "Anfitrión/a"
 
 #: events/models.py:73 events/templates/events/event_detail.html:243
-#: gift_economy/gifts/models.py:570 tours/models.py:137 tours/models.py:438
+#: gift_economy/gifts/models.py:585 tours/models.py:137 tours/models.py:438
 #: tours/templates/tours/_need_tour.html:5
 msgid "Tour"
 msgstr "Tour"
 
-#: events/models.py:79 gift_economy/gifts/models.py:406 tours/models.py:85
+#: events/models.py:79 gift_economy/gifts/models.py:414 tours/models.py:85
 msgid "Title"
 msgstr "Título"
 
-#: events/models.py:81 gift_economy/gifts/models.py:414 tours/models.py:87
+#: events/models.py:81 gift_economy/gifts/models.py:422 tours/models.py:87
 #: users/models.py:101
 msgid "image"
 msgstr "imagen"
@@ -3510,7 +3511,7 @@ msgstr "Enlace de vídeo"
 msgid "Timezone"
 msgstr "Zona horaria"
 
-#: events/models.py:144 gift_economy/gifts/models.py:541
+#: events/models.py:144 gift_economy/gifts/models.py:556
 #: gift_economy/matches/templates/matches/calendar.html:88 tours/models.py:632
 msgid "Event"
 msgstr "Evento"
@@ -3639,7 +3640,7 @@ msgstr "Todavía se necesita"
 msgid "Someone offered this"
 msgstr "Alguien lo ha ofrecido"
 
-#: events/templates/events/_need_pill.html:3 gift_economy/gifts/models.py:566
+#: events/templates/events/_need_pill.html:3 gift_economy/gifts/models.py:581
 #: gift_economy/gifts/templates/gifts/listing_detail.html:86
 msgid "Covered"
 msgstr "Cubierto"
@@ -3682,7 +3683,8 @@ msgid "Search events, skills, materials, places…"
 msgstr "Buscar eventos, habilidades, materiales, lugares…"
 
 #: events/templates/events/_search_bar.html:38
-#: tours/templates/tours/_search_bar.html:38 tours/templates/tours/plan.html:76
+#: tours/templates/tours/_search_bar.html:38
+#: tours/templates/tours/plan.html:105
 msgid "Show"
 msgstr "Mostrar"
 
@@ -3726,7 +3728,7 @@ msgstr "Mostrar eventos cerca de mí"
 #: events/templates/events/ask_to_join.html:15
 #: events/templates/events/ask_to_join.html:37
 #: events/templates/events/event_detail.html:307
-#: gift_economy/gifts/templates/gifts/listing_detail.html:202
+#: gift_economy/gifts/templates/gifts/listing_detail.html:210
 #: gift_economy/matches/templates/matches/_suggestion_row.html:15
 #: tours/templates/tours/_tours_going_there.html:18
 #: tours/templates/tours/join.html:4 tours/templates/tours/join.html:14
@@ -3806,7 +3808,7 @@ msgid "someone offered this, waiting for an answer"
 msgstr "alguien lo ha ofrecido, esperando respuesta"
 
 #: events/templates/events/event_detail.html:135
-#: gift_economy/gifts/templates/gifts/listing_detail.html:209
+#: gift_economy/gifts/templates/gifts/listing_detail.html:217
 #: gift_economy/matches/templates/matches/_suggestion_row.html:15
 msgid "Help with this"
 msgstr "Ayudar con esto"
@@ -3923,8 +3925,8 @@ msgstr "Cuando termina, se archiva y queda en ecobasa como registro."
 msgid "Who hosts it?"
 msgstr "¿Quién lo organiza?"
 
-#: events/templates/events/event_form.html:47 gift_economy/gifts/forms.py:133
-#: gift_economy/gifts/templates/gifts/listing_form.html:52
+#: events/templates/events/event_form.html:47 gift_economy/gifts/forms.py:161
+#: gift_economy/gifts/templates/gifts/listing_form.html:53
 msgid "What is it?"
 msgstr "¿Qué es?"
 
@@ -3976,7 +3978,7 @@ msgstr "Día"
 
 #: events/templates/events/event_form.html:151
 #: users/templates/pioneers/_pioneer_card.html:31
-#: users/templates/pioneers/pioneer_list.html:355
+#: users/templates/pioneers/pioneer_list.html:361
 msgid "Invite"
 msgstr "Invitar"
 
@@ -3994,7 +3996,7 @@ msgstr ""
 "las tiene."
 
 #: events/templates/events/event_form.html:169
-#: tours/templates/tours/needs.html:71
+#: tours/templates/tours/needs.html:77
 msgid "Add a need"
 msgstr "Añadir una necesidad"
 
@@ -4062,7 +4064,7 @@ msgid "Leave the dates empty if you only bring or send something."
 msgstr "Deja las fechas vacías si solo traes o envías algo."
 
 #: events/templates/events/offer_help.html:72
-#: gift_economy/gifts/templates/gifts/listing_detail.html:269
+#: gift_economy/gifts/templates/gifts/listing_detail.html:277
 msgid "Send offer"
 msgstr "Enviar oferta"
 
@@ -4300,14 +4302,14 @@ msgstr "Escribas"
 
 #: gift_economy/gift_circles/models.py:193
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:88
-#: gift_economy/gifts/models.py:302 tours/models.py:1153
+#: gift_economy/gifts/models.py:310 tours/models.py:1174
 msgid "Offer"
 msgstr "Oferta"
 
 #: gift_economy/gift_circles/models.py:193
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:87
-#: gift_economy/gifts/models.py:302 gift_economy/references/models.py:207
-#: tours/models.py:1154
+#: gift_economy/gifts/models.py:310 gift_economy/references/models.py:207
+#: tours/models.py:1175
 msgid "Wish"
 msgstr "Deseo"
 
@@ -4324,23 +4326,23 @@ msgstr "Cumplido"
 
 #: gift_economy/gift_circles/models.py:224
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:55
-#: gift_economy/gifts/models.py:423 gift_economy/gifts/models.py:658
+#: gift_economy/gifts/models.py:431 gift_economy/gifts/models.py:675
 msgid "To lend"
 msgstr "Para prestar"
 
 #: gift_economy/gift_circles/models.py:225
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:57
-#: gift_economy/gifts/templates/gifts/listing_detail.html:250
+#: gift_economy/gifts/templates/gifts/listing_detail.html:258
 #: gift_economy/matches/forms.py:21 gift_economy/matches/models.py:596
-#: gift_economy/matches/templates/matches/match_detail.html:396
+#: gift_economy/matches/templates/matches/match_detail.html:397
 msgid "Borrow from"
 msgstr "Pedir prestado desde"
 
 #: gift_economy/gift_circles/models.py:226
 #: gift_economy/gift_circles/templates/gift_circles/_giftsheet_entries.html:58
-#: gift_economy/gifts/templates/gifts/listing_detail.html:255
+#: gift_economy/gifts/templates/gifts/listing_detail.html:263
 #: gift_economy/matches/forms.py:25 gift_economy/matches/models.py:597
-#: gift_economy/matches/templates/matches/match_detail.html:403
+#: gift_economy/matches/templates/matches/match_detail.html:404
 msgid "Borrow until"
 msgstr "Pedir prestado hasta"
 
@@ -4364,9 +4366,9 @@ msgstr "Idea"
 msgid "Ideas"
 msgstr "Ideas"
 
-#: gift_economy/gift_circles/models.py:356 gift_economy/gifts/forms.py:73
+#: gift_economy/gift_circles/models.py:356 gift_economy/gifts/forms.py:101
 #: gift_economy/references/forms.py:16 gift_economy/references/models.py:139
-#: users/forms.py:196
+#: users/forms.py:201
 msgid "Photo"
 msgstr "Foto"
 
@@ -5708,7 +5710,7 @@ msgid "With an email they get the results too."
 msgstr "Con un correo también reciben los resultados."
 
 #: gift_economy/gift_circles/templates/gift_circles/giftsheet.html:49
-#: tours/templates/tours/plan.html:109 tours/templates/tours/plan.html:508
+#: tours/templates/tours/plan.html:138 tours/templates/tours/plan.html:605
 msgid "Add"
 msgstr "Añadir"
 
@@ -5891,6 +5893,7 @@ msgid "Open it in its own tab"
 msgstr "Abrir en una pestaña aparte"
 
 #: gift_economy/gift_circles/templates/gift_circles/video_call.html:37
+#: tours/templates/tours/plan.html:324
 msgid "Full screen"
 msgstr "Pantalla completa"
 
@@ -5966,7 +5969,7 @@ msgid "In an hour: %(title)s"
 msgstr "Dentro de una hora: %(title)s"
 
 #: gift_economy/gift_circles/views.py:90 gift_economy/gift_circles/views.py:278
-#: tours/views.py:1224
+#: tours/views.py:1228
 msgid "Saved."
 msgstr "Guardado."
 
@@ -6046,38 +6049,70 @@ msgstr "Buscar"
 msgid "Please upload a photo."
 msgstr "Sube una foto, por favor."
 
-#: gift_economy/gifts/forms.py:39 gift_economy/gifts/models.py:332
-#: gift_economy/gifts/models.py:404 gift_economy/gifts/models.py:660
+#: gift_economy/gifts/forms.py:43
+msgid "What happens with it?"
+msgstr "¿Qué pasa con él?"
+
+#: gift_economy/gifts/forms.py:44
+msgid "Give it away"
+msgstr "Regalarlo"
+
+#: gift_economy/gifts/forms.py:45
+msgid "Lend it: people borrow it and bring it back"
+msgstr "Prestarlo: la gente lo toma prestado y lo devuelve"
+
+#: gift_economy/gifts/forms.py:46 gift_economy/gifts/models.py:435
+msgid "Ride along: I come with it"
+msgstr "Viajar conmigo: yo voy con él"
+
+#: gift_economy/gifts/forms.py:50
+msgid "Who drives?"
+msgstr "¿Quién conduce?"
+
+#: gift_economy/gifts/forms.py:51
+msgid "I drive it myself"
+msgstr "Conduzco yo"
+
+#: gift_economy/gifts/forms.py:52
+msgid "I drive, others may drive too"
+msgstr "Conduzco yo, otras personas también pueden conducir"
+
+#: gift_economy/gifts/forms.py:53 gift_economy/gifts/models.py:438
+msgid "I come along, but someone else has to drive"
+msgstr "Voy con él, pero otra persona tiene que conducir"
+
+#: gift_economy/gifts/forms.py:58 gift_economy/gifts/models.py:340
+#: gift_economy/gifts/models.py:412 gift_economy/gifts/models.py:677
 #: gift_economy/gifts/skills/models.py:116
 #: gift_economy/gifts/templates/gifts/_choice_radio.html:6
 #: gift_economy/matches/templates/matches/_stay_legend.html:3
 msgid "Skill"
 msgstr "Habilidad"
 
-#: gift_economy/gifts/forms.py:42
+#: gift_economy/gifts/forms.py:61
 msgid "e.g. Carpentry, Solar energy, Cooking"
 msgstr "p. ej. Carpintería, Energía solar, Cocina"
 
-#: gift_economy/gifts/forms.py:69
+#: gift_economy/gifts/forms.py:97
 msgid "Optional: how many or how much you offer or wish for."
 msgstr "Opcional: cuántos o cuánto ofreces o deseas."
 
-#: gift_economy/gifts/forms.py:71
+#: gift_economy/gifts/forms.py:99
 msgid "no unit"
 msgstr "sin unidad"
 
-#: gift_economy/gifts/forms.py:78
+#: gift_economy/gifts/forms.py:106
 msgid "e.g. Ochsenherz, Golden Bantam, Lange Rote"
 msgstr "p. ej. Corazón de buey, Golden Bantam, Lange Rote"
 
-#: gift_economy/gifts/forms.py:80
-#: gift_economy/gifts/templates/gifts/listing_detail.html:107
+#: gift_economy/gifts/forms.py:108
+#: gift_economy/gifts/templates/gifts/listing_detail.html:115
 msgid "Its seeds can be saved again and come true (not an F1 hybrid)."
 msgstr ""
 "Sus semillas se pueden volver a guardar y salen fieles a la variedad (no es "
 "un híbrido F1)."
 
-#: gift_economy/gifts/forms.py:87
+#: gift_economy/gifts/forms.py:115
 msgid ""
 "For perennials: the coldest winter night they survive. For a wish: the zone "
 "where it will grow."
@@ -6085,7 +6120,7 @@ msgstr ""
 "Para plantas perennes: la noche de invierno más fría que aguantan. Para un "
 "deseo: la zona donde va a crecer."
 
-#: gift_economy/gifts/forms.py:90
+#: gift_economy/gifts/forms.py:118
 msgid ""
 "Optional: the date on the label. Food is often still good long after it; it "
 "stays listed."
@@ -6093,7 +6128,7 @@ msgstr ""
 "Opcional: la fecha de la etiqueta. Los alimentos suelen estar bien mucho "
 "después; la oferta sigue publicada."
 
-#: gift_economy/gifts/forms.py:93
+#: gift_economy/gifts/forms.py:121
 msgid ""
 "Clothes by height in cm, shoes in EU sizes. A wish also finds one size "
 "bigger."
@@ -6101,19 +6136,19 @@ msgstr ""
 "Ropa por altura en cm, zapatos en tallas EU. Un deseo también encuentra una "
 "talla más."
 
-#: gift_economy/gifts/forms.py:126
+#: gift_economy/gifts/forms.py:154
 msgid "Which skill?"
 msgstr "¿Qué habilidad?"
 
-#: gift_economy/gifts/forms.py:131
+#: gift_economy/gifts/forms.py:159
 msgid "Name a skill or say what for."
 msgstr "Nombra una habilidad o di para qué."
 
-#: gift_economy/gifts/forms.py:179
+#: gift_economy/gifts/forms.py:219
 msgid "Set on the map where it is found."
 msgstr "Marca en el mapa dónde se encuentra."
 
-#: gift_economy/gifts/forms.py:203
+#: gift_economy/gifts/forms.py:243
 msgid "Shoes take a shoe size, clothes a size in cm."
 msgstr "Los zapatos llevan número de zapato, la ropa una talla en cm."
 
@@ -6169,11 +6204,11 @@ msgstr "Materiales"
 msgid "Vehicles"
 msgstr "Vehículos"
 
-#: gift_economy/gifts/models.py:108 gift_economy/gifts/models.py:328
+#: gift_economy/gifts/models.py:108 gift_economy/gifts/models.py:336
 msgid "Seeds & plants"
 msgstr "Semillas y plantas"
 
-#: gift_economy/gifts/models.py:109 gift_economy/gifts/models.py:329
+#: gift_economy/gifts/models.py:109 gift_economy/gifts/models.py:337
 msgid "Food & harvest"
 msgstr "Alimentos y cosecha"
 
@@ -6246,177 +6281,187 @@ msgstr "Otra cosa"
 msgid "Vocabulary: other things"
 msgstr "Vocabulario: otras cosas"
 
-#: gift_economy/gifts/models.py:382
+#: gift_economy/gifts/models.py:390
 msgid "Beginner"
 msgstr "Principiante"
 
-#: gift_economy/gifts/models.py:383
+#: gift_economy/gifts/models.py:391
 msgid "Intermediate"
 msgstr "Intermedio"
 
-#: gift_economy/gifts/models.py:384
+#: gift_economy/gifts/models.py:392
 msgid "Advanced"
 msgstr "Avanzado"
 
-#: gift_economy/gifts/models.py:385
+#: gift_economy/gifts/models.py:393
 msgid "Expert"
 msgstr "Experto/a"
 
-#: gift_economy/gifts/models.py:394
+#: gift_economy/gifts/models.py:402
 msgid "Random Id"
 msgstr "ID aleatorio"
 
-#: gift_economy/gifts/models.py:411
+#: gift_economy/gifts/models.py:419
 #: gift_economy/gifts/templates/gifts/listing_detail.html:82
-#: gift_economy/gifts/templates/gifts/listing_form.html:78
+#: gift_economy/gifts/templates/gifts/listing_form.html:79
 msgid "Recognized as"
 msgstr "Reconocido como"
 
-#: gift_economy/gifts/models.py:415 tours/forms.py:621 tours/models.py:1156
+#: gift_economy/gifts/models.py:423 tours/forms.py:621 tours/models.py:1177
 #: tours/templates/tours/_could_travel.html:40
 msgid "How many / how much?"
 msgstr "¿Cuánto / cuántos?"
 
-#: gift_economy/gifts/models.py:419
+#: gift_economy/gifts/models.py:427
 #: gift_economy/gifts/templates/gifts/listing_detail.html:90
 #: gift_economy/gifts/templates/skills/userskill_add_several.html:24
 #: gift_economy/matches/templates/matches/_skill_pill.html:2
 msgid "Level"
 msgstr "Nivel"
 
-#: gift_economy/gifts/models.py:420
+#: gift_economy/gifts/models.py:428
 msgid "Available to teach / share"
 msgstr "Disponible para enseñar / compartir"
 
-#: gift_economy/gifts/models.py:426
+#: gift_economy/gifts/models.py:436 tours/models.py:996
+msgid "Seats besides the driver"
+msgstr "Plazas además del conductor/a"
+
+#: gift_economy/gifts/models.py:437
+#: gift_economy/gifts/templates/gifts/listing_detail.html:105
+#: tours/models.py:1001 tours/templates/tours/tour_detail.html:321
+msgid "Others may drive too"
+msgstr "Otras personas también pueden conducir"
+
+#: gift_economy/gifts/models.py:441
 #: gift_economy/gifts/templates/gifts/listing_detail.html:91
 #: gift_economy/matches/templates/matches/_suggestion_row.html:10
 msgid "Also from afar"
 msgstr "También a distancia"
 
-#: gift_economy/gifts/models.py:429
+#: gift_economy/gifts/models.py:444
 msgid "Variety"
 msgstr "Variedad"
 
-#: gift_economy/gifts/models.py:430
+#: gift_economy/gifts/models.py:445
 msgid "Harvest year"
 msgstr "Año de cosecha"
 
-#: gift_economy/gifts/models.py:431
-#: gift_economy/gifts/templates/gifts/listing_detail.html:107
+#: gift_economy/gifts/models.py:446
+#: gift_economy/gifts/templates/gifts/listing_detail.html:115
 msgid "Open-pollinated"
 msgstr "De polinización abierta"
 
-#: gift_economy/gifts/models.py:442
+#: gift_economy/gifts/models.py:457
 msgctxt "plant form"
 msgid "Seeds"
 msgstr "Semillas"
 
-#: gift_economy/gifts/models.py:443
+#: gift_economy/gifts/models.py:458
 msgid "Young plant"
 msgstr "Planta joven"
 
-#: gift_economy/gifts/models.py:444
+#: gift_economy/gifts/models.py:459
 msgid "Cutting"
 msgstr "Esqueje"
 
-#: gift_economy/gifts/models.py:445
+#: gift_economy/gifts/models.py:460
 msgid "Scion wood"
 msgstr "Púa de injerto"
 
-#: gift_economy/gifts/models.py:446
+#: gift_economy/gifts/models.py:461
 msgid "Rootstock"
 msgstr "Portainjerto"
 
-#: gift_economy/gifts/models.py:447
+#: gift_economy/gifts/models.py:462
 msgid "Offshoot or division"
 msgstr "Acodo o división"
 
-#: gift_economy/gifts/models.py:448
+#: gift_economy/gifts/models.py:463
 msgid "Tuber or bulb"
 msgstr "Tubérculo o bulbo"
 
-#: gift_economy/gifts/models.py:450
+#: gift_economy/gifts/models.py:465
 msgid "Form"
 msgstr "Forma"
 
-#: gift_economy/gifts/models.py:456
-#: gift_economy/gifts/templates/gifts/listing_detail.html:104
+#: gift_economy/gifts/models.py:471
+#: gift_economy/gifts/templates/gifts/listing_detail.html:112
 msgid "Hardy to"
 msgstr "Resistente al frío hasta"
 
-#: gift_economy/gifts/models.py:457
+#: gift_economy/gifts/models.py:472
 #, python-brace-format
 msgid "Zone {zone} (to {temperature} °C)"
 msgstr "Zona {zone} (hasta {temperature} °C)"
 
-#: gift_economy/gifts/models.py:463
+#: gift_economy/gifts/models.py:478
 #: gift_economy/gifts/templates/gifts/listing_detail.html:94
 msgid "Best before"
 msgstr "Consumir preferentemente antes de"
 
-#: gift_economy/gifts/models.py:473
+#: gift_economy/gifts/models.py:488
 msgid "Size"
 msgstr "Talla"
 
-#: gift_economy/gifts/models.py:475
+#: gift_economy/gifts/models.py:490
 msgid "Clothes (height in cm)"
 msgstr "Ropa (altura en cm)"
 
-#: gift_economy/gifts/models.py:476
+#: gift_economy/gifts/models.py:491
 msgid "Shoes (EU)"
 msgstr "Zapatos (EU)"
 
-#: gift_economy/gifts/models.py:494
+#: gift_economy/gifts/models.py:509
 msgid "Tropical: warm all year"
 msgstr "Tropical: cálido todo el año"
 
-#: gift_economy/gifts/models.py:495
+#: gift_economy/gifts/models.py:510
 msgid "Subtropical: hot humid summers, mild winters"
 msgstr "Subtropical: veranos cálidos y húmedos, inviernos suaves"
 
-#: gift_economy/gifts/models.py:496
+#: gift_economy/gifts/models.py:511
 msgid "Mediterranean: dry hot summers, mild wet winters"
 msgstr "Mediterráneo: veranos secos y cálidos, inviernos suaves y húmedos"
 
-#: gift_economy/gifts/models.py:497
+#: gift_economy/gifts/models.py:512
 msgid "Dry: steppe or desert"
 msgstr "Seco: estepa o desierto"
 
-#: gift_economy/gifts/models.py:498
+#: gift_economy/gifts/models.py:513
 msgid "Temperate: mild summers, cool winters (also tropical highlands)"
 msgstr ""
 "Templado: veranos suaves, inviernos frescos (también tierras altas "
 "tropicales)"
 
-#: gift_economy/gifts/models.py:499
+#: gift_economy/gifts/models.py:514
 msgid "Continental: warm summers, cold winters"
 msgstr "Continental: veranos cálidos, inviernos fríos"
 
-#: gift_economy/gifts/models.py:500
+#: gift_economy/gifts/models.py:515
 msgid "Cool: short summers, long cold winters"
 msgstr "Frío: veranos cortos, inviernos largos y fríos"
 
-#: gift_economy/gifts/models.py:501
+#: gift_economy/gifts/models.py:516
 msgid "Alpine: high mountains, very short season"
 msgstr "Alpino: alta montaña, temporada muy corta"
 
-#: gift_economy/gifts/models.py:531
+#: gift_economy/gifts/models.py:546
 msgid "Owner"
 msgstr "Responsable"
 
-#: gift_economy/gifts/models.py:544
-#: gift_economy/gifts/templates/gifts/listing_form.html:79
+#: gift_economy/gifts/models.py:559
+#: gift_economy/gifts/templates/gifts/listing_form.html:80
 msgid "Categories"
 msgstr "Categorías"
 
-#: gift_economy/gifts/models.py:556
-#: gift_economy/gifts/templates/gifts/listing_detail.html:276
+#: gift_economy/gifts/models.py:571
+#: gift_economy/gifts/templates/gifts/listing_detail.html:284
 msgid "Public good"
 msgstr "Bien común"
 
-#: gift_economy/gifts/models.py:557
-#: gift_economy/gifts/templates/gifts/listing_detail.html:277
+#: gift_economy/gifts/models.py:572
+#: gift_economy/gifts/templates/gifts/listing_detail.html:285
 msgid ""
 "For things found out there, like a fruit tree or wood in the forest. Doesn't "
 "need to be requested and accepted. Everybody can edit and delete it."
@@ -6425,113 +6470,118 @@ msgstr ""
 "bosque. No hace falta pedirlo ni aceptarlo. Todo el mundo puede editarlo y "
 "borrarlo."
 
-#: gift_economy/gifts/models.py:562
+#: gift_economy/gifts/models.py:577
 msgid "Show this place exactly — nobody lives here"
 msgstr "Mostrar este lugar exacto: aquí no vive nadie"
 
-#: gift_economy/gifts/models.py:563
+#: gift_economy/gifts/models.py:578
 msgid ""
 "Otherwise others see only roughly where it is until a match is accepted."
 msgstr ""
 "Si no, los demás solo ven más o menos dónde está hasta que se acepte un "
 "match."
 
-#: gift_economy/gifts/models.py:579
+#: gift_economy/gifts/models.py:594
 msgid "Listing"
 msgstr "Publicación"
 
-#: gift_economy/gifts/models.py:580
+#: gift_economy/gifts/models.py:595
 msgid "Listings"
 msgstr "Publicaciones"
 
-#: gift_economy/gifts/models.py:654
+#: gift_economy/gifts/models.py:669
+#: gift_economy/gifts/templates/gifts/listing_detail.html:103
+msgid "Vehicle with driver"
+msgstr "Vehículo con conductor/a"
+
+#: gift_economy/gifts/models.py:671
 msgid "Tool to lend"
 msgstr "Herramienta para prestar"
 
-#: gift_economy/gifts/models.py:654
+#: gift_economy/gifts/models.py:671
 msgid "Tool to borrow"
 msgstr "Herramienta para pedir prestada"
 
-#: gift_economy/gifts/models.py:656
+#: gift_economy/gifts/models.py:673
 msgid "Vehicle to lend"
 msgstr "Vehículo para prestar"
 
-#: gift_economy/gifts/models.py:656
+#: gift_economy/gifts/models.py:673
 msgid "Vehicle to borrow"
 msgstr "Vehículo para pedir prestado"
 
-#: gift_economy/gifts/models.py:658
+#: gift_economy/gifts/models.py:675
 msgid "To borrow"
 msgstr "Para pedir prestado"
 
-#: gift_economy/gifts/models.py:660
+#: gift_economy/gifts/models.py:677
 #: gift_economy/gifts/templates/gifts/_choice_radio.html:6
 msgid "Learn a skill"
 msgstr "Aprender una habilidad"
 
-#: gift_economy/gifts/models.py:873
+#: gift_economy/gifts/models.py:890
 #, python-format
 msgid "Shoe size %(size)s"
 msgstr "Número de zapato %(size)s"
 
-#: gift_economy/gifts/models.py:874
+#: gift_economy/gifts/models.py:891
 #, python-format
 msgid "Size %(size)s"
 msgstr "Talla %(size)s"
 
-#: gift_economy/gifts/models.py:991
+#: gift_economy/gifts/models.py:1009
 #, python-format
 msgid "%(promised)s of %(amount)s promised"
 msgstr "%(promised)s de %(amount)s prometidos"
 
-#: gift_economy/gifts/models.py:1064
+#: gift_economy/gifts/models.py:1082
 msgid "offered to help with your wish"
 msgstr "ofreció ayuda con tu deseo"
 
-#: gift_economy/gifts/models.py:1064
+#: gift_economy/gifts/models.py:1082
 msgid "wants to fulfill your wish"
 msgstr "quiere cumplir tu deseo"
 
-#: gift_economy/gifts/models.py:1065
+#: gift_economy/gifts/models.py:1083
 msgid "is interested in your skill"
 msgstr "está interesado/a en tu habilidad"
 
-#: gift_economy/gifts/models.py:1065
+#: gift_economy/gifts/models.py:1083
 msgid "is interested in your offer"
 msgstr "está interesado/a en tu oferta"
 
-#: gift_economy/gifts/models.py:1067
+#: gift_economy/gifts/models.py:1085
 msgid "offered to help with the wish"
 msgstr "ofreció ayuda con el deseo"
 
-#: gift_economy/gifts/models.py:1067
+#: gift_economy/gifts/models.py:1085
 msgid "wants to fulfill the wish"
 msgstr "quiere cumplir el deseo"
 
-#: gift_economy/gifts/models.py:1068
+#: gift_economy/gifts/models.py:1086
 msgid "is interested in the skill"
 msgstr "está interesado/a en la habilidad"
 
-#: gift_economy/gifts/models.py:1068
+#: gift_economy/gifts/models.py:1086
 msgid "is interested in the offer"
 msgstr "está interesado/a en la oferta"
 
-#: gift_economy/gifts/models.py:1073
+#: gift_economy/gifts/models.py:1091
 #, python-format
 msgid "%(actor)s offered to help with: %(title)s"
 msgstr "%(actor)s ofreció ayuda con: %(title)s"
 
-#: gift_economy/gifts/models.py:1074
+#: gift_economy/gifts/models.py:1092
 #, python-format
 msgid "%(actor)s wants to fulfill your wish: %(title)s"
 msgstr "%(actor)s quiere cumplir tu deseo: %(title)s"
 
-#: gift_economy/gifts/models.py:1076
+#: gift_economy/gifts/models.py:1094
 #, python-format
 msgid "%(actor)s is interested in your skill: %(title)s"
 msgstr "A %(actor)s le interesa tu habilidad: %(title)s"
 
-#: gift_economy/gifts/models.py:1077
+#: gift_economy/gifts/models.py:1095
 #, python-format
 msgid "%(actor)s is interested in your offer: %(title)s"
 msgstr "A %(actor)s le interesa tu oferta: %(title)s"
@@ -6642,112 +6692,125 @@ msgid "Past its date, often still good: look, smell, taste."
 msgstr "Pasada la fecha, a menudo sigue bien: mira, huele, prueba."
 
 #: gift_economy/gifts/templates/gifts/listing_detail.html:104
+#, python-format
+msgid "%(seats)s seat besides the driver"
+msgid_plural "%(seats)s seats besides the driver"
+msgstr[0] "%(seats)s plaza además del conductor/a"
+msgstr[1] "%(seats)s plazas además del conductor/a"
+
+#: gift_economy/gifts/templates/gifts/listing_detail.html:106
+#: tours/models.py:1000 tours/templates/tours/tour_detail.html:320
+msgid "Still needs a driver"
+msgstr "Aún necesita conductor/a"
+
+#: gift_economy/gifts/templates/gifts/listing_detail.html:112
 msgid "The hardiness zone where it will grow"
 msgstr "La zona de rusticidad donde va a crecer"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:104
+#: gift_economy/gifts/templates/gifts/listing_detail.html:112
 msgid "The coldest winter night it survives"
 msgstr "La noche de invierno más fría que aguanta"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:105
+#: gift_economy/gifts/templates/gifts/listing_detail.html:113
 #, python-format
 msgid "Harvested %(year)s"
 msgstr "Cosecha %(year)s"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:105
+#: gift_economy/gifts/templates/gifts/listing_detail.html:113
+#: users/templates/users/_age_gender.html:2
 #, python-format
 msgid "%(years)s year old"
 msgid_plural "%(years)s years old"
 msgstr[0] "%(years)s año"
 msgstr[1] "%(years)s años"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:106
+#: gift_economy/gifts/templates/gifts/listing_detail.html:114
 msgid "Seeds grow best in a climate like the one they were grown in."
 msgstr "Las semillas crecen mejor en un clima como aquel en que se cultivaron."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:133
+#: gift_economy/gifts/templates/gifts/listing_detail.html:141
 msgid "How you can learn it here"
 msgstr "Cómo puedes aprenderlo aquí"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:133
+#: gift_economy/gifts/templates/gifts/listing_detail.html:141
 msgid "How they learned it and what they offer"
 msgstr "Cómo lo aprendieron y qué ofrecen"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:134
+#: gift_economy/gifts/templates/gifts/listing_detail.html:142
 msgid "No description provided."
 msgstr "Sin descripción."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:137
+#: gift_economy/gifts/templates/gifts/listing_detail.html:145
 msgid "Currently not available to teach / share."
 msgstr "Ahora no está disponible para enseñar / compartir."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:140
+#: gift_economy/gifts/templates/gifts/listing_detail.html:148
 #, python-format
 msgid "Everyone who offers or looks for %(skill)s"
 msgstr "Todos los que ofrecen o buscan %(skill)s"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:147
+#: gift_economy/gifts/templates/gifts/listing_detail.html:155
 msgid "Already lent"
 msgstr "Ya prestada"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:154
+#: gift_economy/gifts/templates/gifts/listing_detail.html:162
 #, python-format
 msgid "There is %(counter)s of it to lend."
 msgid_plural "There are %(counter)s of them to lend at once."
 msgstr[0] "Hay %(counter)s para prestar."
 msgstr[1] "Hay %(counter)s que se pueden prestar a la vez."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:156
+#: gift_economy/gifts/templates/gifts/listing_detail.html:164
 msgid "Not lent on any coming day: ask for the days you need it."
 msgstr "No está prestada ningún día próximo: pide los días que la necesitas."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:168
+#: gift_economy/gifts/templates/gifts/listing_detail.html:176
 msgid "Offer from"
 msgstr "Oferta de"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:168
+#: gift_economy/gifts/templates/gifts/listing_detail.html:176
 msgid "Wish from"
 msgstr "Deseo de"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:209
+#: gift_economy/gifts/templates/gifts/listing_detail.html:217
 msgid "Learn it here"
 msgstr "Apréndelo aquí"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:216
-#: gift_economy/gifts/templates/gifts/listing_detail.html:269
+#: gift_economy/gifts/templates/gifts/listing_detail.html:224
+#: gift_economy/gifts/templates/gifts/listing_detail.html:277
 msgid "Express Interest"
 msgstr "Mostrar interés"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:216
+#: gift_economy/gifts/templates/gifts/listing_detail.html:224
 msgid "Offer to fulfill this wish"
 msgstr "Ofrecerte a cumplir este deseo"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:227
+#: gift_economy/gifts/templates/gifts/listing_detail.html:235
 msgid "How much would you like?"
 msgstr "¿Cuánto te gustaría?"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:227
+#: gift_economy/gifts/templates/gifts/listing_detail.html:235
 msgid "How much do you bring?"
 msgstr "¿Cuánto traes?"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:228
+#: gift_economy/gifts/templates/gifts/listing_detail.html:236
 #, python-format
 msgid "%(amount)s left"
 msgstr "quedan %(amount)s"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:234
+#: gift_economy/gifts/templates/gifts/listing_detail.html:242
 msgid "Proposed meeting location"
 msgstr "Lugar de encuentro propuesto"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:250
+#: gift_economy/gifts/templates/gifts/listing_detail.html:258
 msgid "Lend from"
 msgstr "Prestar desde"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:255
+#: gift_economy/gifts/templates/gifts/listing_detail.html:263
 msgid "Lend until"
 msgstr "Prestar hasta"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:260
+#: gift_economy/gifts/templates/gifts/listing_detail.html:268
 msgid ""
 "Times are optional: without them it is for whole days. Without a last day, "
 "for one day."
@@ -6755,59 +6818,59 @@ msgstr ""
 "Las horas son opcionales: sin ellas es por días completos. Sin último día, "
 "por un día."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:263
+#: gift_economy/gifts/templates/gifts/listing_detail.html:271
 msgid "Proposed date (optional)"
 msgstr "Fecha propuesta (opcional)"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:283
+#: gift_economy/gifts/templates/gifts/listing_detail.html:291
 msgid "Log in to express interest"
 msgstr "Inicia sesión para mostrar interés"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:283
+#: gift_economy/gifts/templates/gifts/listing_detail.html:291
 msgid "Log in to fulfill this wish"
 msgstr "Inicia sesión para cumplir este deseo"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:292
+#: gift_economy/gifts/templates/gifts/listing_detail.html:300
 msgid "Incoming Interests"
 msgstr "Interés recibido"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:309
+#: gift_economy/gifts/templates/gifts/listing_detail.html:317
 #: gift_economy/matches/models.py:77
 #: gift_economy/matches/templates/matches/_match_row.html:57
-#: gift_economy/matches/templates/matches/match_detail.html:160
+#: gift_economy/matches/templates/matches/match_detail.html:161
 msgid "Pending"
 msgstr "Pendiente"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:313
+#: gift_economy/gifts/templates/gifts/listing_detail.html:321
 #: gift_economy/matches/models.py:79
 #: gift_economy/matches/templates/matches/_match_row.html:69
 #: gift_economy/matches/templates/matches/match_detail.html:49
-#: gift_economy/matches/templates/matches/match_detail.html:166
-#: gift_economy/matches/templates/matches/match_detail.html:293
+#: gift_economy/matches/templates/matches/match_detail.html:167
+#: gift_economy/matches/templates/matches/match_detail.html:294
 #: gift_economy/matches/views.py:52 gift_economy/references/models.py:233
 #: tours/models.py:649
 msgid "Declined"
 msgstr "Rechazado"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:315
+#: gift_economy/gifts/templates/gifts/listing_detail.html:323
 #: gift_economy/matches/models.py:81
 #: gift_economy/matches/templates/matches/_match_row.html:73
-#: gift_economy/matches/templates/matches/match_detail.html:170
-#: gift_economy/matches/templates/matches/match_detail.html:295
+#: gift_economy/matches/templates/matches/match_detail.html:171
+#: gift_economy/matches/templates/matches/match_detail.html:296
 #: gift_economy/matches/views.py:53
 msgid "Withdrawn"
 msgstr "Retirado"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:317
+#: gift_economy/gifts/templates/gifts/listing_detail.html:325
 #: gift_economy/matches/templates/matches/_match_row.html:77
 msgid "Counter"
 msgstr "Contrapropuesta"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:325
+#: gift_economy/gifts/templates/gifts/listing_detail.html:333
 msgid "No interests yet."
 msgstr "Todavía no hay interés."
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:335
+#: gift_economy/gifts/templates/gifts/listing_detail.html:343
 #: tours/models.py:117 tours/templates/tours/ask_host.html:14
 #: tours/templates/tours/plan.html:4 tours/templates/tours/plan.html:19
 #: tours/templates/tours/plan.html:21
@@ -6815,7 +6878,7 @@ msgstr "Todavía no hay interés."
 msgid "Route"
 msgstr "Ruta"
 
-#: gift_economy/gifts/templates/gifts/listing_detail.html:412
+#: gift_economy/gifts/templates/gifts/listing_detail.html:420
 msgid "Roughly here"
 msgstr "Más o menos aquí"
 
@@ -6834,19 +6897,19 @@ msgstr "Crear una oferta o un deseo"
 msgid "For %(name)s"
 msgstr "Para %(name)s"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:41
+#: gift_economy/gifts/templates/gifts/listing_form.html:42
 msgid "Offer or wish?"
 msgstr "¿Oferta o deseo?"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:59
+#: gift_economy/gifts/templates/gifts/listing_form.html:60
 msgid "You want to learn it by doing, with someone who has it."
 msgstr "Quieres aprenderla haciendo, con alguien que la tiene."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:60
+#: gift_economy/gifts/templates/gifts/listing_form.html:61
 msgid "You share or teach it."
 msgstr "La compartes o la enseñas."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:61
+#: gift_economy/gifts/templates/gifts/listing_form.html:62
 msgid ""
 "More than you can eat: a harvest, preserves, or food saved from being thrown "
 "away."
@@ -6854,7 +6917,7 @@ msgstr ""
 "Más de lo que puedes comer: una cosecha, conservas o alimentos que se iban a "
 "tirar."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:62
+#: gift_economy/gifts/templates/gifts/listing_form.html:63
 msgid ""
 "What children grow out of: outdoor clothes, shoes, toys, sports gear. "
 "Childcare is a skill."
@@ -6862,32 +6925,32 @@ msgstr ""
 "Lo que se les queda pequeño a los niños: ropa de exterior, zapatos, "
 "juguetes, material deportivo. El cuidado infantil es una habilidad."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:63
+#: gift_economy/gifts/templates/gifts/listing_form.html:64
 msgid "Advice or know-how, e.g. someone who has built a rocket stove before."
 msgstr ""
 "Consejo o experiencia, p. ej. alguien que ya ha construido una estufa cohete."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:64
+#: gift_economy/gifts/templates/gifts/listing_form.html:65
 msgid "Help on site, with or without a particular skill."
 msgstr "Ayuda en el lugar, con o sin una habilidad concreta."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:71
+#: gift_economy/gifts/templates/gifts/listing_form.html:72
 msgid "Which crop or plant?"
 msgstr "¿Qué cultivo o planta?"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:71
+#: gift_economy/gifts/templates/gifts/listing_form.html:72
 msgid "Which food?"
 msgstr "¿Qué alimento?"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:71
+#: gift_economy/gifts/templates/gifts/listing_form.html:72
 msgid "Which vehicle?"
 msgstr "¿Qué vehículo?"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:71
+#: gift_economy/gifts/templates/gifts/listing_form.html:72
 msgid "What for?"
 msgstr "¿Para qué?"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:75
+#: gift_economy/gifts/templates/gifts/listing_form.html:76
 msgid ""
 "e.g. building the roof truss, planning our food forest, moving house on "
 "Saturday"
@@ -6895,45 +6958,38 @@ msgstr ""
 "p. ej. construir la estructura del tejado, planificar nuestro bosque "
 "comestible, mudanza el sábado"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:76
+#: gift_economy/gifts/templates/gifts/listing_form.html:77
 msgid "e.g. Tomato, Bush bean, Calendula, Apple, Hazel"
 msgstr "p. ej. Tomate, Judía enana, Caléndula, Manzano, Avellano"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:76
+#: gift_economy/gifts/templates/gifts/listing_form.html:77
 msgid "Choose from the suggestions; the variety goes below."
 msgstr "Elige de las sugerencias; la variedad va abajo."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:81
+#: gift_economy/gifts/templates/gifts/listing_form.html:82
 msgid "e.g. Courgette, Apple, Eggs, Jam, Bread, Peanut butter"
 msgstr "p. ej. Calabacín, Manzana, Huevo, Mermelada, Pan, Crema de cacahuete"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:81
-#: gift_economy/gifts/templates/gifts/listing_form.html:83
+#: gift_economy/gifts/templates/gifts/listing_form.html:82
+#: gift_economy/gifts/templates/gifts/listing_form.html:84
 msgid "Choose from the suggestions; say more in the description."
 msgstr "Elige de las sugerencias; cuenta más en la descripción."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:82
+#: gift_economy/gifts/templates/gifts/listing_form.html:83
 msgid "e.g. Cargo bike, Van, Trailer, Campervan"
 msgstr "p. ej. Bicicleta de carga, Furgoneta, Remolque, Autocaravana"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:82
+#: gift_economy/gifts/templates/gifts/listing_form.html:83
 msgid "Choose from the suggestions."
 msgstr "Elige de las sugerencias."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:83
+#: gift_economy/gifts/templates/gifts/listing_form.html:84
 msgid "e.g. Rain trousers, Rubber boots, Balance bike, Lunch box"
 msgstr ""
 "p. ej. Pantalón de lluvia, Botas de agua, Bicicleta sin pedales, Fiambrera"
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:102
-msgid "Lend it: people borrow it for some days or hours and bring it back"
-msgstr "Prestarlo: la gente lo toma prestado unos días u horas y lo devuelve"
-
-#: gift_economy/gifts/templates/gifts/listing_form.html:103
-msgid "Borrow it: you need it for some days or hours and bring it back"
-msgstr "Pedirlo prestado: lo necesitas unos días u horas y lo devuelves"
-
-#: gift_economy/gifts/templates/gifts/listing_form.html:104
+#: gift_economy/gifts/templates/gifts/listing_form.html:101
+#: gift_economy/gifts/templates/gifts/listing_form.html:115
 msgid ""
 "Requests say from when until when. You get a lending calendar in your "
 "dashboard."
@@ -6941,7 +6997,23 @@ msgstr ""
 "Las solicitudes indican desde cuándo hasta cuándo. Tendrás un calendario de "
 "préstamos en tu panel."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:105
+#: gift_economy/gifts/templates/gifts/listing_form.html:103
+msgid ""
+"Tours looking for a vehicle find you, and you travel along with them. Others "
+"find you on the pioneer map."
+msgstr ""
+"Los tours que buscan un vehículo te encuentran, y viajas con ellos. Otras "
+"personas te encuentran en el mapa de pioneros."
+
+#: gift_economy/gifts/templates/gifts/listing_form.html:113
+msgid "Lend it: people borrow it for some days or hours and bring it back"
+msgstr "Prestarlo: la gente lo toma prestado unos días u horas y lo devuelve"
+
+#: gift_economy/gifts/templates/gifts/listing_form.html:114
+msgid "Borrow it: you need it for some days or hours and bring it back"
+msgstr "Pedirlo prestado: lo necesitas unos días u horas y lo devuelves"
+
+#: gift_economy/gifts/templates/gifts/listing_form.html:116
 msgid ""
 "For things to share rather than give away: a ladder, a concrete mixer, a "
 "cargo bike, a car, a trailer, a van."
@@ -6949,7 +7021,7 @@ msgstr ""
 "Para cosas que compartir en vez de regalar: una escalera, una hormigonera, "
 "una bici de carga, un coche, un remolque, una furgoneta."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:115
+#: gift_economy/gifts/templates/gifts/listing_form.html:126
 msgid ""
 "By video call or phone. You also find people far away who say so too, beyond "
 "your distance."
@@ -6957,7 +7029,7 @@ msgstr ""
 "Por videollamada o teléfono. También encuentras a gente lejos que dice lo "
 "mismo, más allá de tu distancia."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:148
+#: gift_economy/gifts/templates/gifts/listing_form.html:159
 msgid ""
 "Where did the mother plant grow, where were the seeds harvested? We find the "
 "climate zone from the place, so the seeds go where they grow well."
@@ -6966,7 +7038,7 @@ msgstr ""
 "lugar encontramos la zona climática, para que las semillas lleguen donde "
 "crecen bien."
 
-#: gift_economy/gifts/templates/gifts/listing_form.html:149
+#: gift_economy/gifts/templates/gifts/listing_form.html:160
 msgid ""
 "Where will they grow? We find the climate zone from the place and suggest "
 "seeds from a similar climate."
@@ -7227,8 +7299,8 @@ msgid "How much?"
 msgstr "¿Cuánto?"
 
 #: gift_economy/matches/forms.py:23 gift_economy/matches/forms.py:27
-#: gift_economy/matches/templates/matches/match_detail.html:399
-#: gift_economy/matches/templates/matches/match_detail.html:406
+#: gift_economy/matches/templates/matches/match_detail.html:400
+#: gift_economy/matches/templates/matches/match_detail.html:407
 msgid "at"
 msgstr "a las"
 
@@ -7274,8 +7346,8 @@ msgid "Online — by video call or phone"
 msgstr "En línea: por videollamada o teléfono"
 
 #: gift_economy/matches/models.py:80
-#: gift_economy/matches/templates/matches/match_detail.html:168
-#: gift_economy/matches/templates/matches/match_detail.html:294
+#: gift_economy/matches/templates/matches/match_detail.html:169
+#: gift_economy/matches/templates/matches/match_detail.html:295
 msgid "Counter-proposed"
 msgstr "Contrapropuesta hecha"
 
@@ -7288,7 +7360,7 @@ msgid "Custom location"
 msgstr "Otro lugar"
 
 #: gift_economy/matches/models.py:111
-#: gift_economy/matches/templates/matches/match_detail.html:252
+#: gift_economy/matches/templates/matches/match_detail.html:253
 msgid "Proposed date"
 msgstr "Fecha propuesta"
 
@@ -7615,7 +7687,7 @@ msgstr "Quiere aprender"
 
 #: gift_economy/matches/templates/matches/_stay_legend.html:9
 #: gift_economy/matches/templates/matches/_stay_tags.html:13
-#: gift_economy/matches/templates/matches/match_detail.html:213
+#: gift_economy/matches/templates/matches/match_detail.html:214
 msgid "Other skills offered"
 msgstr "Otras habilidades ofrecidas"
 
@@ -7628,14 +7700,14 @@ msgstr "%(count)s personas"
 #: gift_economy/matches/templates/matches/_stay_tags.html:9
 #: gift_economy/matches/templates/matches/email/match_request.html:49
 #: gift_economy/matches/templates/matches/email/match_request.txt:12
-#: gift_economy/matches/templates/matches/match_detail.html:206
+#: gift_economy/matches/templates/matches/match_detail.html:207
 msgid "Skills to offer"
 msgstr "Habilidades que ofrezco"
 
 #: gift_economy/matches/templates/matches/_stay_tags.html:11
 #: gift_economy/matches/templates/matches/email/match_request.html:49
 #: gift_economy/matches/templates/matches/email/match_request.txt:12
-#: gift_economy/matches/templates/matches/match_detail.html:206
+#: gift_economy/matches/templates/matches/match_detail.html:207
 msgid "Skills to learn and practice"
 msgstr "Habilidades para aprender y practicar"
 
@@ -7671,7 +7743,7 @@ msgid "Have a look"
 msgstr "Ver"
 
 #: gift_economy/matches/templates/matches/_suggestion_row.html:16
-#: gift_economy/matches/templates/matches/match_detail.html:181
+#: gift_economy/matches/templates/matches/match_detail.html:182
 msgid "Start an online skill-sharing"
 msgstr "Empezar un skillsharing en línea"
 
@@ -7895,13 +7967,13 @@ msgstr "Nuevo match"
 
 #: gift_economy/matches/templates/matches/email/match_request.html:39
 #: gift_economy/matches/templates/matches/email/match_request.txt:6
-#: gift_economy/matches/templates/matches/match_detail.html:190
+#: gift_economy/matches/templates/matches/match_detail.html:191
 msgid "Asked to borrow"
 msgstr "Quiere pedir prestado"
 
 #: gift_economy/matches/templates/matches/email/match_request.html:50
 #: gift_economy/matches/templates/matches/email/match_request.txt:13
-#: gift_economy/matches/templates/matches/match_detail.html:208
+#: gift_economy/matches/templates/matches/match_detail.html:209
 msgid "level"
 msgstr "nivel"
 
@@ -7913,27 +7985,27 @@ msgstr "Otras habilidades con las que puedo ayudar"
 
 #: gift_economy/matches/templates/matches/email/match_request.html:57
 #: gift_economy/matches/templates/matches/email/match_request.txt:18
-#: gift_economy/matches/templates/matches/match_detail.html:223
+#: gift_economy/matches/templates/matches/match_detail.html:224
 msgid "Offers to help with"
 msgstr "Ofrece ayuda con"
 
 #: gift_economy/matches/templates/matches/email/match_request.html:61
 #: gift_economy/matches/templates/matches/email/match_request.txt:21
-#: gift_economy/matches/templates/matches/match_detail.html:234
+#: gift_economy/matches/templates/matches/match_detail.html:235
 msgid "Also part of this exchange"
 msgstr "También parte de este intercambio"
 
 #: gift_economy/matches/templates/matches/email/match_request.html:92
 #: gift_economy/matches/templates/matches/email/match_request.txt:30
-#: gift_economy/matches/templates/matches/match_detail.html:547
+#: gift_economy/matches/templates/matches/match_detail.html:548
 msgid "Accept"
 msgstr "Aceptar"
 
 #: gift_economy/matches/templates/matches/email/match_request.html:98
 #: gift_economy/matches/templates/matches/email/match_request.txt:31
-#: gift_economy/matches/templates/matches/match_detail.html:490
-#: gift_economy/matches/templates/matches/match_detail.html:536
-#: gift_economy/matches/templates/matches/match_detail.html:551
+#: gift_economy/matches/templates/matches/match_detail.html:491
+#: gift_economy/matches/templates/matches/match_detail.html:537
+#: gift_economy/matches/templates/matches/match_detail.html:552
 #: gift_economy/references/templates/references/_reference_card.html:56
 #: gift_economy/references/templates/references/references_list.html:54
 #: help/templates/help/members.html:96
@@ -8032,7 +8104,7 @@ msgstr "acordado"
 
 #: gift_economy/matches/templates/matches/lending_calendar.html:50
 #: gift_economy/matches/templates/matches/match_detail.html:91
-#: gift_economy/matches/templates/matches/match_detail.html:190
+#: gift_economy/matches/templates/matches/match_detail.html:191
 msgid "Lent"
 msgstr "Prestado"
 
@@ -8126,7 +8198,7 @@ msgid "How did it go? A reference helps others find good matches."
 msgstr ""
 "¿Cómo fue? Una referencia ayuda a otras personas a encontrar buenos matches."
 
-#: gift_economy/matches/templates/matches/match_detail.html:182
+#: gift_economy/matches/templates/matches/match_detail.html:183
 msgid ""
 "Agree on a day and time here first. Everyone sees the times in their own "
 "timezone."
@@ -8134,82 +8206,82 @@ msgstr ""
 "Poneos de acuerdo aquí primero en un día y una hora. Cada cual ve las horas "
 "en su propia zona horaria."
 
-#: gift_economy/matches/templates/matches/match_detail.html:259
+#: gift_economy/matches/templates/matches/match_detail.html:260
 msgid "The exact place shows once the match is accepted."
 msgstr "Verás el lugar exacto en cuanto se acepte el match."
 
-#: gift_economy/matches/templates/matches/match_detail.html:317
-#: gift_economy/matches/templates/matches/match_detail.html:430
+#: gift_economy/matches/templates/matches/match_detail.html:318
+#: gift_economy/matches/templates/matches/match_detail.html:431
 msgid "Counter location"
 msgstr "Lugar propuesto"
 
-#: gift_economy/matches/templates/matches/match_detail.html:323
-#: gift_economy/matches/templates/matches/match_detail.html:463
+#: gift_economy/matches/templates/matches/match_detail.html:324
+#: gift_economy/matches/templates/matches/match_detail.html:464
 msgid "Counter date"
 msgstr "Fecha propuesta"
 
-#: gift_economy/matches/templates/matches/match_detail.html:329
+#: gift_economy/matches/templates/matches/match_detail.html:330
 msgid "Suggested days"
 msgstr "Días propuestos"
 
-#: gift_economy/matches/templates/matches/match_detail.html:364
+#: gift_economy/matches/templates/matches/match_detail.html:365
 msgid "Replace what you wrote with this text?"
 msgstr "¿Reemplazar lo que escribiste por este texto?"
 
-#: gift_economy/matches/templates/matches/match_detail.html:374
+#: gift_economy/matches/templates/matches/match_detail.html:375
 msgid "Counter-proposal details"
 msgstr "Detalles de la contrapropuesta"
 
-#: gift_economy/matches/templates/matches/match_detail.html:410
+#: gift_economy/matches/templates/matches/match_detail.html:411
 msgid "Times are optional: without them it is for whole days."
 msgstr "Las horas son opcionales: sin ellas es por días completos."
 
-#: gift_economy/matches/templates/matches/match_detail.html:414
+#: gift_economy/matches/templates/matches/match_detail.html:415
 msgid "Handover place"
 msgstr "Lugar de entrega"
 
-#: gift_economy/matches/templates/matches/match_detail.html:414
+#: gift_economy/matches/templates/matches/match_detail.html:415
 msgid "Counter location type"
 msgstr "Tipo de lugar propuesto"
 
-#: gift_economy/matches/templates/matches/match_detail.html:433
+#: gift_economy/matches/templates/matches/match_detail.html:434
 msgid "Search for a location…"
 msgstr "Buscar un lugar…"
 
-#: gift_economy/matches/templates/matches/match_detail.html:490
-#: gift_economy/matches/templates/matches/match_detail.html:508
+#: gift_economy/matches/templates/matches/match_detail.html:491
+#: gift_economy/matches/templates/matches/match_detail.html:509
 msgid "Change to Declined"
 msgstr "Cambiar a rechazado"
 
-#: gift_economy/matches/templates/matches/match_detail.html:499
+#: gift_economy/matches/templates/matches/match_detail.html:500
 msgid "Send and decline"
 msgstr "Enviar y rechazar"
 
-#: gift_economy/matches/templates/matches/match_detail.html:542
+#: gift_economy/matches/templates/matches/match_detail.html:543
 msgid "Change to Accepted"
 msgstr "Cambiar a aceptado"
 
-#: gift_economy/matches/templates/matches/match_detail.html:556
+#: gift_economy/matches/templates/matches/match_detail.html:557
 msgid "Waiting for the other party's response…"
 msgstr "Esperando la respuesta de la otra parte…"
 
-#: gift_economy/matches/templates/matches/match_detail.html:563
+#: gift_economy/matches/templates/matches/match_detail.html:564
 msgid "Propose different dates"
 msgstr "Proponer otras fechas"
 
-#: gift_economy/matches/templates/matches/match_detail.html:569
+#: gift_economy/matches/templates/matches/match_detail.html:570
 msgid "Propose another time or handover place"
 msgstr "Proponer otro periodo o lugar de entrega"
 
-#: gift_economy/matches/templates/matches/match_detail.html:569
+#: gift_economy/matches/templates/matches/match_detail.html:570
 msgid "Propose different location"
 msgstr "Proponer otro lugar"
 
-#: gift_economy/matches/templates/matches/match_detail.html:578
+#: gift_economy/matches/templates/matches/match_detail.html:579
 msgid "Send counter-proposal"
 msgstr "Enviar contrapropuesta"
 
-#: gift_economy/matches/templates/matches/match_detail.html:587
+#: gift_economy/matches/templates/matches/match_detail.html:588
 msgid ""
 "Withdraw your request? Please write a few words why in the message box, they "
 "were counting on you."
@@ -8217,12 +8289,12 @@ msgstr ""
 "¿Retirar tu solicitud? Escribe unas palabras en el mensaje para decir por "
 "qué, contaban contigo."
 
-#: gift_economy/matches/templates/matches/match_detail.html:587
+#: gift_economy/matches/templates/matches/match_detail.html:588
 #: tours/templates/tours/join.html:90
 msgid "Withdraw your request?"
 msgstr "¿Retirar tu solicitud?"
 
-#: gift_economy/matches/templates/matches/match_detail.html:588
+#: gift_economy/matches/templates/matches/match_detail.html:589
 #: tours/templates/tours/_withdraw_request.html:3
 #: tours/templates/tours/_withdraw_request.html:6
 #: tours/templates/tours/deliveries.html:62
@@ -8230,17 +8302,17 @@ msgid "Withdraw request"
 msgstr "Retirar la solicitud"
 
 #: gift_economy/matches/templates/matches/matches_list.html:25
-#: users/forms.py:169
+#: users/forms.py:170
 msgid "Tour suggestions"
 msgstr "Sugerencias de tours"
 
 #: gift_economy/matches/templates/matches/matches_list.html:25
-#: users/models.py:147
+#: users/models.py:160
 msgid "Off"
 msgstr "Desactivadas"
 
 #: gift_economy/matches/templates/matches/matches_list.html:25
-#: users/forms.py:276
+#: users/forms.py:282
 #, python-format
 msgid "Paused until %(date)s"
 msgstr "En pausa hasta el %(date)s"
@@ -8311,7 +8383,7 @@ msgstr "Respuesta enviada."
 msgid "Please write a few words why, they were counting on you."
 msgstr "Escribe unas palabras para decir por qué, contaban contigo."
 
-#: gift_economy/matches/views.py:446 tours/views.py:1389
+#: gift_economy/matches/views.py:446 tours/views.py:1412
 msgid "Your request has been withdrawn."
 msgstr "Tu solicitud se ha retirado."
 
@@ -12908,7 +12980,7 @@ msgstr ""
 "no están incluidos, <a class=\"text-yellow\" href=\"%(license_url)s\">más "
 "detalles</a>."
 
-#: templates/_language_switcher.html:24 users/models.py:116
+#: templates/_language_switcher.html:24 users/models.py:129
 msgid "Language"
 msgstr "Idioma"
 
@@ -13172,7 +13244,7 @@ msgstr ""
 "La otra parte no puede participar, así que esto no sale. Retiro mi solicitud."
 
 #: tours/forms.py:42 tours/models.py:93
-#: tours/templates/tours/_search_bar.html:54
+#: tours/templates/tours/_search_bar.html:54 tours/templates/tours/plan.html:49
 #: tours/templates/tours/tour_detail.html:165
 msgid "What we want to learn"
 msgstr "Lo que queremos aprender"
@@ -13647,7 +13719,7 @@ msgid "%(actor)s invited you to travel along: %(title)s"
 msgstr "%(actor)s te invitó a viajar: %(title)s"
 
 #: tours/models.py:939 tours/templates/tours/_match_summary.html:6
-#: tours/views.py:910
+#: tours/views.py:914
 msgid "the whole route"
 msgstr "toda la ruta"
 
@@ -13660,10 +13732,6 @@ msgstr "¿Qué vehículo?"
 msgid "Picture"
 msgstr "Imagen"
 
-#: tours/models.py:996
-msgid "Seats besides the driver"
-msgstr "Plazas además del conductor/a"
-
 #: tours/models.py:997
 msgid "Sleeping places"
 msgstr "Plazas para dormir"
@@ -13672,61 +13740,53 @@ msgstr "Plazas para dormir"
 msgid "What fits in and on it, how comfy it is"
 msgstr "Qué cabe dentro y encima, y qué tan cómodo es"
 
-#: tours/models.py:1000 tours/templates/tours/tour_detail.html:320
-msgid "Still needs a driver"
-msgstr "Aún necesita conductor/a"
-
-#: tours/models.py:1001 tours/templates/tours/tour_detail.html:321
-msgid "Others may drive too"
-msgstr "Otras personas también pueden conducir"
-
-#: tours/models.py:1144
+#: tours/models.py:1165
 msgctxt "delivery status"
 msgid "Asked"
 msgstr "Preguntado"
 
-#: tours/models.py:1145
+#: tours/models.py:1166
 msgctxt "delivery status"
 msgid "Agreed"
 msgstr "Acordado"
 
-#: tours/models.py:1146
+#: tours/models.py:1167
 msgctxt "delivery status"
 msgid "On board"
 msgstr "A bordo"
 
-#: tours/models.py:1147
+#: tours/models.py:1168
 msgctxt "delivery status"
 msgid "Handed over"
 msgstr "Entregado"
 
-#: tours/models.py:1148
+#: tours/models.py:1169
 msgctxt "delivery status"
 msgid "Didn't work out"
 msgstr "No salió"
 
-#: tours/models.py:1149
+#: tours/models.py:1170
 msgctxt "delivery status"
 msgid "Not this"
 msgstr "Esto no"
 
-#: tours/models.py:1172 tours/templates/tours/_timeline_entry.html:42
+#: tours/models.py:1193 tours/templates/tours/_timeline_entry.html:42
 #: tours/templates/tours/deliveries.html:95
 #: tours/templates/tours/deliveries.html:98
 msgid "Picked up"
 msgstr "Recogido"
 
-#: tours/models.py:1173 tours/templates/tours/_timeline_entry.html:42
+#: tours/models.py:1194 tours/templates/tours/_timeline_entry.html:42
 #: tours/templates/tours/deliveries.html:103
 #: tours/templates/tours/deliveries.html:106
 msgid "Handed over"
 msgstr "Entregado"
 
-#: tours/models.py:1180
+#: tours/models.py:1201
 msgid "Delivery"
 msgstr "Para llevar"
 
-#: tours/models.py:1181 tours/templates/tours/_deliveries_box.html:5
+#: tours/models.py:1202 tours/templates/tours/_deliveries_box.html:5
 #: tours/templates/tours/_delivery_summary.html:5
 #: tours/templates/tours/deliveries.html:4
 #: tours/templates/tours/deliveries.html:29
@@ -13735,30 +13795,30 @@ msgstr "Para llevar"
 msgid "Deliveries"
 msgstr "Regalos para llevar"
 
-#: tours/models.py:1263
+#: tours/models.py:1284
 #, python-format
 msgid "with %(name)s"
 msgstr "con %(name)s"
 
-#: tours/models.py:1275
+#: tours/models.py:1296
 msgctxt "a gift taken along on a tour"
 msgid "Delivery"
 msgstr "Para llevar"
 
-#: tours/models.py:1279
+#: tours/models.py:1300
 msgid "would take your offer along on their tour"
 msgstr "llevaría tu oferta en su tour"
 
-#: tours/models.py:1280
+#: tours/models.py:1301
 msgid "would bring your wish along on their tour"
 msgstr "te traería tu deseo en su tour"
 
-#: tours/models.py:1284
+#: tours/models.py:1305
 #, python-format
 msgid "%(actor)s would take your offer along on their tour: %(title)s"
 msgstr "%(actor)s llevaría tu oferta en su tour: %(title)s"
 
-#: tours/models.py:1285
+#: tours/models.py:1306
 #, python-format
 msgid "%(actor)s would bring your wish along on their tour: %(title)s"
 msgstr "%(actor)s te traería tu deseo en su tour: %(title)s"
@@ -13973,19 +14033,19 @@ msgstr "App de mapas de este móvil"
 msgid "(approximate place until the host has agreed)"
 msgstr "(lugar aproximado hasta que quienes acogen acepten)"
 
-#: tours/templates/tours/_route.html:130 tours/templates/tours/plan.html:562
+#: tours/templates/tours/_route.html:130 tours/templates/tours/plan.html:672
 msgid "Move up"
 msgstr "Subir"
 
-#: tours/templates/tours/_route.html:133 tours/templates/tours/plan.html:563
+#: tours/templates/tours/_route.html:133 tours/templates/tours/plan.html:673
 msgid "Move down"
 msgstr "Bajar"
 
-#: tours/templates/tours/_route.html:135 tours/templates/tours/plan.html:564
+#: tours/templates/tours/_route.html:135 tours/templates/tours/plan.html:674
 msgid "Change"
 msgstr "Cambiar"
 
-#: tours/templates/tours/_route.html:136 tours/templates/tours/plan.html:585
+#: tours/templates/tours/_route.html:136 tours/templates/tours/plan.html:695
 msgid "Remove this stop?"
 msgstr "¿Quitar esta parada?"
 
@@ -14134,7 +14194,7 @@ msgstr "Borrador"
 msgid "Not in the list"
 msgstr "No está en la lista"
 
-#: tours/templates/tours/_tour_card.html:20 tours/templates/tours/plan.html:71
+#: tours/templates/tours/_tour_card.html:20 tours/templates/tours/plan.html:100
 msgid "Distance"
 msgstr "Distancia"
 
@@ -14268,7 +14328,7 @@ msgid "We bring"
 msgstr "Traemos"
 
 #: tours/templates/tours/deliveries.html:37
-#: tours/templates/tours/deliveries.html:42 tours/templates/tours/plan.html:124
+#: tours/templates/tours/deliveries.html:42 tours/templates/tours/plan.html:153
 #: tours/templates/tours/tour_detail.html:158
 msgid "Could travel with you"
 msgstr "Podría viajar con vosotros"
@@ -14332,7 +14392,7 @@ msgstr ""
 "regalo aparece aquí en la parada donde lo recoges y en la que lo entregas."
 
 #: tours/templates/tours/deliveries.html:122
-#: tours/templates/tours/needs.html:74 tours/templates/tours/plan.html:202
+#: tours/templates/tours/needs.html:80 tours/templates/tours/plan.html:231
 msgid "Back to tour"
 msgstr "Volver al tour"
 
@@ -14414,7 +14474,7 @@ msgstr "Ofrecer un viaje compartido"
 msgid "Vehicles and needs"
 msgstr "Vehículos y necesidades"
 
-#: tours/templates/tours/mine.html:38 tours/templates/tours/plan.html:205
+#: tours/templates/tours/mine.html:38 tours/templates/tours/plan.html:234
 #: tours/templates/tours/tour_detail.html:47
 msgid "Publish"
 msgstr "Publicar"
@@ -14468,7 +14528,7 @@ msgstr ""
 msgid "Add to what we look for"
 msgstr "Añadir a lo que buscamos"
 
-#: tours/templates/tours/needs.html:35 tours/templates/tours/plan.html:195
+#: tours/templates/tours/needs.html:35 tours/templates/tours/plan.html:224
 msgid "Add all"
 msgstr "Añadir todas"
 
@@ -14485,16 +14545,21 @@ msgstr ""
 "Las plazas en cada tramo salen de los asientos de los vehículos que van "
 "allí, más sus conductores. Sin vehículo cuenta el tamaño del grupo."
 
-#: tours/templates/tours/needs.html:58
+#: tours/templates/tours/needs.html:61
+#, python-format
+msgid "Add your vehicle: %(vehicle)s"
+msgstr "Añadir tu vehículo: %(vehicle)s"
+
+#: tours/templates/tours/needs.html:63
 msgid "Add a vehicle"
 msgstr "Añadir un vehículo"
 
-#: tours/templates/tours/needs.html:61
+#: tours/templates/tours/needs.html:67
 #: tours/templates/tours/tour_detail.html:117
 msgid "We're still looking for"
 msgstr "Todavía buscamos"
 
-#: tours/templates/tours/needs.html:62
+#: tours/templates/tours/needs.html:68
 msgid ""
 "One line per thing: a van, a driver, people with a skill. Skills from the "
 "list let us find people near your route who have them."
@@ -14511,7 +14576,7 @@ msgstr ""
 "Añade las paradas en el orden en que viajas. Los días pueden venir después: "
 "sin ellos, el tour es una idea."
 
-#: tours/templates/tours/plan.html:31
+#: tours/templates/tours/plan.html:61
 msgid ""
 "Click the map for a new stop, drag the route for one in between, click a "
 "stop to change it."
@@ -14519,33 +14584,33 @@ msgstr ""
 "Haz clic en el mapa para una nueva parada, arrastra la ruta para una "
 "intermedia, haz clic en una parada para cambiarla."
 
-#: tours/templates/tours/plan.html:43
+#: tours/templates/tours/plan.html:72
 #, python-format
 msgid "Stop %(number)s"
 msgstr "Parada %(number)s"
 
-#: tours/templates/tours/plan.html:54
+#: tours/templates/tours/plan.html:83
 msgid "Add a stop"
 msgstr "Añadir una parada"
 
-#: tours/templates/tours/plan.html:57
+#: tours/templates/tours/plan.html:86
 msgid "Add stop"
 msgstr "Añadir parada"
 
-#: tours/templates/tours/plan.html:69
+#: tours/templates/tours/plan.html:98
 msgid "Recommended on the way"
 msgstr "Recomendado de camino"
 
-#: tours/templates/tours/plan.html:73
+#: tours/templates/tours/plan.html:102
 #, python-format
 msgid "within %(km)s km of the route"
 msgstr "a menos de %(km)s km de la ruta"
 
-#: tours/templates/tours/plan.html:117
+#: tours/templates/tours/plan.html:146
 msgid "Nothing found here yet. Try a wider area."
 msgstr "Aún no hay nada por aquí. Prueba con una zona más amplia."
 
-#: tours/templates/tours/plan.html:119
+#: tours/templates/tours/plan.html:148
 msgid ""
 "Add a first stop, or choose countries in the tour's basics, to see "
 "communities and events worth a visit."
@@ -14553,11 +14618,11 @@ msgstr ""
 "Añade una primera parada o elige países en los datos básicos del tour para "
 "ver comunidades y eventos que vale la pena visitar."
 
-#: tours/templates/tours/plan.html:139 tours/templates/tours/plan.html:164
+#: tours/templates/tours/plan.html:168 tours/templates/tours/plan.html:193
 msgid "Suggest an order"
 msgstr "Sugerir un orden"
 
-#: tours/templates/tours/plan.html:143
+#: tours/templates/tours/plan.html:172
 #, python-format
 msgid ""
 "About %(new)s km instead of %(old)s km. Stops with days keep their order "
@@ -14566,11 +14631,11 @@ msgstr ""
 "Unos %(new)s km en vez de %(old)s km. Las paradas con días mantienen su "
 "orden entre ellas."
 
-#: tours/templates/tours/plan.html:147
+#: tours/templates/tours/plan.html:176
 msgid "Use this order"
 msgstr "Usar este orden"
 
-#: tours/templates/tours/plan.html:151
+#: tours/templates/tours/plan.html:180
 msgid ""
 "We found no order with fewer kilometres. Stops with days keep their order "
 "among each other."
@@ -14578,21 +14643,21 @@ msgstr ""
 "No encontramos ningún orden con menos kilómetros. Las paradas con días "
 "mantienen su orden entre ellas."
 
-#: tours/templates/tours/plan.html:161
+#: tours/templates/tours/plan.html:190
 #, python-format
 msgid "Altogether about %(km)s km."
 msgstr "En total, unos %(km)s km."
 
-#: tours/templates/tours/plan.html:168
+#: tours/templates/tours/plan.html:197
 msgid "No stops yet."
 msgstr "Aún no hay paradas."
 
 # tours: skills to learn at the stops
-#: tours/templates/tours/plan.html:182
+#: tours/templates/tours/plan.html:211
 msgid "You can learn this on the way"
 msgstr "Esto puedes aprender por el camino"
 
-#: tours/templates/tours/plan.html:183
+#: tours/templates/tours/plan.html:212
 msgid ""
 "Skills that your stops teach. Add them to what you want to learn, so people "
 "who want to learn the same find your tour."
@@ -14600,7 +14665,7 @@ msgstr ""
 "Habilidades que enseñan tus paradas. Añádelas a lo que queréis aprender, "
 "para que te encuentre gente que quiere aprender lo mismo."
 
-#: tours/templates/tours/plan.html:567
+#: tours/templates/tours/plan.html:677
 msgid "Drag the pin to move this stop."
 msgstr "Arrastra la chincheta para mover esta parada."
 
@@ -14863,149 +14928,154 @@ msgstr "El tour se ha guardado."
 msgid "Added to what you want to learn: %(skills)s"
 msgstr "Añadido a lo que queréis aprender: %(skills)s"
 
-#: tours/views.py:521 tours/views.py:625
+#: tours/views.py:525 tours/views.py:629
 msgid "The stop has been added."
 msgstr "La parada se ha añadido."
 
-#: tours/views.py:574
+#: tours/views.py:578
 #, python-format
 msgid "Your proposal has been sent to %(community)s!"
 msgstr "¡Vuestra propuesta se ha enviado a %(community)s!"
 
-#: tours/views.py:639
+#: tours/views.py:643
 msgid "The stops are in the new order."
 msgstr "Las paradas están en el nuevo orden."
 
-#: tours/views.py:657
+#: tours/views.py:661
 msgid "The stop has been saved."
 msgstr "La parada se ha guardado."
 
-#: tours/views.py:682
+#: tours/views.py:686
 msgid "The stop has been removed."
 msgstr "La parada se ha quitado."
 
-#: tours/views.py:720
+#: tours/views.py:724
 msgid "Your tour is published. Others find it in the list of tours."
 msgstr ""
 "Tu tour está publicado. Otras personas lo encuentran en la lista de tours."
 
-#: tours/views.py:722
+#: tours/views.py:726
 msgid "Your tour is published. It is not in the list, as you chose."
 msgstr "Tu tour está publicado. Como elegiste, no está en la lista."
 
-#: tours/views.py:732
+#: tours/views.py:736
 msgid "The tour has been archived."
 msgstr "El tour se ha archivado."
 
-#: tours/views.py:743 tours/views.py:760
+#: tours/views.py:747 tours/views.py:764
 msgid "This tour is over. Change the days of its stops to bring it back."
 msgstr ""
 "Este tour ha terminado. Cambia los días de sus paradas para recuperarlo."
 
-#: tours/views.py:746 tours/views.py:763
+#: tours/views.py:750 tours/views.py:767
 msgid "Thanks, the tour is marked as current."
 msgstr "Gracias, el tour está marcado como actual."
 
-#: tours/views.py:835
+#: tours/views.py:839
 msgid "You are on this tour already."
 msgstr "Ya estás en este tour."
 
-#: tours/views.py:840
+#: tours/views.py:844
 msgid "This tour doesn't look for travellers."
 msgstr "Este tour no busca compañeros de viaje."
 
-#: tours/views.py:868
+#: tours/views.py:872
 msgid "Your join request has been sent to the organisers."
 msgstr "Tu solicitud para viajar se ha enviado a quienes organizan."
 
-#: tours/views.py:874
+#: tours/views.py:878
 #, python-format
 msgid "Changed the request: %(summary)s"
 msgstr "Solicitud cambiada: %(summary)s"
 
-#: tours/views.py:877
+#: tours/views.py:881
 msgid "Your join request has been changed."
 msgstr "Tu solicitud para viajar se ha cambiado."
 
-#: tours/views.py:924
+#: tours/views.py:928
 msgid "Hand the tour over to another organiser before you leave."
 msgstr "Pasa el tour a otro/a organizador/a antes de irte."
 
-#: tours/views.py:928
+#: tours/views.py:932
 msgid "Please write a few words why, the others were counting on you."
 msgstr ""
 "Escribe unas palabras de por qué, por favor; los demás contaban contigo."
 
-#: tours/views.py:931
+#: tours/views.py:935
 msgid "You have left the tour."
 msgstr "Has dejado el tour."
 
-#: tours/views.py:945
+#: tours/views.py:949
 msgid "Your join request has been withdrawn."
 msgstr "Tu solicitud para viajar se ha retirado."
 
-#: tours/views.py:959
+#: tours/views.py:963
 msgid "Please write a few words to them why."
 msgstr "Escribe a esa persona unas palabras de por qué, por favor."
 
-#: tours/views.py:962
+#: tours/views.py:966
 #, python-format
 msgid "%(name)s is no longer on the tour."
 msgstr "%(name)s ya no está en el tour."
 
-#: tours/views.py:1060
+#: tours/views.py:1064
 #, python-format
 msgid "%(actor)s made you an organiser of %(title)s"
 msgstr "%(actor)s te hizo organizador/a de %(title)s"
 
-#: tours/views.py:1063
+#: tours/views.py:1067
 #, python-format
 msgid "%(name)s is an organiser now."
 msgstr "%(name)s ahora es organizador/a."
 
-#: tours/views.py:1078
+#: tours/views.py:1082
 #, python-format
 msgid "%(actor)s handed the tour %(title)s over to you"
 msgstr "%(actor)s te pasó el tour %(title)s"
 
-#: tours/views.py:1081
+#: tours/views.py:1085
 #, python-format
 msgid "You handed the tour over to %(name)s."
 msgstr "Has pasado el tour a %(name)s."
 
-#: tours/views.py:1124
+#: tours/views.py:1128
 msgid "Your ride is published. Others find it in the list of tours."
 msgstr ""
 "Tu viaje compartido está publicado. Otras personas lo encuentran en la lista "
 "de tours."
 
-#: tours/views.py:1173
+#: tours/views.py:1177
 msgid "This stop can't be asked to host you."
 msgstr "A esta parada no se le puede pedir que os acoja."
 
-#: tours/views.py:1191
+#: tours/views.py:1195
 msgid "The tour is on the event's list."
 msgstr "El tour está en la lista del evento."
 
-#: tours/views.py:1243
+#: tours/views.py:1250
+#, python-format
+msgid "Added: %(vehicle)s"
+msgstr "Añadido: %(vehicle)s"
+
+#: tours/views.py:1266
 #, python-format
 msgid "Added to what you look for: %(skills)s"
 msgstr "Añadido a lo que buscáis: %(skills)s"
 
-#: tours/views.py:1329
+#: tours/views.py:1352
 msgid "This can't travel with you any more."
 msgstr "Esto ya no puede viajar con vosotros."
 
-#: tours/views.py:1333
+#: tours/views.py:1356
 msgid "Please check how much you take along."
 msgstr "Revisa cuánto llevas, por favor."
 
-#: tours/views.py:1339
+#: tours/views.py:1362
 msgid "Asked. Once both sides agree, it is on your packing list."
 msgstr ""
 "Preguntado. Cuando ambas partes acepten, estará en tu lista de equipaje."
 
-#: tours/views.py:1378
+#: tours/views.py:1401
 msgid "Handed over. Thank you for bringing it!"
 msgstr "Entregado. ¡Gracias por traerlo!"
 
@@ -15180,31 +15250,39 @@ msgstr ""
 "Cuéntales a las comunidades que quieres visitar o a las que quieres unirte "
 "quién eres y qué puedes aportar."
 
-#: users/forms.py:168
+#: users/forms.py:169
 msgid "Remove current photo"
 msgstr "Quitar la foto actual"
 
 #: users/forms.py:196
+msgid "Shown on your profile."
+msgstr "Se muestra en tu perfil."
+
+#: users/forms.py:197
+msgid "Shown as your age on your profile, not the exact date."
+msgstr "En tu perfil se muestra tu edad, no la fecha exacta."
+
+#: users/forms.py:201
 msgid "Upload new photo"
 msgstr "Subir foto nueva"
 
-#: users/forms.py:240
+#: users/forms.py:246
 msgid "New email address"
 msgstr "Nueva dirección de correo"
 
-#: users/forms.py:242
+#: users/forms.py:248
 msgid "Your password"
 msgstr "Tu contraseña"
 
-#: users/forms.py:254
+#: users/forms.py:260
 msgid "That's already your email address."
 msgstr "Esa ya es tu dirección de correo."
 
-#: users/forms.py:256
+#: users/forms.py:262
 msgid "Someone on ecobasa already uses this email address."
 msgstr "Alguien en ecobasa ya usa esta dirección de correo."
 
-#: users/forms.py:262
+#: users/forms.py:268
 msgid "That's not your password."
 msgstr "Esa no es tu contraseña."
 
@@ -15234,54 +15312,79 @@ msgstr "nombre"
 msgid "Show me on the pioneer map"
 msgstr "Mostrarme en el mapa de pioneros"
 
-#: users/models.py:112 users/pioneers.py:142
+#: users/models.py:112 users/pioneers.py:149
 #: users/templates/pioneers/_pioneer_card.html:20
-#: users/templates/pioneers/pioneer_list.html:329
-#: users/templates/users/detail.html:17
+#: users/templates/pioneers/pioneer_list.html:330
+#: users/templates/users/detail.html:18
 msgid "Looking for a community"
 msgstr "Busca una comunidad"
 
-#: users/models.py:119
+#: users/models.py:121
+msgid "Female"
+msgstr "Femenino"
+
+#: users/models.py:122
+msgid "Male"
+msgstr "Masculino"
+
+#: users/models.py:123
+msgid "Non-binary"
+msgstr "No binario"
+
+#: users/models.py:126
+msgid "Gender"
+msgstr "Género"
+
+#: users/models.py:127
+msgid "Birth date"
+msgstr "Fecha de nacimiento"
+
+#: users/models.py:132
 msgid "Last active"
 msgstr "Última actividad"
 
-#: users/models.py:122
+#: users/models.py:135
 msgid "Email me weekly about new suggestions for my wishes, offers and skills"
 msgstr ""
 "Envíame cada semana las sugerencias nuevas para mis deseos, ofertas y "
 "habilidades"
 
-#: users/models.py:124
+#: users/models.py:137
 msgid "How far away (km)?"
 msgstr "¿A qué distancia (km)?"
 
-#: users/models.py:125
+#: users/models.py:138
 msgid "Search worldwide"
 msgstr "Buscar en todo el mundo"
 
-#: users/models.py:128
+#: users/models.py:141
 msgid "Tour suggestions paused until"
 msgstr "Sugerencias de tours en pausa hasta"
 
-#: users/models.py:143
+#: users/models.py:156
 msgid "On"
 msgstr "Activadas"
 
-#: users/models.py:144
+#: users/models.py:157
 msgid "Pause for 1 month"
 msgstr "Pausar 1 mes"
 
-#: users/models.py:145
+#: users/models.py:158
 msgid "3 months"
 msgstr "3 meses"
 
-#: users/models.py:146
+#: users/models.py:159
 msgid "6 months"
 msgstr "6 meses"
 
-#: users/pioneers.py:143
+#: users/pioneers.py:150
 msgid "Open to tour suggestions"
 msgstr "Abierto a sugerencias de tours"
+
+# tours: vehicles and what a tour still looks for
+#: users/pioneers.py:151 users/templates/pioneers/pioneer_list.html:335
+msgid "With a vehicle"
+msgstr "Con vehículo"
 
 #: users/templates/pioneers/_map_link.html:2
 msgid "Find pioneers on the map"
@@ -15304,7 +15407,7 @@ msgstr "Habilidades que comparten"
 msgid "Show pioneers near me"
 msgstr "Mostrar pioneros cerca de mí"
 
-#: users/templates/pioneers/pioneer_list.html:156
+#: users/templates/pioneers/pioneer_list.html:157
 msgid ""
 "Choose someone to invite: “Invite” in their card takes them back to your "
 "invitation."
@@ -15312,20 +15415,20 @@ msgstr ""
 "Elige a alguien para invitar: «Invitar» en su tarjeta lo lleva de vuelta a "
 "tu invitación."
 
-#: users/templates/pioneers/pioneer_list.html:157
+#: users/templates/pioneers/pioneer_list.html:158
 msgid "Back to the invitation"
 msgstr "Volver a la invitación"
 
-#: users/templates/pioneers/pioneer_list.html:162
+#: users/templates/pioneers/pioneer_list.html:163
 msgid "You aren't on the map: add your place in your profile."
 msgstr "No estás en el mapa: añade tu lugar en tu perfil."
 
-#: users/templates/pioneers/pioneer_list.html:162
+#: users/templates/pioneers/pioneer_list.html:163
 msgid "You aren't on the map: you chose not to show yourself."
 msgstr "No estás en el mapa: elegiste no mostrarte."
 
-#: users/templates/pioneers/pioneer_list.html:163
-#: users/templates/users/detail.html:27 users/templates/users/detail.html:32
+#: users/templates/pioneers/pioneer_list.html:164
+#: users/templates/users/detail.html:28 users/templates/users/detail.html:33
 #: users/templates/users/update.html:16
 msgid "Edit profile"
 msgstr "Editar perfil"
@@ -15347,27 +15450,27 @@ msgstr ""
 msgid "Change email address"
 msgstr "Cambiar la dirección de correo"
 
-#: users/templates/users/detail.html:23
+#: users/templates/users/detail.html:24
 msgid "Manage your contribution"
 msgstr "Gestionar tu cuota"
 
-#: users/templates/users/detail.html:147
+#: users/templates/users/detail.html:148
 msgid "Add skills you have to offer"
 msgstr "Añade habilidades que puedes ofrecer"
 
-#: users/templates/users/detail.html:153
+#: users/templates/users/detail.html:154
 msgid "Skills I want to learn or need help with"
 msgstr "Habilidades que quiero aprender o en las que necesito ayuda"
 
-#: users/templates/users/detail.html:159
+#: users/templates/users/detail.html:160
 msgid "Offer to teach this skill"
 msgstr "Ofrecerte a enseñar esta habilidad"
 
-#: users/templates/users/detail.html:169
+#: users/templates/users/detail.html:170
 msgid "Add skills I want to learn or need help with"
 msgstr "Añadir habilidades que quiero aprender o en las que necesito ayuda"
 
-#: users/templates/users/detail.html:178
+#: users/templates/users/detail.html:179
 msgid "Gift offers and wishes"
 msgstr "Ofertas de regalo y deseos"
 
@@ -15632,6 +15735,7 @@ msgstr ""
 #, python-format
 msgid "We sent a new link to %(email)s."
 msgstr "Hemos enviado un nuevo enlace a %(email)s."
+
 
 #~ msgid "Bank transfer"
 #~ msgstr "Transferencia"

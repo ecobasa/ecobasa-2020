@@ -28,6 +28,7 @@
       learn: '{{ filters.learn|join:","|escapejs }}',
       looking: {{ filters.looking|yesno:'true,false' }},
       tours: {{ filters.tours|yesno:'true,false' }},
+      vehicle: {{ filters.vehicle|yesno:'true,false' }},
       layer: 'ecobasa',
       // The invitation page one picks someone for; stays while one looks around
       invite: '{{ filters.invite|escapejs }}',
@@ -327,6 +328,11 @@ function pioneerPopup(props) {
     const looking = add(el, 'span', 'pill bg-green text-xs mt-1 inline-block');
     add(looking, 'i', 'fa-solid fa-door-open mr-1');
     looking.append('{% trans "Looking for a community"|escapejs %}');
+  }
+  if (props.vehicle) {
+    const vehicle = add(el, 'span', 'pill bg-primary text-xs mt-1 ml-1 inline-block');
+    add(vehicle, 'i', 'fa-solid fa-van-shuttle mr-1');
+    vehicle.append('{% trans "With a vehicle"|escapejs %}');
   }
   if (props.place) {
     const place = add(el, 'div', 'text-sm text-brown mt-1');

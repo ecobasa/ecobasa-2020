@@ -4,7 +4,8 @@ complete demo dataset: users, communities (every type/status, one with a public
 place), listings (offers & wishes, some with photos, categorized as the listing form
 does), seeds & plants (every plant form, from temperate to tropical climates, with
 hardiness zones), vehicles and tools to lend and borrow (with loans, by the day and by
-the hour, also a community's), a public good, things salvaged from houses taken down
+the hour, also a community's), vehicles that come with their owner (every way of
+driving) and one given away, a public good, things salvaged from houses taken down
 and common goods in places of their own around the map (every kind), skills (every
 level), skill wishes (user + community), skills and knowledge shared from afar (with an
 online skill-sharing), matches (every status, every target type), match messages,
@@ -134,6 +135,7 @@ class Command(BaseCommand):
                 world="Turns kitchen scraps into arguments about soil pH.",
                 ecobasa_what="Finding a home for 17kg of zucchini before it finds one for me.",
                 location_name="Görlitz, Germany", point=(14.9857, 51.1642),
+                gender="female", birth_date="1988-04-12",
             ),
             dict(
                 email="bjorn@ecobasa.demo", name="Björn Achterberg",
@@ -155,6 +157,7 @@ class Command(BaseCommand):
                 world="Believes most conflicts can be resolved with a jar of sauerkraut.",
                 ecobasa_what="Finding someone whose sourdough starter has better boundaries than my ex.",
                 location_name="Ariège, France", point=(1.6069, 42.9622),
+                gender="female", birth_date="1971-06-30",
             ),
             dict(
                 email="diego@ecobasa.demo", name="Diego Fernández",
@@ -162,6 +165,7 @@ class Command(BaseCommand):
                 world="Builds things out of mud and stubbornness.",
                 ecobasa_what="A wheelbarrow whose wheels still believe in themselves.",
                 location_name="Extremadura, Spain", point=(-6.3372, 39.4750),
+                gender="male", birth_date="1979-09-03",
             ),
             dict(
                 email="ana@ecobasa.demo", name="Ana Costa",
@@ -176,6 +180,7 @@ class Command(BaseCommand):
                 world="Fights the printer so nobody else has to.",
                 ecobasa_what="A printer that isn't possessed by a bureaucratic demon.",
                 location_name="Utrecht, Netherlands", point=(5.1214, 52.0907),
+                gender="non_binary", birth_date="1995-01-20",
             ),
             dict(
                 email="valeria@ecobasa.demo", name="Valeria Mora",
@@ -218,6 +223,9 @@ class Command(BaseCommand):
                     "ecobasa_what": spec["ecobasa_what"],
                     "location_name": spec["location_name"],
                     "location": Point(*spec["point"], srid=4326),
+                    # Voluntary: some say, some don't
+                    "gender": spec.get("gender", ""),
+                    "birth_date": spec.get("birth_date"),
                 },
             )
             if created:
@@ -228,6 +236,9 @@ class Command(BaseCommand):
             if country and not user.country:
                 user.country = country
                 user.save(update_fields=["country"])
+            if spec.get("gender") and not user.gender:
+                user.gender, user.birth_date = spec["gender"], spec["birth_date"]
+                user.save(update_fields=["gender", "birth_date"])
             users[spec["email"]] = user
         return users
 
@@ -999,12 +1010,14 @@ class Command(BaseCommand):
 
     def _seed_lending(self, users, communities):
         """Tools and vehicles to lend (a person's, and a community's car sharing), one to
-        borrow, loans by the day and by the hour, a public good and food to share."""
+        borrow, loans by the day and by the hour, vehicles that come with their owner and one
+        given away, a public good and food to share."""
         from datetime import time
 
         self.stdout.write("Seeding things to lend, a public good & food…")
         luna, bjorn, diego = users["luna@ecobasa.demo"], users["bjorn@ecobasa.demo"], users["diego@ecobasa.demo"]
         sam, ana = users["sam@ecobasa.demo"], users["ana@ecobasa.demo"]
+        mireille, ida = users["mireille@ecobasa.demo"], users["ida@ecobasa.demo"]
         sonnenkraut = communities["Sonnenkraut Ecovillage"]
         OFFER, WISH = Listing.TYPE_OFFER, Listing.TYPE_WISH
 
@@ -1023,6 +1036,25 @@ class Command(BaseCommand):
         self._thing(
             diego, WISH, Listing.KIND_VEHICLE, "Trailer", lend=True,
             description="For one weekend of hauling clay. The trailer will come back browner but loved.",
+        )
+        # Ride along: the owner comes with it, and drives it, shares the wheel, or needs
+        # someone else to drive. Tours looking for a vehicle find them, the pioneer map too.
+        self._thing(
+            diego, OFFER, Listing.KIND_VEHICLE, "Car", with_driver=True, seats=2,
+            description="A small car with a big roof rack. The playlist is not negotiable.",
+        )
+        self._thing(
+            mireille, OFFER, Listing.KIND_VEHICLE, "Campervan", with_driver=True, seats=3, others_may_drive=True,
+            description="Sleeps two, smells of sauerkraut, takes the mountain passes slowly but surely.",
+        )
+        self._thing(
+            ana, OFFER, Listing.KIND_VEHICLE, "Van", with_driver=True, seats=5, others_may_drive=True, needs_driver=True,
+            description="Six seats, one owner without a licence. I come along and make the coffee; someone else steers.",
+        )
+        # And one given away for good
+        self._thing(
+            ida, OFFER, Listing.KIND_VEHICLE, "Bicycle",
+            description="An old city bike, freshly mended. Three gears, all of them optimistic.",
         )
         # By the hour, waiting for an answer, and by the day, agreed
         self._loan(luna, ladder, 2, 2, Match.STATUS_PENDING,

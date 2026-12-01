@@ -98,6 +98,13 @@
       {% if listing.size %}
         <p class="mb-2 text-sm"><span class="pill bg-green"><i class="fa-solid fa-ruler-vertical mr-1"></i>{{ listing.size_label }}</span></p>
       {% endif %}
+      {% if listing.with_driver %}
+        <p class="mb-2 flex flex-wrap gap-2 text-sm">
+          {% if listing.seats %}<span class="pill bg-primary"><i class="fa-solid fa-user-group mr-1"></i>{% blocktrans count seats=listing.seats %}{{ seats }} seat besides the driver{% plural %}{{ seats }} seats besides the driver{% endblocktrans %}</span>{% endif %}
+          {% if listing.others_may_drive %}<span class="pill bg-primary"><i class="fa-solid fa-key mr-1"></i>{% trans "Others may drive too" %}</span>{% endif %}
+          {% if listing.needs_driver %}<span class="pill bg-yellow"><i class="fa-solid fa-id-card mr-1"></i>{% trans "Still needs a driver" %}</span>{% endif %}
+        </p>
+      {% endif %}
       {% if listing.kind == "seeds_plants" %}
         <p class="mb-2 flex flex-wrap gap-2 text-sm">
           {% if listing.plant_form and listing.plant_form != "seeds" %}<span class="pill bg-green"><i class="fa-solid fa-leaf mr-1"></i>{{ listing.get_plant_form_display }}</span>{% endif %}

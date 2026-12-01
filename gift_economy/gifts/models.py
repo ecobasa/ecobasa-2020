@@ -266,14 +266,22 @@ class ListingQuerySet(models.QuerySet):
             | Exists(accepted.filter(quantity=None))
             | Q(quantity__lte=Coalesce(Subquery(promised), 0))
         )
-        # A tool to lend comes back, so lending it doesn't use it up
-        used_up_kinds = Q(kind__in=Listing.USED_UP_KINDS) & ~Q(type=Listing.TYPE_OFFER, lend=True)
+        # A tool to lend comes back, and a vehicle with its driver stays theirs, so neither
+        # is used up
+        used_up_kinds = (
+            Q(kind__in=Listing.USED_UP_KINDS) & ~Q(type=Listing.TYPE_OFFER, lend=True)
+            & ~Q(type=Listing.TYPE_OFFER, with_driver=True)
+        )
         return self.current().exclude(used_up_kinds | Q(type=Listing.TYPE_WISH, kind__in=Listing.NEED_KINDS), used_up)
 
     def managed_by(self, user):
         """What a person answers for: their own, their communities' (as ambassador) and
         their tours' needs (as organiser)."""
         return self.filter(Q(owner=user, community=None) | Q(community__ambassador=user) | Q(tour__organiser=user))
+
+    def with_driver(self):
+        """Vehicles offered with their owner at the wheel."""
+        return self.filter(type=Listing.TYPE_OFFER, kind=Listing.KIND_VEHICLE, with_driver=True)
 
     def to_lend(self):
         """Tools and vehicles to lend (they come back), as opposed to given away."""
@@ -421,6 +429,13 @@ class Listing(RandomIdMixin, models.Model):
     # A tool or vehicle lent for some days that comes back (offer), or to borrow (wish);
     # requests for it say from when until when (matches.Loan)
     lend = models.BooleanField(_("To lend"), default=False)
+    # A vehicle offered with its owner at the wheel: they take people (and gifts) along, on
+    # tours above all, where it brings its seats (tours.vehicle_from_match). Neither given
+    # away nor lent, so never used up. The rest as on a tour's vehicle (tours.Vehicle).
+    with_driver = models.BooleanField(_("Ride along: I come with it"), default=False)
+    seats = models.PositiveSmallIntegerField(_("Seats besides the driver"), null=True, blank=True)
+    others_may_drive = models.BooleanField(_("Others may drive too"), default=False)
+    needs_driver = models.BooleanField(_("I come along, but someone else has to drive"), default=False)
     # A skill or knowledge that can also be shared by video call or phone: matched however
     # far apart, when the other side says so too
     from_afar = models.BooleanField(_("Also from afar"), default=False)
@@ -650,6 +665,8 @@ class Listing(RandomIdMixin, models.Model):
     def kind_label(self):
         """The kind in words, by which side it is on: "Skill" offered, "Learn a skill" wished;
         "Tool to lend", "Vehicle to borrow", "To lend"."""
+        if self.with_driver:
+            return _("Vehicle with driver")
         if self.lend and self.kind == self.KIND_TOOL:
             return _("Tool to lend") if self.is_offer else _("Tool to borrow")
         if self.lend and self.kind == self.KIND_VEHICLE:
@@ -922,9 +939,9 @@ class Listing(RandomIdMixin, models.Model):
     @property
     def can_run_out(self):
         """Whether exchanges use it up: things, and wishes for knowledge or helping hands.
-        A skill can be shared again and again, and someone can keep learning one, and a
-        tool to lend comes back."""
-        if self.lends_out:
+        A skill can be shared again and again, and someone can keep learning one, a
+        tool to lend comes back, and a vehicle with its driver stays theirs."""
+        if self.lends_out or self.with_driver:
             return False
         return self.kind in self.USED_UP_KINDS or (self.is_wish and self.kind in self.NEED_KINDS)
 
@@ -954,8 +971,9 @@ class Listing(RandomIdMixin, models.Model):
         open, however often it is shared."""
         if self.covered_at:
             return self.STATUS_COVERED
-        if self.lends_out:
-            # It comes back after each loan: when it is lent shows in its calendar
+        if self.lends_out or self.with_driver:
+            # It comes back after each loan (when it is lent shows in its calendar), or
+            # its driver takes it on tour after tour
             return self.STATUS_OPEN
         accepted, waiting = self._contributions_by_status()
         if self.can_run_out and accepted and (

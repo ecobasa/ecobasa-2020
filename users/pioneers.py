@@ -38,6 +38,11 @@ def _skill_wishes():
     return Listing.objects.current().filter(type=Listing.TYPE_WISH, kind=Listing.KIND_SKILL, community=None)
 
 
+def _drivers():
+    """Who offers a vehicle with themself at the wheel: to travel with, or for a tour."""
+    return Listing.objects.with_driver().current().filter(community=None).values("owner_id")
+
+
 def _any_skill(names):
     wanted = Q()
     for name in names:
@@ -59,10 +64,10 @@ def pioneers():
 class PioneerFilters:
     """The filters of the pioneer map and list, from the query string: a search (name,
     about them, skills they offer), a country, skills they offer and skills they want to
-    learn (any of them), looking for a community, open to tour suggestions. `near` (lat,lng) is where distances are measured
+    learn (any of them), looking for a community, open to tour suggestions, with a vehicle. `near` (lat,lng) is where distances are measured
     from, `bbox` the map's visible area, `invite` the invitation page someone picks for."""
 
-    FLAGS = ("looking", "tours")
+    FLAGS = ("looking", "tours", "vehicle")
 
     def __init__(self, request):
         params = request.GET
@@ -71,7 +76,7 @@ class PioneerFilters:
         self.country = country if len(country) == 2 and country.isalpha() else ""
         self.skills = [name.strip('"') for name in _list(params.get("skills")) if name.strip('"')]
         self.learn = [name.strip('"') for name in _list(params.get("learn")) if name.strip('"')]
-        self.looking, self.tours = (params.get(flag) == "1" for flag in self.FLAGS)
+        self.looking, self.tours, self.vehicle = (params.get(flag) == "1" for flag in self.FLAGS)
         self.near = _point(params.get("near"))
         self.bbox = _bbox(params.get("bbox"))
         self.invite = invite_page(request, params.get("invite"))
@@ -92,6 +97,8 @@ class PioneerFilters:
             people = people.filter(looking_for_community=True)
         if self.tours:
             people = people.filter(Q(tours_paused_until=None) | Q(tours_paused_until__lt=timezone.localdate()))
+        if self.vehicle:
+            people = people.filter(pk__in=_drivers())
         return people
 
     def invite_url(self, person):
@@ -141,6 +148,7 @@ def pioneer_list(request):
         "flag_choices": [
             ("looking", _("Looking for a community"), "fa-door-open"),
             ("tours", _("Open to tour suggestions"), "fa-route"),
+            ("vehicle", _("With a vehicle"), "fa-van-shuttle"),
         ],
         "layer_choices": [("ecobasa", _("ecobasa")), ("osm", _("OpenStreetMap")), ("satellite", _("Satellite"))],
     })
@@ -178,7 +186,8 @@ def api_markers(request):
     people = filters.apply(pioneers())
     if filters.bbox is not None:
         people = people.annotate(spot=_spot()).filter(spot__within=filters.bbox)
-    people = _with_skills(people.order_by(F("last_seen").desc(nulls_last=True)))[:MAX_MARKERS]
+    people = list(_with_skills(people.order_by(F("last_seen").desc(nulls_last=True)))[:MAX_MARKERS])
+    drivers = set(_drivers().filter(owner__in=people).values_list("owner_id", flat=True))
     features = []
     for person in people:
         point = approximate(person.location, person.pk)
@@ -194,6 +203,7 @@ def api_markers(request):
                 "skills": [listing.display_title for listing in person.skill_offers][:5],
                 "learn": [listing.display_title for listing in person.skill_wishes][:5],
                 "looking": person.looking_for_community,
+                "vehicle": person.pk in drivers,
                 "active": render_to_string("events/_freshness.html", {"when": person.last_active}).strip(),
                 "invite": filters.invite_url(person) if person != request.user else "",
                 "own": person == request.user,

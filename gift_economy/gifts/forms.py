@@ -33,7 +33,26 @@ def shrunk(image):
 class ListingForm(forms.ModelForm):
     """An offer or a wish of any kind: a thing (material, tool, anything else), a skill,
     knowledge or helping hands. A skill names a skill in any language ("Zimmerei" is
-    Carpentry); knowledge and helping hands can name one, so people with it are found."""
+    Carpentry); knowledge and helping hands can name one, so people with it are found.
+    A vehicle offered is given away, lent, or comes with its owner, who drives it or not
+    (Listing.lend, with_driver, others_may_drive, needs_driver)."""
+
+    VEHICLE_GIVE, VEHICLE_LEND, VEHICLE_RIDE = "give", "lend", "ride"
+    DRIVE_SELF, DRIVE_SHARED, DRIVE_OTHER = "self", "shared", "other"
+    vehicle_use = forms.ChoiceField(
+        label=_("What happens with it?"), required=False, widget=forms.RadioSelect, choices=[
+            (VEHICLE_GIVE, _("Give it away")),
+            (VEHICLE_LEND, _("Lend it: people borrow it and bring it back")),
+            (VEHICLE_RIDE, _("Ride along: I come with it")),
+        ],
+    )
+    driving = forms.ChoiceField(
+        label=_("Who drives?"), required=False, widget=forms.RadioSelect, choices=[
+            (DRIVE_SELF, _("I drive it myself")),
+            (DRIVE_SHARED, _("I drive, others may drive too")),
+            (DRIVE_OTHER, _("I come along, but someone else has to drive")),
+        ],
+    )
 
     skill_name = forms.CharField(
         label=_("Skill"), max_length=100, required=False,
@@ -47,7 +66,7 @@ class ListingForm(forms.ModelForm):
         model = Listing
         fields = (
             "type", "kind", "skill_name", "title", "plant_form", "variety", "harvest_year", "open_pollinated",
-            "hardiness_zone", "best_before", "size", "lend", "from_afar",
+            "hardiness_zone", "best_before", "size", "lend", "seats", "from_afar",
             "quantity", "unit", "level", "available",
             "description", "image", "categories", "public_good", "location_name", "location", "location_public",
         )
@@ -64,6 +83,15 @@ class ListingForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["type"].choices = Listing.TYPE_CHOICES
+        listing = self.instance
+        lend = self.initial.get("lend", listing.lend)
+        self.fields["vehicle_use"].initial = (
+            self.VEHICLE_RIDE if listing.with_driver else self.VEHICLE_LEND if lend else self.VEHICLE_GIVE
+        )
+        self.fields["driving"].initial = (
+            self.DRIVE_OTHER if listing.needs_driver else self.DRIVE_SHARED if listing.others_may_drive else self.DRIVE_SELF
+        )
+        self.fields["vehicle_use"].widget.attrs["x-model"] = "vehicleUse"
         self.fields["kind"].required = False
         self.fields["kind"].choices = Listing.KIND_CHOICES
         self.fields["quantity"].help_text = _("Optional: how many or how much you offer or wish for.")
@@ -136,6 +164,18 @@ class ListingForm(forms.ModelForm):
             self.add_error("title", _("Please choose one from the suggestions, so others with the same can find it."))
         if kind not in Listing.LEND_KINDS:
             cleaned["lend"] = False
+        # A vehicle offered says on one level what happens with it; who drives, if its
+        # owner comes along
+        ride = False
+        if kind == Listing.KIND_VEHICLE and cleaned.get("type") == Listing.TYPE_OFFER:
+            use = cleaned.get("vehicle_use") or (self.VEHICLE_LEND if cleaned.get("lend") else self.VEHICLE_GIVE)
+            cleaned["lend"], ride = use == self.VEHICLE_LEND, use == self.VEHICLE_RIDE
+        driving = cleaned.get("driving") or self.DRIVE_SELF
+        cleaned["with_driver"] = ride
+        cleaned["others_may_drive"] = ride and driving in (self.DRIVE_SHARED, self.DRIVE_OTHER)
+        cleaned["needs_driver"] = ride and driving == self.DRIVE_OTHER
+        if not ride:
+            cleaned["seats"] = None
         if kind not in Listing.FROM_AFAR_KINDS:
             cleaned["from_afar"] = False
         if kind in Listing.PIECE_KINDS:
@@ -212,6 +252,8 @@ class ListingForm(forms.ModelForm):
 
     def save(self, commit=True):
         listing = super().save(commit=False)
+        for name in ("with_driver", "others_may_drive", "needs_driver"):
+            setattr(listing, name, self.cleaned_data[name])
         skill_name = self.cleaned_data.get("skill_name", "").strip()
         listing.skill = get_or_create_skill(skill_name)[0] if skill_name else None
         if listing.kind == Listing.KIND_SKILL:

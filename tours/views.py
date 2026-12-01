@@ -1227,9 +1227,28 @@ def needs(request, slug):
             tour.touch()
         messages.success(request, _("Saved."))
         return redirect(tour.url("needs"))
+    own_vehicles = Listing.objects.with_driver().current().filter(owner=request.user, community=None).exclude(
+        pk__in=tour.vehicles.exclude(listing=None).values("listing"),
+    )
     return render(request, "tours/needs.html", {
         "tour": tour, "vehicles": vehicles, "formset": need_rows, "gaps": matching.gaps(tour),
+        "own_vehicles": own_vehicles,
     })
+
+
+@login_required
+@require_POST
+def needs_vehicle(request, slug):
+    """Add the vehicle one offers with oneself at the wheel, as it is on the offer."""
+    tour = _editable(slug, request.user)
+    listing = get_object_or_404(
+        Listing.objects.with_driver(), pk=request.POST.get("listing"), owner=request.user, community=None,
+    )
+    if not tour.vehicles.filter(listing=listing).exists():
+        Vehicle.from_offer(tour, listing)
+        tour.touch()
+        messages.success(request, _("Added: %(vehicle)s") % {"vehicle": listing.display_title})
+    return redirect(tour.url("needs"))
 
 
 @login_required

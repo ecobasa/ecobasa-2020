@@ -112,6 +112,19 @@ class User(AbstractUser):
     looking_for_community = models.BooleanField(_("Looking for a community"), default=False)
     ecobasa_what = models.TextField(_('What would you like to use ecobasa mainly for?'), blank=True, null=True)
     world = models.TextField(_('What do you do to make the world a better place?'), blank=True, null=True)
+    # Both voluntary; blank is "not stated"
+    GENDER_FEMALE = "female"
+    GENDER_MALE = "male"
+    GENDER_NON_BINARY = "non_binary"
+    GENDER_OTHER = "other"
+    GENDER_CHOICES = [
+        (GENDER_FEMALE, _("Female")),
+        (GENDER_MALE, _("Male")),
+        (GENDER_NON_BINARY, _("Non-binary")),
+        (GENDER_OTHER, _("Other")),
+    ]
+    gender = models.CharField(_("Gender"), max_length=12, choices=GENDER_CHOICES, blank=True)
+    birth_date = models.DateField(_("Birth date"), null=True, blank=True)
     # Last language picked in the language switcher; emails to this user are sent in it.
     language = models.CharField(_("Language"), max_length=10, choices=settings.LANGUAGES, blank=True)
     # When they last used the site while logged in (LastSeenMiddleware, at most every few
@@ -164,6 +177,14 @@ class User(AbstractUser):
             self.tours_paused_until = self.PAUSED_FOREVER
         elif choice in ("1", "3", "6"):
             self.tours_paused_until = add_months(timezone.localdate(), int(choice))
+
+    @property
+    def age(self):
+        """Their age in years: shown instead of the birth date."""
+        if not self.birth_date:
+            return None
+        today = timezone.localdate()
+        return today.year - self.birth_date.year - ((today.month, today.day) < (self.birth_date.month, self.birth_date.day))
 
     @property
     def last_active(self):
