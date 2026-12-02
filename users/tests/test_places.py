@@ -54,7 +54,7 @@ class TestProfile:
 
     def test_only_for_members(self, person):
         response = Client().get(person.get_absolute_url())
-        assert response.status_code == 302 and response.url.startswith("/users/login/")
+        assert response.status_code == 302 and response.url.startswith("/pioneers/login/")
 
     def test_others_see_only_about_where(self, person):
         other = User.objects.create_user(email="ole@example.com", password="secret", username="ole")

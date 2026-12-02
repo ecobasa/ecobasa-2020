@@ -1,0 +1,24 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+{# Stands alone: rendered without a request or context processors, so no navbar or footer #}
+<html lang="{{ LANGUAGE_CODE }}" class="h-full">
+  <head>
+    <meta charset="utf-8">
+    <title>{% trans "Something went wrong" %} — ecobasa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{% static "images/favicon.ico" %}">
+    <link rel="stylesheet" href="{% static 'styles/base.min.css' %}">
+  </head>
+  <body class="font-sans text-brown antialiased min-h-full flex flex-col">
+    <div class="container-page !pb-0 text-center flex-auto flex flex-col">
+      {# The full logo: the flower over the name #}
+      <a href="/" class="inline-flex flex-col items-center mx-auto mb-6 no-underline">
+        {% include "_logo_mark.html" with class="h-24 w-24 text-orange" %}
+        <span class="font-serif text-brown text-4xl mt-2">ecobasa.org</span>
+      </a>
+      <h1 class="text-4xl sm:text-5xl hyphens-auto">{% trans "A breakdown on the way" %}</h1>
+      <p class="max-w-2xl mx-auto">{% trans "Something went wrong on our side. We've been told and are on it: please try again in a few minutes." %}</p>
+      <p><a href="/">{% trans "To the start page" %}</a></p>
+      <img src="{% static 'img/community-tours.webp' %}" alt="" class="block w-full max-w-5xl mx-auto mt-auto pt-8">
+    </div>
+  </body>
+</html>

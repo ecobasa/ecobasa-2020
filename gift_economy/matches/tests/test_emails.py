@@ -87,14 +87,14 @@ class TestLanguagePreference:
         user = User.objects.create_user(email="new@example.com", password="secret", username="new")
         client = Client()
         client.cookies["django_language"] = "fr"
-        client.post("/users/login/", {"username": "new@example.com", "password": "secret"})
+        client.post("/pioneers/login/", {"username": "new@example.com", "password": "secret"})
         user.refresh_from_db()
         assert user.language == "fr"
 
     def test_login_on_a_new_device_switches_to_the_saved_language(self, owner):
         client = Client()
         client.cookies["django_language"] = "en"
-        response = client.post("/users/login/", {"username": owner.email, "password": "secret"})
+        response = client.post("/pioneers/login/", {"username": owner.email, "password": "secret"})
         assert response.cookies["django_language"].value == "de"
 
     def test_saved_language_wins_for_logged_in_users(self, owner):

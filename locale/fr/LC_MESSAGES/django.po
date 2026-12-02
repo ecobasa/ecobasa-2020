@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 23:22+0100\n"
+"POT-Creation-Date: 2026-12-02 00:57+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: fr\n"
@@ -5306,6 +5306,7 @@ msgstr "Écrire à %(name)s sur ecobasa"
 #: gift_economy/gift_circles/templates/gift_circles/email/_part.html:2
 #: gift_economy/gift_circles/templates/gift_circles/email/_part.txt:3
 #: gift_economy/gift_circles/templates/gift_circles/wishes.html:21
+#: homepage/templates/homepage/imprint.html:21
 msgid "Email:"
 msgstr "E-mail :"
 
@@ -8373,7 +8374,7 @@ msgid "Tour suggestions"
 msgstr "Suggestions de tours"
 
 #: gift_economy/matches/templates/matches/matches_list.html:25
-#: users/models.py:163
+#: users/models.py:172
 msgid "Off"
 msgstr "Désactivées"
 
@@ -11449,7 +11450,7 @@ msgstr ""
 "Tu connais d'autres astuces ? <a href=\"/contact\">Écris-nous</a>, et nous "
 "les ajouterons."
 
-#: help/views.py:28 urls.py:32
+#: help/views.py:28 urls.py:42
 msgctxt "url"
 msgid "help/"
 msgstr ""
@@ -11926,6 +11927,44 @@ msgstr ""
 "Aucun tour n'est prévu pour le moment. Veux-tu <a href=\"%(create_url)s\">en "
 "organiser un</a> ?"
 
+#: homepage/templates/homepage/imprint.html:4
+#: homepage/templates/homepage/imprint.html:8 templates/_footer.html:7
+msgid "Imprint"
+msgstr "Mentions légales"
+
+#: homepage/templates/homepage/imprint.html:11
+msgid "Who runs ecobasa.org"
+msgstr "Qui gère ecobasa.org"
+
+#: homepage/templates/homepage/imprint.html:12
+msgid "Information according to § 5 DDG"
+msgstr ""
+"Informations selon le § 5 DDG (loi allemande sur les services numériques)"
+
+#: homepage/templates/homepage/imprint.html:14
+msgid "Represented by the board:"
+msgstr "Représentée par le bureau :"
+
+#: homepage/templates/homepage/imprint.html:15
+msgid "Register of associations:"
+msgstr "Registre des associations :"
+
+#: homepage/templates/homepage/imprint.html:16
+msgid "VAT ID:"
+msgstr "Numéro de TVA :"
+
+#: homepage/templates/homepage/imprint.html:20
+msgid "Contact"
+msgstr "Contact"
+
+#: homepage/templates/homepage/imprint.html:22
+msgid "Phone:"
+msgstr "Téléphone :"
+
+#: homepage/templates/homepage/imprint.html:27
+msgid "Responsible for the content according to § 18 (2) MStV"
+msgstr "Responsable du contenu selon le § 18 (2) MStV"
+
 #: homepage/templates/homepage/privacy.html:4
 #: homepage/templates/homepage/privacy.html:8
 msgid "Privacy policy"
@@ -12038,11 +12077,11 @@ msgstr "Rien trouvé. Essaie un autre mot ou parcours les listes :"
 msgid "Pioneers"
 msgstr "Pionnier·ères"
 
-#: homepage/views.py:136
+#: homepage/views.py:148
 msgid "Thank you! Your message is on its way to us."
 msgstr "Merci ! Ton message est en route vers nous."
 
-#: homepage/views.py:138
+#: homepage/views.py:150
 msgid "Your message could not be sent right now. Please try again later."
 msgstr ""
 "Ton message n'a pas pu être envoyé pour le moment. Merci de réessayer plus "
@@ -13067,6 +13106,51 @@ msgstr ""
 msgid "That didn't work right now. Please try again later."
 msgstr "Ça n'a pas marché pour le moment. Réessaie plus tard."
 
+#: templates/404.html:4
+msgid "Page not found"
+msgstr "Page introuvable"
+
+#: templates/404.html:9
+msgid "This road leads nowhere"
+msgstr "Cette route ne mène nulle part"
+
+#: templates/404.html:10
+msgid ""
+"The page you're looking for isn't here: the link may be old, or the page has "
+"moved or was taken down."
+msgstr ""
+"La page que tu cherches n'est pas ici : le lien est peut-être ancien, ou la "
+"page a été déplacée ou retirée."
+
+#: templates/404.html:11
+#, python-format
+msgid ""
+"<a href=\"%(home_url)s\">To the start page</a> · <a "
+"href=\"%(search_url)s\">Search ecobasa</a>"
+msgstr ""
+"<a href=\"%(home_url)s\">Vers la page d'accueil</a> · <a "
+"href=\"%(search_url)s\">Chercher sur ecobasa</a>"
+
+#: templates/500.html:6
+msgid "Something went wrong"
+msgstr "Un problème est survenu"
+
+#: templates/500.html:18
+msgid "A breakdown on the way"
+msgstr "Une panne en chemin"
+
+#: templates/500.html:19
+msgid ""
+"Something went wrong on our side. We've been told and are on it: please try "
+"again in a few minutes."
+msgstr ""
+"Un problème est survenu de notre côté. Nous sommes prévenus et nous nous en "
+"occupons : réessaie dans quelques minutes."
+
+#: templates/500.html:20
+msgid "To the start page"
+msgstr "Vers la page d'accueil"
+
 #: templates/_bot_check.html:6
 msgid "Checking…"
 msgstr "Vérification…"
@@ -13096,11 +13180,11 @@ msgstr "Renvoyer le lien"
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: templates/_footer.html:11
+#: templates/_footer.html:12
 msgid "Creative Commons License BY-NC-SA 4.0"
 msgstr "Licence Creative Commons BY-NC-SA 4.0"
 
-#: templates/_footer.html:14
+#: templates/_footer.html:15
 #, python-format
 msgid ""
 "The texts, guides and graphics of ecobasa.org are licensed under <a "
@@ -13113,7 +13197,7 @@ msgstr ""
 "a> : tu peux les partager et les adapter en citant la source, sans usage "
 "commercial et sous la même licence."
 
-#: templates/_footer.html:15
+#: templates/_footer.html:16
 #, python-format
 msgid ""
 "Content written by members belongs to them. The name, the logo and the code "
@@ -15523,19 +15607,19 @@ msgstr "Chercher dans le monde entier"
 msgid "Tour suggestions paused until"
 msgstr "Suggestions de tours en pause jusqu'au"
 
-#: users/models.py:159
+#: users/models.py:168
 msgid "On"
 msgstr "Activées"
 
-#: users/models.py:160
+#: users/models.py:169
 msgid "Pause for 1 month"
 msgstr "Pause pendant 1 mois"
 
-#: users/models.py:161
+#: users/models.py:170
 msgid "3 months"
 msgstr "3 mois"
 
-#: users/models.py:162
+#: users/models.py:171
 msgid "6 months"
 msgstr "6 mois"
 
@@ -15913,10 +15997,3 @@ msgstr ""
 #, python-format
 msgid "We sent a new link to %(email)s."
 msgstr "Nous avons envoyé un nouveau lien à %(email)s."
-
-#~ msgid "Bank transfer"
-#~ msgstr "Virement"
-
-#~ msgid "We try to cover running costs through donations:"
-#~ msgstr ""
-#~ "Nous essayons de couvrir nos frais de fonctionnement grâce aux dons :"

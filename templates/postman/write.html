@@ -106,7 +106,7 @@ function recipientSearch() {
         const userId = decodeURIComponent(m[1]);
         this.fixed = true;
         this.$refs.hidden.value = userId;
-        fetch('/users/autocomplete/?id=' + encodeURIComponent(userId))
+        fetch('/pioneers/autocomplete/?id=' + encodeURIComponent(userId))
           .then(r => r.json())
           .then(data => {
             if (data && data[0]) {
@@ -126,7 +126,7 @@ function recipientSearch() {
     search() {
       const q = this.query.trim();
       if (q.length < 2) { this.suggestions = []; this.$refs.hidden.value = ''; return; }
-      fetch('/users/autocomplete/?q=' + encodeURIComponent(q))
+      fetch('/pioneers/autocomplete/?q=' + encodeURIComponent(q))
         .then(r => r.json())
         .then(data => { this.suggestions = data || []; })
         .catch(() => { this.suggestions = []; });

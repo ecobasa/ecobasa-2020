@@ -78,8 +78,8 @@ class Tour(models.Model):
         MODE_MIXED: "fa-route",
     }
 
-    # Not usable as a slug: they are paths beside a tour's page
-    RESERVED_SLUGS = ("new", "api", "mine", "offer-a-ride")
+    # Not usable as a slug: they are paths beside a tour's page, or of the old ecobasa.org
+    RESERVED_SLUGS = ("new", "api", "mine", "offer-a-ride", "tours", "buses")
 
     slug = models.SlugField(_("Slug"), max_length=255, unique=True, blank=True)
     title = models.CharField(_("Title"), max_length=255)

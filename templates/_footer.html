@@ -1,11 +1,12 @@
 {% load static i18n %}
 <footer class="flex justify-between items-center bg-primary bg-opacity-75 text-secondary font-bold px-4 shadow-sm h-12">
-	<div class="w-1/3 xl:w-1/5">
-		<a class="mr-1 md:mr-4" href="/newsletter"><i class="fa fa-envelope mr-2"></i><span class="hidden md:inline">{% trans "Newsletter" %}</span></a>
-		<a href="{% url "homepage:contact" %}"><i class="fa fa-at mr-2"></i><span class="hidden md:inline">{% trans "Contact ecobasa" %}</span></a>
-		<a class="ml-1 md:ml-4" href="{% url "homepage:privacy" %}"><i class="fa-solid fa-lock mr-2"></i><span class="hidden md:inline">{% trans "Privacy" context "privacy policy link" %}</span></a>
+	<div class="flex-1 whitespace-nowrap">
+		<a class="mr-1 xl:mr-4" href="/newsletter"><i class="fa fa-envelope mr-2"></i><span class="hidden xl:inline">{% trans "Newsletter" %}</span></a>
+		<a href="{% url "homepage:contact" %}"><i class="fa fa-at mr-2"></i><span class="hidden xl:inline">{% trans "Contact ecobasa" %}</span></a>
+		<a class="ml-1 xl:ml-4" href="{% url "homepage:privacy" %}"><i class="fa-solid fa-lock mr-2"></i><span class="hidden xl:inline">{% trans "Privacy" context "privacy policy link" %}</span></a>
+		<a class="ml-1 xl:ml-4" href="{% url "homepage:imprint" %}"><i class="fa-solid fa-circle-info mr-2"></i><span class="hidden xl:inline">{% trans "Imprint" %}</span></a>
 	</div>
-	<div class="w-1/3 xl:w-1/5 text-center">
+	<div class="flex-none px-4 text-center">
 
 		<div x-data="{ tooltip: false }" class="relative z-30 inline-flex">
 		    <div id="license" class="cursor-pointer" rel="license" x-on:click="tooltip = true" x-on:click.away="tooltip = false"><img class="mx-auto" alt="{% trans 'Creative Commons License BY-NC-SA 4.0' %}" style="border-width:0;" src="{% static "images/cc-license-bright.png" %}" /></div>
@@ -20,7 +21,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="w-1/3 xl:w-1/5">
+	<div class="flex-1">
 		<a class="float-right" href="https://www.facebook.com/ecobasa/"><i class="fab fa-facebook-square md:text-3xl"></i></a>
 		<a class="float-right" href="https://www.youtube.com/channel/UC9P0vCR7DDPHly81cNQ_vyw"><i class="fab fa-youtube mx-6 md:text-3xl"></i></a>
 		<a class="float-right" href="https://github.com/ecobasa/ecobasa/"><i class="fab fa-github md:text-3xl"></i></a>

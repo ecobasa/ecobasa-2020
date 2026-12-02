@@ -1,0 +1,13 @@
+# Not part of the image: dependencies are installed in it, data and secrets are mounted
+.git
+.venv
+node_modules
+media
+static-collected
+postgres-data
+docs
+build
+**/__pycache__
+.pytest_cache
+*.env
+.env

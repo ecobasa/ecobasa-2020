@@ -76,7 +76,7 @@ class TestCreate:
         response = client.get("/gifts/create/", follow=True)
         assertRedirects(
             response,
-            "/users/login/?next=/gifts/create/",
+            "/pioneers/login/?next=/gifts/create/",
             status_code=302,
             target_status_code=200,
         )
@@ -109,7 +109,7 @@ class TestEdit:
         response = client.get(f"/gifts/{listing.pk}/edit/", follow=True)
         assertRedirects(
             response,
-            f"/users/login/?next=/gifts/{listing.pk}/edit/",
+            f"/pioneers/login/?next=/gifts/{listing.pk}/edit/",
             status_code=302,
             target_status_code=200,
         )
@@ -137,7 +137,7 @@ class TestDelete:
         response = client.get(f"/gifts/{listing.pk}/delete/", follow=True)
         assertRedirects(
             response,
-            f"/users/login/?next=/gifts/{listing.pk}/delete/",
+            f"/pioneers/login/?next=/gifts/{listing.pk}/delete/",
             status_code=302,
             target_status_code=200,
         )

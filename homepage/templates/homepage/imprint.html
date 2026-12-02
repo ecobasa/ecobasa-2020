@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Imprint" %} — ecobasa{% endblock %}
+
+{% block content %}
+<div class="container-page">
+  <h1 class="text-4xl sm:text-5xl hyphens-auto"><i class="fa-solid fa-circle-info mr-2"></i>{% trans "Imprint" %}</h1>
+  <div class="max-w-3xl">
+    <section id="provider" class="scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Who runs ecobasa.org" %}</h2>
+      <p class="text-sm">{% trans "Information according to § 5 DDG" %}</p>
+      <p>{{ association }}{% for line in address %}<br>{{ line }}{% endfor %}</p>
+      {% if board %}<p><strong>{% trans "Represented by the board:" %}</strong> {{ board }}</p>{% endif %}
+      {% if register %}<p><strong>{% trans "Register of associations:" %}</strong> {{ register }}</p>{% endif %}
+      {% if vat_id %}<p><strong>{% trans "VAT ID:" %}</strong> {{ vat_id }}</p>{% endif %}
+    </section>
+
+    <section id="contact" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Contact" %}</h2>
+      <p>{% trans "Email:" %} <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+        {% if phone %}<br>{% trans "Phone:" %} {{ phone }}{% endif %}</p>
+    </section>
+
+    {% if responsible %}
+      <section id="responsible" class="mt-10 scroll-mt-6">
+        <h2 class="text-3xl hyphens-auto">{% trans "Responsible for the content according to § 18 (2) MStV" %}</h2>
+        <p>{% for line in responsible %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock content %}

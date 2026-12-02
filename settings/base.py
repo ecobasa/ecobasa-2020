@@ -327,6 +327,15 @@ TOUR_IDEA_ARCHIVE_GRACE_DAYS = env.int("TOUR_IDEA_ARCHIVE_GRACE_DAYS", default=1
 # page, in the welcome email and on donation receipts
 ASSOCIATION_NAME = env("ASSOCIATION_NAME", default="ecobasa")
 ASSOCIATION_ADDRESS = [line.strip() for line in env("ASSOCIATION_ADDRESS", default="").split("|") if line.strip()]
+# For the imprint, each shown once it is set: who represents the association (its board),
+# its entry in the register of associations (court and number), a phone number, its VAT ID
+# (only if it has one) and who is responsible for the content (name and address, lines
+# separated by "|")
+ASSOCIATION_BOARD = env("ASSOCIATION_BOARD", default="")
+ASSOCIATION_REGISTER = env("ASSOCIATION_REGISTER", default="")
+ASSOCIATION_PHONE = env("ASSOCIATION_PHONE", default="")
+ASSOCIATION_VAT_ID = env("ASSOCIATION_VAT_ID", default="")
+ASSOCIATION_RESPONSIBLE = [line.strip() for line in env("ASSOCIATION_RESPONSIBLE", default="").split("|") if line.strip()]
 # Who the board's notices about supporters go to
 SUPPORTERS_EMAIL = env("SUPPORTERS_EMAIL", default="") or CONTACT_EMAIL
 # The account standing orders go to; until it is set, supporters are told the details follow

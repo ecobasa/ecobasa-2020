@@ -117,6 +117,8 @@ EMAIL_USE_TLS = env.bool("DJANGO_EMAIL_USE_TLS", default=False)
 
 # ADMIN
 # ------------------------------------------------------------------------------
+# Who gets an email about every server error (500), see LOGGING below
+ADMINS = [("ecobasa", email) for email in env.list("DJANGO_ADMINS", default=["error@ecobasa.org"])]
 # Django Admin URL regex.
 # ADMIN_URL = env("DJANGO_ADMIN_URL") # no admin in use here
 

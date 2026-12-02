@@ -31,14 +31,14 @@ def user_client(db, user) -> Client:
 class TestLogin:
     def test_fail(self, client: Client, user: User):
         response = client.post(
-            "/users/login/", {"username": user.email, "password": "blabla"}, follow=True
+            "/pioneers/login/", {"username": user.email, "password": "blabla"}, follow=True
         )
         assert response.status_code == 200
         assert "_auth_user_id" not in client.session
 
     def test_login_email(self, client: Client, user: User):
         response = client.post(
-            "/users/login/", {"username": user.email, "password": "secret"}, follow=True
+            "/pioneers/login/", {"username": user.email, "password": "secret"}, follow=True
         )
         assertRedirects(
             response, "/", status_code=302, target_status_code=200,
@@ -46,7 +46,7 @@ class TestLogin:
 
     def test_login_username(self, client: Client, user: User):
         response = client.post(
-            "/users/login/",
+            "/pioneers/login/",
             {"username": user.username, "password": "secret"},
             follow=True,
         )
@@ -58,19 +58,19 @@ class TestLogin:
 @pytest.mark.django_db
 class TestRegister:
     def test_post_invalid(self, client: Client):
-        response = client.post("/users/register/")
+        response = client.post("/pioneers/register/")
         assert response.status_code == 200
         assert not User.objects.all().exists()
 
     def test_redirect_if_logged_in(self, user_client: Client):
-        response = user_client.get("/users/register/")
+        response = user_client.get("/pioneers/register/")
         assertRedirects(
             response, "/", status_code=302, target_status_code=200,
         )
 
     def test_post(self, client: Client, bot_check_fields):
         response = client.post(
-            "/users/register/",
+            "/pioneers/register/",
             {"first_name": "Max", "last_name": "Mustermann", "email": "max@mustermann.com", "password": "asdaogfisgaf",
              **bot_check_fields()},
         )
@@ -83,7 +83,7 @@ class TestRegister:
     def test_bots_make_no_account_and_one_address_only_a_few(self, client: Client, bot_check_fields):
         def register(n, **fields):
             client.logout()
-            client.post("/users/register/", {"name": "Max", "email": f"max{n}@example.com", "password": "asdaogfisgaf",
+            client.post("/pioneers/register/", {"name": "Max", "email": f"max{n}@example.com", "password": "asdaogfisgaf",
                                              **bot_check_fields(), **fields})
 
         register(0, website="http://spam.example")
@@ -176,7 +176,7 @@ class TestEmailChange:
         return client.post(reverse("users:update"), {"new_email": email, "password": password})
 
     def _link(self, mailbox):
-        return re.search(r"https?://\S+/users/email/\S+/", mailbox[0].body).group(0)
+        return re.search(r"https?://\S+/pioneers/email/\S+/", mailbox[0].body).group(0)
 
     def test_a_link_goes_to_the_new_address_and_nothing_changes_yet(self, user_client, user, mailoutbox):
         response = self._ask(user_client)

@@ -65,6 +65,8 @@ db.sqlite3
 db.sqlite3-journal
 staticfiles
 static-collected
+postgres-data
+docker-compose.server.yaml
 media
 
 # Flask stuff:

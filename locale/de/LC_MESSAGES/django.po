@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 23:22+0100\n"
+"POT-Creation-Date: 2026-12-02 00:57+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: de\n"
@@ -5293,6 +5293,7 @@ msgstr "%(name)s auf ecobasa schreiben"
 #: gift_economy/gift_circles/templates/gift_circles/email/_part.html:2
 #: gift_economy/gift_circles/templates/gift_circles/email/_part.txt:3
 #: gift_economy/gift_circles/templates/gift_circles/wishes.html:21
+#: homepage/templates/homepage/imprint.html:21
 msgid "Email:"
 msgstr "E-Mail:"
 
@@ -8356,7 +8357,7 @@ msgid "Tour suggestions"
 msgstr "Tour-Vorschläge"
 
 #: gift_economy/matches/templates/matches/matches_list.html:25
-#: users/models.py:163
+#: users/models.py:172
 msgid "Off"
 msgstr "Aus"
 
@@ -11406,7 +11407,7 @@ msgstr ""
 "Kennst du noch andere Tricks? <a href=\"/contact\">Schreib uns</a>, dann "
 "nehmen wir sie auf."
 
-#: help/views.py:28 urls.py:32
+#: help/views.py:28 urls.py:42
 msgctxt "url"
 msgid "help/"
 msgstr "hilfe/"
@@ -11881,6 +11882,43 @@ msgstr ""
 "Gerade ist keine Tour geplant. Möchtest du <a href=\"%(create_url)s\">eine "
 "organisieren</a>?"
 
+#: homepage/templates/homepage/imprint.html:4
+#: homepage/templates/homepage/imprint.html:8 templates/_footer.html:7
+msgid "Imprint"
+msgstr "Impressum"
+
+#: homepage/templates/homepage/imprint.html:11
+msgid "Who runs ecobasa.org"
+msgstr "Wer ecobasa.org betreibt"
+
+#: homepage/templates/homepage/imprint.html:12
+msgid "Information according to § 5 DDG"
+msgstr "Angaben gemäß § 5 DDG"
+
+#: homepage/templates/homepage/imprint.html:14
+msgid "Represented by the board:"
+msgstr "Vertreten durch den Vorstand:"
+
+#: homepage/templates/homepage/imprint.html:15
+msgid "Register of associations:"
+msgstr "Vereinsregister:"
+
+#: homepage/templates/homepage/imprint.html:16
+msgid "VAT ID:"
+msgstr "Umsatzsteuer-ID:"
+
+#: homepage/templates/homepage/imprint.html:20
+msgid "Contact"
+msgstr "Kontakt"
+
+#: homepage/templates/homepage/imprint.html:22
+msgid "Phone:"
+msgstr "Telefon:"
+
+#: homepage/templates/homepage/imprint.html:27
+msgid "Responsible for the content according to § 18 (2) MStV"
+msgstr "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV"
+
 #: homepage/templates/homepage/privacy.html:4
 #: homepage/templates/homepage/privacy.html:8
 msgid "Privacy policy"
@@ -11995,11 +12033,11 @@ msgstr "Nichts gefunden. Versuch ein anderes Wort oder stöbere in den Listen:"
 msgid "Pioneers"
 msgstr "Pionier*innen"
 
-#: homepage/views.py:136
+#: homepage/views.py:148
 msgid "Thank you! Your message is on its way to us."
 msgstr "Danke! Deine Nachricht ist auf dem Weg zu uns."
 
-#: homepage/views.py:138
+#: homepage/views.py:150
 msgid "Your message could not be sent right now. Please try again later."
 msgstr ""
 "Deine Nachricht konnte gerade nicht gesendet werden. Bitte versuch es später "
@@ -13023,6 +13061,51 @@ msgstr ""
 msgid "That didn't work right now. Please try again later."
 msgstr "Das hat gerade nicht geklappt. Bitte versuch es später noch einmal."
 
+#: templates/404.html:4
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: templates/404.html:9
+msgid "This road leads nowhere"
+msgstr "Dieser Weg führt ins Nichts"
+
+#: templates/404.html:10
+msgid ""
+"The page you're looking for isn't here: the link may be old, or the page has "
+"moved or was taken down."
+msgstr ""
+"Die Seite, die du suchst, gibt es hier nicht: Vielleicht ist der Link alt, "
+"oder die Seite ist umgezogen oder wurde entfernt."
+
+#: templates/404.html:11
+#, python-format
+msgid ""
+"<a href=\"%(home_url)s\">To the start page</a> · <a "
+"href=\"%(search_url)s\">Search ecobasa</a>"
+msgstr ""
+"<a href=\"%(home_url)s\">Zur Startseite</a> · <a "
+"href=\"%(search_url)s\">ecobasa durchsuchen</a>"
+
+#: templates/500.html:6
+msgid "Something went wrong"
+msgstr "Etwas ist schiefgelaufen"
+
+#: templates/500.html:18
+msgid "A breakdown on the way"
+msgstr "Eine Panne unterwegs"
+
+#: templates/500.html:19
+msgid ""
+"Something went wrong on our side. We've been told and are on it: please try "
+"again in a few minutes."
+msgstr ""
+"Bei uns ist etwas schiefgelaufen. Wir wissen Bescheid und kümmern uns darum: "
+"Versuch es bitte in ein paar Minuten noch einmal."
+
+#: templates/500.html:20
+msgid "To the start page"
+msgstr "Zur Startseite"
+
 #: templates/_bot_check.html:6
 msgid "Checking…"
 msgstr "Wird geprüft…"
@@ -13050,11 +13133,11 @@ msgstr "Link noch einmal schicken"
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: templates/_footer.html:11
+#: templates/_footer.html:12
 msgid "Creative Commons License BY-NC-SA 4.0"
 msgstr "Creative-Commons-Lizenz BY-NC-SA 4.0"
 
-#: templates/_footer.html:14
+#: templates/_footer.html:15
 #, python-format
 msgid ""
 "The texts, guides and graphics of ecobasa.org are licensed under <a "
@@ -13067,7 +13150,7 @@ msgstr ""
 "a>: Du darfst sie mit Namensnennung teilen und bearbeiten, nicht kommerziell "
 "und unter derselben Lizenz."
 
-#: templates/_footer.html:15
+#: templates/_footer.html:16
 #, python-format
 msgid ""
 "Content written by members belongs to them. The name, the logo and the code "
@@ -15481,19 +15564,19 @@ msgstr "Weltweit suchen"
 msgid "Tour suggestions paused until"
 msgstr "Tour-Vorschläge pausiert bis"
 
-#: users/models.py:159
+#: users/models.py:168
 msgid "On"
 msgstr "An"
 
-#: users/models.py:160
+#: users/models.py:169
 msgid "Pause for 1 month"
 msgstr "1 Monat pausieren"
 
-#: users/models.py:161
+#: users/models.py:170
 msgid "3 months"
 msgstr "3 Monate"
 
-#: users/models.py:162
+#: users/models.py:171
 msgid "6 months"
 msgstr "6 Monate"
 
@@ -15873,9 +15956,3 @@ msgstr ""
 #, python-format
 msgid "We sent a new link to %(email)s."
 msgstr "Wir haben einen neuen Link an %(email)s geschickt."
-
-#~ msgid "Bank transfer"
-#~ msgstr "Überweisung"
-
-#~ msgid "We try to cover running costs through donations:"
-#~ msgstr "Wir versuchen, die laufenden Kosten durch Spenden zu decken:"

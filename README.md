@@ -96,10 +96,40 @@ pytest
 The check of every vocabulary name is slow and left out; CI runs it. To run it too:
 `pytest -m ""`.
 
-## Continous Deployment
-https://ecobasa.herokuapp.com/
+## Production
 
-(auto deploys master branch)
+On the server:
+
+```
+cp django.env.example django.env
+cp postgres.env.example postgres.env
+echo "COMPOSE_FILE=docker-compose.production.yaml:docker-compose.server.yaml" > .env
+docker compose up -d --build
+```
+
+How requests reach `nginx` depends on the server, so it goes into `docker-compose.server.yaml`
+there (not in the repo): a published port for a proxy on the host, or the network and labels
+of a proxy running in Docker. For example:
+
+```
+services:
+  nginx:
+    ports:
+      - "127.0.0.1:8000:80"
+```
+
+In `django.env`: `DJANGO_SETTINGS_MODULE=settings.production`, `DJANGO_SECRET_KEY`,
+`DATABASE_URL` (host `database`), `DJANGO_SITE_URL=https://ecobasa.org` and the
+`DJANGO_EMAIL_*` of the mail server (see `settings/production.py`).
+
+- `database`: PostGIS, its data in `./postgres-data`
+- `django`: migrates, collects the static files into `./static-collected` and runs gunicorn
+  (`GUNICORN_CMD_ARGS`, by default 3 workers with 4 threads each); uploads are in `./media`
+- `scheduler`: the [scheduled jobs](#scheduled-jobs)
+- `nginx`: serves `static-collected` and `media`, passes the rest to `django`
+
+The image contains the code, the built CSS and the compiled translations. To update:
+`git pull`, then `docker compose up -d --build`.
 
 ## Management commands
 
@@ -116,6 +146,8 @@ add `docker compose exec django` before the following commands for a docker setu
 ## Settings (env)
 
 - `STADIA_MAPS_KEY`: for the map tiles
+- `DJANGO_ADMINS` (`error@ecobasa.org`): who gets an email about every server error, comma
+  separated; production only
 - `DJANGO_SITE_URL`: base for links in emails, e.g. `https://ecobasa.org`
 - `JITSI_BASE_URL` (`https://meet.systemli.org`): the Jitsi server for online gift-circles.
   `JITSI_EMBED` (true): show the room inside ecobasa's page; only for servers that allow
@@ -138,6 +170,10 @@ add `docker compose exec django` before the following commands for a docker setu
 - `ASSOCIATION_NAME` (ecobasa), `ASSOCIATION_ADDRESS`: the association behind ecobasa, on the
   privacy page, in the supporters' welcome email and on donation receipts; address lines
   separated by `|`
+- `ASSOCIATION_BOARD`, `ASSOCIATION_REGISTER`, `ASSOCIATION_PHONE`, `ASSOCIATION_VAT_ID`,
+  `ASSOCIATION_RESPONSIBLE`: for the imprint, each left out while empty: who represents the
+  association, its register entry (court and number), a phone number, its VAT ID (only if it
+  has one), and who is responsible for the content (name and address, lines separated by `|`)
 - `SUPPORTERS_EMAIL` (`DJANGO_CONTACT_EMAIL`): where the board's notices about new supporters go
 - `SUPPORTERS_IBAN`, `SUPPORTERS_BIC`, `SUPPORTERS_BANK`: the account for standing orders; until
   it is set, supporters are told the details follow

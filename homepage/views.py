@@ -122,10 +122,22 @@ def search(request):
     return render(request, "homepage/search.html", {"q": q, "sections": found})
 
 
-def privacy(request):
-    return render(request, "homepage/privacy.html", {
+def _association():
+    return {
         "association": settings.ASSOCIATION_NAME, "address": settings.ASSOCIATION_ADDRESS,
         "contact_email": settings.CONTACT_EMAIL,
+    }
+
+
+def privacy(request):
+    return render(request, "homepage/privacy.html", _association())
+
+
+def imprint(request):
+    return render(request, "homepage/imprint.html", {
+        **_association(), "board": settings.ASSOCIATION_BOARD, "register": settings.ASSOCIATION_REGISTER,
+        "phone": settings.ASSOCIATION_PHONE, "vat_id": settings.ASSOCIATION_VAT_ID,
+        "responsible": settings.ASSOCIATION_RESPONSIBLE,
     })
 
 

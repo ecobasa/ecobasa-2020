@@ -1,66 +1,76 @@
-version: '2'
+# On the server; how requests reach nginx (a published port, a proxy's network and labels)
+# goes into docker-compose.server.yaml there (see README, Production)
 
 networks:
   backend:
     driver: bridge
 
 services:
-  
+
   database:
-    image: kartoza/postgis
+    # pinned: a new PostgreSQL major version needs its data upgraded first
+    image: kartoza/postgis:18-3.6
     env_file:
       - ./postgres.env
+    volumes:
+      - ./postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1"]
+      interval: 10s
+      retries: 30
     networks:
       - backend
-    logging:
-        driver: none
-  
+    restart: unless-stopped
+
   django:
     build:
       context: .
       dockerfile: dockerfile.production
+    env_file:
+      - ./django.env
+    environment:
+      # Threads, so a request waiting on the mail server or another site doesn't hold up the
+      # rest; the server can set its own in docker-compose.server.yaml
+      - GUNICORN_CMD_ARGS=--workers 3 --threads 4
+    command: bash -c "python manage.py migrate --no-input && python manage.py collectstatic --no-input && gunicorn --bind :8000 wsgi"
     volumes:
-      - .:/opt/services/ecobasa
       - ./media:/opt/services/ecobasa/media
       - ./static-collected:/opt/services/ecobasa/static-collected
-      - ./whoosh_index:/opt/services/ecobasa/whoosh_index
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - backend
-    logging:
-        driver: none
+    restart: unless-stopped
 
   # Runs the jobs in ./crontab
   scheduler:
     build:
       context: .
       dockerfile: dockerfile.production
+    env_file:
+      - ./django.env
     environment:
       - TZ=Europe/Berlin
     command: supercronic /opt/services/ecobasa/crontab
     volumes:
-      - .:/opt/services/ecobasa
       - ./media:/opt/services/ecobasa/media
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - backend
     restart: unless-stopped
 
   nginx:
-      image: nginx
-      expose: ["80"]
-      env_file:
-        - ./frontend.env
-      volumes:
-        - ./nginx.conf:/etc/nginx/conf.d/default.conf
-        - ./static-collected:/opt/services/ecobasa/static-collected
-        - ./media:/opt/services/ecobasa/media
-      depends_on:
-        - django
-      networks:
-        - backend
-        - frontend-web
-      logging:
-        driver: none
+    image: nginx
+    expose: ["80"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./static-collected:/opt/services/ecobasa/static-collected
+      - ./media:/opt/services/ecobasa/media
+    depends_on:
+      - django
+    networks:
+      - backend
+    restart: unless-stopped

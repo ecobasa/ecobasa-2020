@@ -4,6 +4,7 @@ from django.utils.translation import pgettext_lazy
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views import defaults as default_views
+from django.views.generic import RedirectView
 
 from help import views as help_views
 from users import views as user_views
@@ -13,13 +14,22 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("i18n/setlang/", user_views.set_language, name="set_language"),
     path("", include("homepage.urls")),
-    path("users/", include("users.urls")),
     path("gifts/", include("gift_economy.gifts.urls")),
     # Events live under their host: /communities/<community>/events/<event>/
     path("", include("events.urls", namespace="events")),
     # What only gift-circles have: /gift-circles/<event>/giftsheet/…
     path("", include("gift_economy.gift_circles.urls", namespace="gift_circles")),
     path("communities/", include("communities.urls")),
+    # Addresses of the old ecobasa.org that live on elsewhere (its communities and pioneers
+    # are at the same ones)
+    path("community-tours/tours/", RedirectView.as_view(pattern_name="tours:list", permanent=True, query_string=True)),
+    path("community-tours/tours/<slug:slug>/", RedirectView.as_view(pattern_name="tours:detail", permanent=True)),
+    path("community-tours/buses/", RedirectView.as_view(url="/pioneers/?vehicle=1", permanent=True)),
+    re_path(r"^accounts/login/$", RedirectView.as_view(pattern_name="users:login", permanent=True, query_string=True)),
+    re_path(r"^accounts/register/", RedirectView.as_view(pattern_name="users:register", permanent=True)),
+    # People's own pages (login, sign-up, settings) beside their profiles; users.urls first,
+    # pioneer_urls ends with the profiles' <slug>/
+    path("pioneers/", include("users.urls")),
     path("pioneers/", include("users.pioneer_urls", namespace="pioneers")),
     path("community-tours/", include("tours.urls", namespace="tours")),
     path("skills/", include("gift_economy.gifts.skills.urls")),

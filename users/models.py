@@ -146,12 +146,21 @@ class User(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["name"]
 
+    # Paths beside the profiles under /pioneers/ a profile's slug can't be (see users/urls.py
+    # and users/pioneer_urls.py)
+    RESERVED_SLUGS = (
+        "list", "markers", "suggest", "login", "logout", "register", "edit", "email", "confirm",
+        "password_reset", "reset", "autocomplete",
+    )
+
     objects = UserManager()
 
     def get_absolute_url(self) -> str:
         # Prefer username; otherwise slugified name; finally primary key
-        slug = self.username or slugify(self.name) or str(self.pk)
-        return reverse("users:detail", kwargs={"slug": slug})
+        slug = self.username or slugify(self.name)
+        if not slug or slug in self.RESERVED_SLUGS:
+            slug = str(self.pk)
+        return reverse("pioneers:detail", kwargs={"slug": slug})
 
     # ── Tour suggestions, on or paused ──────────────────────────────
     PAUSED_FOREVER = datetime.date.max
