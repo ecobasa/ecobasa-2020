@@ -319,15 +319,18 @@ function pioneerPopup(props) {
   close.type = 'button';
   close.setAttribute('aria-label', '{% trans "Close"|escapejs %}');
   add(close, 'i', 'fa fa-times');
-  const head = add(el, 'a', 'flex items-center gap-2 hover:underline');
-  head.href = props.url;
+  const head = add(el, 'div', 'flex items-center gap-2');
+  const picture = add(head, 'a', 'flex-shrink-0');
+  picture.href = props.url;
+  picture.tabIndex = -1;
   if (props.image) {
-    const img = add(head, 'img', 'w-10 h-10 rounded-full object-cover flex-shrink-0');
+    const img = add(picture, 'img', 'w-10 h-10 rounded-full object-cover');
     img.src = props.image; img.alt = '';
   } else {
-    add(add(head, 'span', 'w-10 h-10 flex items-center justify-center rounded-full bg-primary bg-opacity-10 text-primary flex-shrink-0'), 'i', 'fa fa-user');
+    add(add(picture, 'span', 'w-10 h-10 flex items-center justify-center rounded-full bg-primary bg-opacity-10 text-primary'), 'i', 'fa fa-user');
   }
-  add(head, 'h3', 'm-0', props.name);
+  const name = add(add(head, 'h3', 'm-0'), 'a', 'hover:underline', props.name);
+  name.href = props.url;
   if (props.looking) {
     const looking = add(el, 'span', 'pill bg-green text-xs mt-1 inline-block');
     add(looking, 'i', 'fa-solid fa-door-open mr-1');
