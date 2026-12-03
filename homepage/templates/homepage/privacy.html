@@ -7,10 +7,39 @@
 <div class="container-page">
   <h1 class="text-4xl sm:text-5xl hyphens-auto"><i class="fa-solid fa-lock mr-2"></i>{% trans "Privacy policy" %}</h1>
   <div class="max-w-3xl">
+    <p class="mb-10">{% trans "Why is this page so detailed? European law (the GDPR) requires every website to tell you exactly what happens with your data, down to which other service gets to see your IP address. That's common practice in the EU, and we think it's a good thing: you should know who learns what about you. In short: we keep as little as we can, we never sell anything, and nobody tracks you here." %}</p>
+
     <section id="responsible" class="scroll-mt-6">
       <h2 class="text-3xl hyphens-auto">{% trans "Who is responsible" %}</h2>
       <p>{{ association }}{% for line in address %}<br>{{ line }}{% endfor %}<br>
         <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+    </section>
+
+    <section id="hosting" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Where your data lives" %}</h2>
+      <p>{% trans "ecobasa runs on a server of Ecobytes (ecobytes.net) at Hetzner in Germany, and our emails go through our own mail server there. There are no ads and no tracking on ecobasa, and we don't sell or pass on your data." %}</p>
+    </section>
+
+    <section id="visiting" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "When you visit ecobasa" %}</h2>
+      <p>{% trans "Your browser sends your IP address with every page. Our web server keeps no access log; the proxy of our host keeps it for at most seven days, to fend off attacks. When something goes wrong, an error report with that request goes to our admins and is deleted once the error is fixed. The legal basis is our legitimate interest in a safe and working site (Art. 6 (1) (f) GDPR)." %}</p>
+      <p>{% trans "We only set the cookies the site needs: your login, a protection against forged forms, and the language you chose. Nothing tracks you, so there is no cookie banner." %}</p>
+      <p>{% trans "Public forms (contact, sign-up, password reset) check on our own server that a person sends them. For that we keep keyed hashes of your IP address and email for eight days, never the address or email itself." %}</p>
+    </section>
+
+    <section id="account" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Your account" %}</h2>
+      <p>{% trans "When you sign up, we keep your email, your password (only as a hash) and what you put in your profile. Your profile is only visible to members. On the pioneer map, members see roughly where you are (about 1.5 km off), unless you turn that off." %}</p>
+      <p>{% trans "Your offers and wishes, your communities, events and tours are public, so that people can find them. Messages and matches are seen only by you and the people involved. References show where they were written: on a community, gift or tour for everyone, on a profile for members." %}</p>
+      <p>{% trans "We email you what your account needs (confirmations, matches, messages) and, unless you turn them off, weekly suggestions. If you come to a gift-circle as a guest without an account, its hosts and we keep your name and email for that gift-circle; what you offered or wished for goes on ecobasa only if you agree." %}</p>
+      <p>{% trans "The legal basis is the use of ecobasa you signed up for (Art. 6 (1) (b) GDPR). Messages through the contact form reach us by email; we keep them as long as we need to answer." %}</p>
+      <p>{% url 'users:delete' as delete_url %}{% blocktrans %}You can <a href="{{ delete_url }}">delete your account</a> at any time, in your profile settings under “Account”. That deletes your profile, your offers and wishes, messages, matches, the references you wrote and your pictures.{% endblocktrans %}</p>
+    </section>
+
+    <section id="services" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Maps and video" %}</h2>
+      <p>{% trans "Map images come from Stadia Maps (stadiamaps.com): your browser loads them, so Stadia Maps sees your IP address. If you switch to the satellite or the OpenStreetMap view, Google or the OpenStreetMap Foundation sees it instead. Place search goes through our server to Nominatim of the OpenStreetMap Foundation, so they don't see your address. The legal basis is our legitimate interest in showing maps (Art. 6 (1) (f) GDPR)." %}</p>
+      <p>{% trans "The video on the start page only loads from YouTube (youtube-nocookie.com) once you press play. Online gift-circles meet on meet.ffmuc.net of Freifunk München, which you only reach when you join the call." %}</p>
     </section>
 
     <section id="supporters" class="mt-10 scroll-mt-6">

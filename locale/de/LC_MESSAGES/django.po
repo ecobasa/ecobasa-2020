@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 12:43+0100\n"
+"POT-Creation-Date: 2026-12-03 13:07+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: de\n"
@@ -1659,6 +1659,7 @@ msgstr "Antrag drucken"
 #: tours/templates/tours/plan.html:174 tours/templates/tours/ride_form.html:43
 #: tours/templates/tours/tour_form.html:67
 #: users/templates/users/confirm_email.html:17
+#: users/templates/users/delete.html:25 users/templates/users/delete.html:40
 #: users/templates/users/register.html:41 users/templates/users/update.html:95
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -8362,7 +8363,7 @@ msgid "Off"
 msgstr "Aus"
 
 #: gift_economy/matches/templates/matches/matches_list.html:25
-#: users/forms.py:286
+#: users/forms.py:304
 #, python-format
 msgid "Paused until %(date)s"
 msgstr "Pausiert bis %(date)s"
@@ -11958,14 +11959,19 @@ msgstr ""
 msgid ""
 "The name “ecobasa” and the ecobasa logo are not licensed for reuse. Third-"
 "party material such as fonts, icons and map tiles keeps its own license."
-msgstr "Der Name „ecobasa“ und das ecobasa-Logo sind nicht zur Weiterverwendung freigegeben. Material Dritter wie Schriften, Icons und Kartenkacheln behält seine eigene Lizenz."
+msgstr ""
+"Der Name „ecobasa“ und das ecobasa-Logo sind nicht zur Weiterverwendung "
+"freigegeben. Material Dritter wie Schriften, Icons und Kartenkacheln behält "
+"seine eigene Lizenz."
 
 #: homepage/templates/homepage/imprint.html:37
 #, python-format
 msgid ""
 "The <a href=\"%(code_url)s\">code of ecobasa</a> is licensed under the "
 "PolyForm Noncommercial License 1.0.0."
-msgstr "Der <a href=\"%(code_url)s\">Code von ecobasa</a> steht unter der PolyForm Noncommercial License 1.0.0."
+msgstr ""
+"Der <a href=\"%(code_url)s\">Code von ecobasa</a> steht unter der PolyForm "
+"Noncommercial License 1.0.0."
 
 #: homepage/templates/homepage/imprint.html:38
 msgid ""
@@ -11973,7 +11979,12 @@ msgid ""
 "gift economy between communities, gift circles and community tours, are "
 "given freely so that they spread. We ask everyone who takes them up to keep "
 "them noncommercial and to name where they came from."
-msgstr "Das Urheberrecht schützt Texte, keine Ideen. Die Ideen hinter ecobasa, etwa die Schenkökonomie zwischen Gemeinschaften, Schenkkreise und Community-Tours, sind frei geschenkt, damit sie sich verbreiten. Wir bitten alle, die sie aufgreifen, sie nicht kommerziell zu nutzen und zu nennen, woher sie kommen."
+msgstr ""
+"Das Urheberrecht schützt Texte, keine Ideen. Die Ideen hinter ecobasa, etwa "
+"die Schenkökonomie zwischen Gemeinschaften, Schenkkreise und Community-"
+"Tours, sind frei geschenkt, damit sie sich verbreiten. Wir bitten alle, die "
+"sie aufgreifen, sie nicht kommerziell zu nutzen und zu nennen, woher sie "
+"kommen."
 
 #: homepage/templates/homepage/imprint.html:39
 #, python-format
@@ -11994,15 +12005,179 @@ msgstr ""
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: homepage/templates/homepage/privacy.html:11
+#: homepage/templates/homepage/privacy.html:10
+msgid ""
+"Why is this page so detailed? European law (the GDPR) requires every website "
+"to tell you exactly what happens with your data, down to which other service "
+"gets to see your IP address. That's common practice in the EU, and we think "
+"it's a good thing: you should know who learns what about you. In short: we "
+"keep as little as we can, we never sell anything, and nobody tracks you here."
+msgstr "Warum ist diese Seite so ausführlich? Europäisches Recht (die DSGVO) verpflichtet jede Website, genau zu sagen, was mit deinen Daten passiert, bis hin dazu, welcher andere Dienst deine IP-Adresse zu sehen bekommt. In der EU ist das üblich, und wir finden es gut so: Du sollst wissen, wer was über dich erfährt. Kurz gesagt: Wir speichern so wenig wie möglich, verkaufen nie etwas, und niemand verfolgt dich hier."
+
+#: homepage/templates/homepage/privacy.html:13
 msgid "Who is responsible"
 msgstr "Verantwortlich"
 
-#: homepage/templates/homepage/privacy.html:17
+#: homepage/templates/homepage/privacy.html:19
+msgid "Where your data lives"
+msgstr "Wo deine Daten liegen"
+
+#: homepage/templates/homepage/privacy.html:20
+msgid ""
+"ecobasa runs on a server of Ecobytes (ecobytes.net) at Hetzner in Germany, "
+"and our emails go through our own mail server there. There are no ads and no "
+"tracking on ecobasa, and we don't sell or pass on your data."
+msgstr ""
+"ecobasa läuft auf einem Server von Ecobytes (ecobytes.net) bei Hetzner in "
+"Deutschland, und unsere E-Mails gehen über unseren eigenen Mailserver dort. "
+"Auf ecobasa gibt es keine Werbung und kein Tracking, und wir verkaufen deine "
+"Daten nicht und geben sie nicht weiter."
+
+#: homepage/templates/homepage/privacy.html:24
+msgid "When you visit ecobasa"
+msgstr "Wenn du ecobasa besuchst"
+
+#: homepage/templates/homepage/privacy.html:25
+msgid ""
+"Your browser sends your IP address with every page. Our web server keeps no "
+"access log; the proxy of our host keeps it for at most seven days, to fend "
+"off attacks. When something goes wrong, an error report with that request "
+"goes to our admins and is deleted once the error is fixed. The legal basis "
+"is our legitimate interest in a safe and working site (Art. 6 (1) (f) GDPR)."
+msgstr ""
+"Dein Browser sendet bei jeder Seite deine IP-Adresse. Unser Webserver führt "
+"kein Zugriffsprotokoll; der Proxy unseres Hosters bewahrt es höchstens "
+"sieben Tage auf, um Angriffe abzuwehren. Wenn etwas schiefgeht, geht ein "
+"Fehlerbericht mit dieser Anfrage an unsere Admins und wird gelöscht, sobald "
+"der Fehler behoben ist. Rechtsgrundlage ist unser berechtigtes Interesse an "
+"einer sicheren und funktionierenden Seite (Art. 6 Abs. 1 lit. f DSGVO)."
+
+#: homepage/templates/homepage/privacy.html:26
+msgid ""
+"We only set the cookies the site needs: your login, a protection against "
+"forged forms, and the language you chose. Nothing tracks you, so there is no "
+"cookie banner."
+msgstr ""
+"Wir setzen nur die Cookies, die die Seite braucht: deine Anmeldung, einen "
+"Schutz vor gefälschten Formularen und die Sprache, die du gewählt hast. "
+"Nichts verfolgt dich, deshalb gibt es kein Cookie-Banner."
+
+#: homepage/templates/homepage/privacy.html:27
+msgid ""
+"Public forms (contact, sign-up, password reset) check on our own server that "
+"a person sends them. For that we keep keyed hashes of your IP address and "
+"email for eight days, never the address or email itself."
+msgstr ""
+"Öffentliche Formulare (Kontakt, Registrierung, Passwort zurücksetzen) prüfen "
+"auf unserem eigenen Server, dass ein Mensch sie abschickt. Dafür bewahren "
+"wir acht Tage lang verschlüsselte Prüfsummen deiner IP-Adresse und E-Mail "
+"auf, nie die Adresse oder E-Mail selbst."
+
+#: homepage/templates/homepage/privacy.html:31
+msgid "Your account"
+msgstr "Dein Konto"
+
+#: homepage/templates/homepage/privacy.html:32
+msgid ""
+"When you sign up, we keep your email, your password (only as a hash) and "
+"what you put in your profile. Your profile is only visible to members. On "
+"the pioneer map, members see roughly where you are (about 1.5 km off), "
+"unless you turn that off."
+msgstr ""
+"Wenn du dich registrierst, speichern wir deine E-Mail, dein Passwort (nur "
+"als Hash) und was du in dein Profil schreibst. Dein Profil sehen nur "
+"Mitglieder. Auf der Pionier*innen-Karte sehen Mitglieder ungefähr, wo du "
+"bist (etwa 1,5 km daneben), außer du schaltest das aus."
+
+#: homepage/templates/homepage/privacy.html:33
+msgid ""
+"Your offers and wishes, your communities, events and tours are public, so "
+"that people can find them. Messages and matches are seen only by you and the "
+"people involved. References show where they were written: on a community, "
+"gift or tour for everyone, on a profile for members."
+msgstr ""
+"Deine Angebote und Wünsche, deine Gemeinschaften, Events und Touren sind "
+"öffentlich, damit Menschen sie finden. Nachrichten und Matches sehen nur du "
+"und die Beteiligten. Referenzen stehen dort, wo sie geschrieben wurden: bei "
+"einer Gemeinschaft, einem Geschenk oder einer Tour für alle, auf einem "
+"Profil für Mitglieder."
+
+#: homepage/templates/homepage/privacy.html:34
+msgid ""
+"We email you what your account needs (confirmations, matches, messages) and, "
+"unless you turn them off, weekly suggestions. If you come to a gift-circle "
+"as a guest without an account, its hosts and we keep your name and email for "
+"that gift-circle; what you offered or wished for goes on ecobasa only if you "
+"agree."
+msgstr ""
+"Wir schicken dir per E-Mail, was dein Konto braucht (Bestätigungen, Matches, "
+"Nachrichten) und, außer du schaltest sie aus, wöchentliche Vorschläge. Wenn "
+"du als Gast ohne Konto zu einem Schenkkreis kommst, bewahren seine "
+"Gastgeber*innen und wir deinen Namen und deine E-Mail für diesen Schenkkreis "
+"auf; was du angeboten oder dir gewünscht hast, kommt nur auf ecobasa, wenn "
+"du zustimmst."
+
+#: homepage/templates/homepage/privacy.html:35
+msgid ""
+"The legal basis is the use of ecobasa you signed up for (Art. 6 (1) (b) "
+"GDPR). Messages through the contact form reach us by email; we keep them as "
+"long as we need to answer."
+msgstr ""
+"Rechtsgrundlage ist die Nutzung von ecobasa, für die du dich registriert "
+"hast (Art. 6 Abs. 1 lit. b DSGVO). Nachrichten über das Kontaktformular "
+"erreichen uns per E-Mail; wir bewahren sie auf, solange wir sie zum "
+"Antworten brauchen."
+
+#: homepage/templates/homepage/privacy.html:36
+#, python-format
+msgid ""
+"You can <a href=\"%(delete_url)s\">delete your account</a> at any time, in "
+"your profile settings under “Account”. That deletes your profile, your "
+"offers and wishes, messages, matches, the references you wrote and your "
+"pictures."
+msgstr ""
+"Du kannst <a href=\"%(delete_url)s\">dein Konto</a> jederzeit löschen, in "
+"deinen Profileinstellungen unter „Konto“. Damit werden dein Profil, deine "
+"Angebote und Wünsche, Nachrichten, Matches, die Referenzen, die du "
+"geschrieben hast, und deine Bilder gelöscht."
+
+#: homepage/templates/homepage/privacy.html:40
+msgid "Maps and video"
+msgstr "Karten und Video"
+
+#: homepage/templates/homepage/privacy.html:41
+msgid ""
+"Map images come from Stadia Maps (stadiamaps.com): your browser loads them, "
+"so Stadia Maps sees your IP address. If you switch to the satellite or the "
+"OpenStreetMap view, Google or the OpenStreetMap Foundation sees it instead. "
+"Place search goes through our server to Nominatim of the OpenStreetMap "
+"Foundation, so they don't see your address. The legal basis is our "
+"legitimate interest in showing maps (Art. 6 (1) (f) GDPR)."
+msgstr ""
+"Kartenbilder kommen von Stadia Maps (stadiamaps.com): Dein Browser lädt sie, "
+"deshalb sieht Stadia Maps deine IP-Adresse. Wenn du zur Satelliten- oder "
+"OpenStreetMap-Ansicht wechselst, sieht sie stattdessen Google oder die "
+"OpenStreetMap Foundation. Die Ortssuche geht über unseren Server an "
+"Nominatim der OpenStreetMap Foundation, sodass sie deine Adresse nicht "
+"sehen. Rechtsgrundlage ist unser berechtigtes Interesse daran, Karten zu "
+"zeigen (Art. 6 Abs. 1 lit. f DSGVO)."
+
+#: homepage/templates/homepage/privacy.html:42
+msgid ""
+"The video on the start page only loads from YouTube (youtube-nocookie.com) "
+"once you press play. Online gift-circles meet on meet.ffmuc.net of Freifunk "
+"München, which you only reach when you join the call."
+msgstr ""
+"Das Video auf der Startseite lädt erst von YouTube (youtube-nocookie.com), "
+"wenn du auf Abspielen drückst. Online-Schenkkreise treffen sich auf "
+"meet.ffmuc.net von Freifunk München, das du erst erreichst, wenn du dem "
+"Anruf beitrittst."
+
+#: homepage/templates/homepage/privacy.html:46
 msgid "Donations and supporting members"
 msgstr "Spenden und Fördermitglieder"
 
-#: homepage/templates/homepage/privacy.html:18
+#: homepage/templates/homepage/privacy.html:47
 msgid ""
 "When you donate or become a supporting member, we keep your name, email, "
 "your postal address if you give it, your contribution and how you pay. We "
@@ -12013,7 +12188,7 @@ msgstr ""
 "wie du zahlst. Wir notieren, welche Beiträge eingegangen sind und welche "
 "Spendenbescheinigungen wir dir geschickt haben."
 
-#: homepage/templates/homepage/privacy.html:19
+#: homepage/templates/homepage/privacy.html:48
 msgid ""
 "We use them only for your donations and your membership: to record your "
 "contributions or match your standing order, to write to you about your "
@@ -12028,7 +12203,7 @@ msgstr ""
 "DSGVO) und unsere steuer- und handelsrechtlichen Pflichten (Art. 6 Abs. 1 "
 "lit. c DSGVO)."
 
-#: homepage/templates/homepage/privacy.html:20
+#: homepage/templates/homepage/privacy.html:49
 msgid ""
 "When you pay online, Stripe Payments Europe, Ltd. (Dublin, Ireland) carries "
 "out the payment for us. Your card or bank details go straight to Stripe; we "
@@ -12049,7 +12224,7 @@ msgstr ""
 "Wir schicken nichts ans Finanzamt: Deine Spendenbescheinigung reichst du "
 "selbst ein."
 
-#: homepage/templates/homepage/privacy.html:21
+#: homepage/templates/homepage/privacy.html:50
 msgid ""
 "An application that was never confirmed or paid is deleted after seven days. "
 "After your membership ends, we keep what our accounts need for as long as "
@@ -12060,11 +12235,11 @@ msgstr ""
 "Buchhaltung braucht, so lange das Steuerrecht es verlangt (bis zu zehn "
 "Jahre), und sonst nichts."
 
-#: homepage/templates/homepage/privacy.html:25
+#: homepage/templates/homepage/privacy.html:54
 msgid "Your rights"
 msgstr "Deine Rechte"
 
-#: homepage/templates/homepage/privacy.html:26
+#: homepage/templates/homepage/privacy.html:55
 #, python-format
 msgid ""
 "You can ask us at any time what we keep about you, have it corrected or "
@@ -12954,7 +13129,7 @@ msgstr "Auf Ko-fi spenden"
 msgid "Donate with Crypto"
 msgstr "Mit Krypto spenden"
 
-#: support/templates/support/support.html:41
+#: support/templates/support/support.html:40
 msgid ""
 "\n"
 "        <a href=\"/contact\" target=\"_blank\">Get in contact with us</a>, "
@@ -12983,7 +13158,7 @@ msgstr ""
 "p>\n"
 "      "
 
-#: support/templates/support/support.html:48
+#: support/templates/support/support.html:47
 msgid "Your gifts keep us giving"
 msgstr "Deine Geschenke halten uns am Geben"
 
@@ -15541,7 +15716,7 @@ msgstr "Neues Foto hochladen"
 msgid "New email address"
 msgstr "Neue E-Mail-Adresse"
 
-#: users/forms.py:252
+#: users/forms.py:252 users/forms.py:279
 msgid "Your password"
 msgstr "Dein Passwort"
 
@@ -15553,7 +15728,7 @@ msgstr "Das ist schon deine E-Mail-Adresse."
 msgid "Someone on ecobasa already uses this email address."
 msgstr "Diese E-Mail-Adresse nutzt schon jemand bei ecobasa."
 
-#: users/forms.py:272
+#: users/forms.py:272 users/forms.py:290
 msgid "That's not your password."
 msgstr "Das ist nicht dein Passwort."
 
@@ -15730,6 +15905,68 @@ msgstr ""
 #: users/templates/users/confirm_email.html:18
 msgid "Change email address"
 msgstr "E-Mail-Adresse ändern"
+
+#: users/templates/users/delete.html:4 users/templates/users/delete.html:8
+#: users/templates/users/update.html:118
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: users/templates/users/delete.html:12
+msgid "Others rely on you here. Please hand these over or cancel them first:"
+msgstr ""
+"Andere verlassen sich hier auf dich. Bitte gib das zuerst ab oder sag es ab:"
+
+#: users/templates/users/delete.html:15
+#, python-format
+msgid ""
+"<a href=\"%(url)s\">%(name)s</a>: hand it over to another member as "
+"ambassador."
+msgstr ""
+"<a href=\"%(url)s\">%(name)s</a>: Übergib sie an ein anderes Mitglied als "
+"Botschafter*in."
+
+#: users/templates/users/delete.html:18
+#, python-format
+msgid ""
+"<a href=\"%(url)s\">%(title)s</a>: hand the tour over to another organiser."
+msgstr ""
+"<a href=\"%(url)s\">%(title)s</a>: Übergib die Tour an eine andere "
+"Organisator*in."
+
+#: users/templates/users/delete.html:21
+#, python-format
+msgid ""
+"<a href=\"%(url)s\">%(title)s</a>: people are coming, let them know and "
+"delete the event."
+msgstr ""
+"<a href=\"%(url)s\">%(title)s</a>: Es kommen Leute, sag ihnen Bescheid und "
+"lösche das Event."
+
+#: users/templates/users/delete.html:28
+msgid ""
+"This deletes your profile, your offers and wishes, your messages and "
+"matches, the references you wrote and the pictures you uploaded. It can't be "
+"undone."
+msgstr ""
+"Damit werden dein Profil, deine Angebote und Wünsche, deine Nachrichten und "
+"Matches, die Referenzen, die du geschrieben hast, und die Bilder, die du "
+"hochgeladen hast, gelöscht. Das lässt sich nicht rückgängig machen."
+
+#: users/templates/users/delete.html:29
+msgid ""
+"Communities you ran on your own stay on ecobasa without a contact person, so "
+"someone from there can take them over. References others wrote about you "
+"stay, without your name. If you supported ecobasa, we keep what tax law "
+"requires."
+msgstr ""
+"Gemeinschaften, die du allein betreut hast, bleiben ohne Ansprechperson auf "
+"ecobasa, damit jemand von dort sie übernehmen kann. Referenzen, die andere "
+"über dich geschrieben haben, bleiben, ohne deinen Namen. Wenn du ecobasa "
+"unterstützt hast, bewahren wir auf, was das Steuerrecht verlangt."
+
+#: users/templates/users/delete.html:41
+msgid "Delete my account"
+msgstr "Mein Konto löschen"
 
 #: users/templates/users/detail.html:24
 msgid "Manage your contribution"
@@ -15971,11 +16208,11 @@ msgstr ""
 msgid "Send confirmation link"
 msgstr "Bestätigungslink schicken"
 
-#: users/views.py:88
+#: users/views.py:89
 msgid "You have been logged out."
 msgstr "Du wurdest abgemeldet."
 
-#: users/views.py:167
+#: users/views.py:168
 #, python-format
 msgid ""
 "Welcome! We sent a link to %(email)s. Please open it to confirm your "
@@ -15984,7 +16221,7 @@ msgstr ""
 "Willkommen! Wir haben einen Link an %(email)s geschickt. Bitte öffne ihn, um "
 "deine Adresse zu bestätigen, dann kannst du loslegen."
 
-#: users/views.py:232
+#: users/views.py:233
 #, python-format
 msgid ""
 "We sent a link to %(email)s. Your email address changes once you open it."
@@ -15992,7 +16229,7 @@ msgstr ""
 "Wir haben einen Link an %(email)s geschickt. Deine E-Mail-Adresse ändert "
 "sich, sobald du ihn öffnest."
 
-#: users/views.py:271
+#: users/views.py:272
 msgid ""
 "This link doesn't work any more. You can ask for a new one on your profile "
 "page."
@@ -16000,29 +16237,34 @@ msgstr ""
 "Dieser Link funktioniert nicht mehr. Auf deiner Profilseite kannst du einen "
 "neuen anfordern."
 
-#: users/views.py:279
+#: users/views.py:280
 #, python-format
 msgid "Your email address is now %(email)s. Use it to log in."
 msgstr "Deine E-Mail-Adresse ist jetzt %(email)s. Melde dich damit an."
 
-#: users/views.py:290
+#: users/views.py:291
 msgid "This link doesn't work any more. Log in to ask for a new one."
 msgstr ""
 "Dieser Link funktioniert nicht mehr. Melde dich an, um einen neuen "
 "anzufordern."
 
-#: users/views.py:295
+#: users/views.py:296
 msgid "Thank you, your email address is confirmed. Happy sharing!"
 msgstr "Danke, deine E-Mail-Adresse ist bestätigt. Viel Freude beim Teilen!"
 
-#: users/views.py:307
+#: users/views.py:308
 msgid ""
 "We sent you a link a few minutes ago. Please look in your spam folder too."
 msgstr ""
 "Wir haben dir vor ein paar Minuten einen Link geschickt. Bitte schau auch in "
 "deinen Spam-Ordner."
 
-#: users/views.py:311
+#: users/views.py:312
 #, python-format
 msgid "We sent a new link to %(email)s."
 msgstr "Wir haben einen neuen Link an %(email)s geschickt."
+
+#: users/views.py:340
+msgid "Your account is deleted. Thank you for the time you shared with us."
+msgstr ""
+"Dein Konto ist gelöscht. Danke für die Zeit, die du mit uns geteilt hast."
