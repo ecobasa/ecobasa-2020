@@ -2,8 +2,8 @@
 {% load i18n embed_video_tags static l10n references_tags tours_tags events_tags %}
 
 {% block extrahead %}
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.2.2/ol.css">
+	<link rel="stylesheet" href="{% static 'vendor/tagify-4.39.0/tagify.css' %}">
+	<link rel="stylesheet" href="{% static 'vendor/ol-7.2.2/ol.css' %}">
 	{{ block.super }}
 {% endblock extrahead %}
 
@@ -597,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (window.Tagify) { go(); }
 		else {
 			const s = document.createElement('script');
-			s.src = 'https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.min.js';
+			s.src = '{% static 'vendor/tagify-4.39.0/tagify.min.js' %}';
 			s.onload = go;
 			document.head.appendChild(s);
 		}
@@ -605,7 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 {% if place_point %}
-	<script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
+	<script src="{% static 'vendor/ol-7.2.2/ol.js' %}"></script>
 	<script>
 		const initCommunityMap = () => {
 			const mapEl = document.getElementById('community-detail-map');

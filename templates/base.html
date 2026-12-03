@@ -108,8 +108,8 @@
     </script>
 
     {% block javascript %}
-      <script src="{% static 'js/ecobasa-map.js' %}" data-stadia-key="{% stadia_key %}"></script>
-      <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+      <script src="{% static 'js/ecobasa-map.js' %}" data-stadia-key="{% stadia_key %}" data-geocode-url="{% url 'gifts:api-geocode' %}" data-reverse-url="{% url 'gifts:api-geocode-reverse' %}"></script>
+      <script src="{% static 'vendor/htmx-2.0.4/htmx.min.js' %}" defer></script>
       <script src="{% static 'alpinejs/dist/cdn.min.js' %}" defer></script>
     {% endblock javascript %}
   </body>

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n events_tags %}
+{% load static i18n events_tags %}
 
 {% block head_title %}{% if editing %}{{ texts.edit }}{% else %}{{ texts.new }}{% endif %} — {{ event.host_name }} — ecobasa{% endblock %}
 
@@ -188,17 +188,17 @@
 
 {% block css %}
 {{ block.super }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.2.2/ol.css">
+<link rel="stylesheet" href="{% static 'vendor/tagify-4.39.0/tagify.css' %}">
+<link rel="stylesheet" href="{% static 'vendor/ol-7.2.2/ol.css' %}">
 {% endblock %}
 
 {% block javascript %}
 {{ block.super }}
-<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.min.js"></script>
+<script src="{% static 'vendor/tagify-4.39.0/tagify.min.js' %}"></script>
 {% include "users/_skill_tagify_js.html" %}
 {% include "_vocabulary_select_js.html" %}
 {% include "events/_need_rows_js.html" %}
-<script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
+<script src="{% static 'vendor/ol-7.2.2/ol.js' %}"></script>
 {% include "_languages_tagify.html" with input_id=form.languages.id_for_label %}
 <script>
 document.addEventListener('DOMContentLoaded', () => {

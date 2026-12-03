@@ -431,20 +431,15 @@ def gifts_list_partial(request):
     })
 
 
-@require_GET
-def nominatim_proxy(request):
-    q = request.GET.get("q", "").strip()
-    if len(q) < 3:
-        return JsonResponse([], safe=False)
-    # Names in the page's language: Nominatim gives each place's own otherwise
-    language = request.LANGUAGE_CODE
-    cache_key = f"nominatim:{language}:{q.lower()}"
+def _nominatim(path, params, cache_key):
+    """Nominatim asked by our server, so visitors' addresses don't reach it. Names in the
+    page's language: Nominatim gives each place's own otherwise."""
     cached = cache.get(cache_key)
     if cached is not None:
         return JsonResponse(cached, safe=False)
     try:
-        url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({
-            "format": "json", "addressdetails": "1", "limit": "10", "q": q, "accept-language": language,
+        url = f"https://nominatim.openstreetmap.org/{path}?" + urllib.parse.urlencode({
+            "format": "json", "addressdetails": "1", **params,
         })
         req = urllib.request.Request(url, headers={"User-Agent": "ecobasa.org/1.0 geocoder"})
         with urllib.request.urlopen(req, timeout=5) as resp:
@@ -453,6 +448,27 @@ def nominatim_proxy(request):
         return JsonResponse(data, safe=False)
     except Exception:
         return JsonResponse([], safe=False)
+
+
+@require_GET
+def nominatim_proxy(request):
+    q = request.GET.get("q", "").strip()
+    if len(q) < 3:
+        return JsonResponse([], safe=False)
+    language = request.LANGUAGE_CODE
+    return _nominatim("search", {"limit": "10", "q": q, "accept-language": language},
+                      f"nominatim:{language}:{q.lower()}")
+
+
+@require_GET
+def nominatim_reverse(request):
+    try:
+        lat, lon = round(float(request.GET["lat"]), 5), round(float(request.GET["lon"]), 5)
+    except (KeyError, ValueError):
+        return JsonResponse({}, safe=False)
+    language = request.LANGUAGE_CODE
+    return _nominatim("reverse", {"lat": lat, "lon": lon, "accept-language": language},
+                      f"nominatim-reverse:{language}:{lat}:{lon}")
 
 
 @require_GET

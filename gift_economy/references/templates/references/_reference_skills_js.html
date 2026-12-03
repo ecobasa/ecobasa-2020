@@ -1,8 +1,8 @@
-{% load i18n %}
+{% load static i18n %}
 {# Skill input with suggestions for references/_reference_form_fields.html #}
 {% if form.can_tag %}
   {{ held_skills|json_script:"reference-held-skills" }}
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
+  <link rel="stylesheet" href="{% static 'vendor/tagify-4.39.0/tagify.css' %}">
   <script>
   (function () {
     const AUTOCOMPLETE_URL = '{% url "skills:api_autocomplete" %}';
@@ -51,7 +51,7 @@
     function start() {
       if (window.Tagify) return init();
       const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.min.js';
+      script.src = '{% static 'vendor/tagify-4.39.0/tagify.min.js' %}';
       script.onload = init;
       document.head.appendChild(script);
     }

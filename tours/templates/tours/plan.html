@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load static i18n %}
 
 {% block head_title %}{% trans "Route" %} — {{ tour.title }} — ecobasa{% endblock %}
 
 {% block extrahead %}
 {{ block.super }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.2.2/ol.css">
+<link rel="stylesheet" href="{% static 'vendor/ol-7.2.2/ol.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -242,7 +242,7 @@
 {% block javascript %}
 {{ block.super }}
 {# The stop form's: choosing the community (and one of its events) by name; another place comes from the map. Here, not in _stop_fields.html, as htmx swaps the form #}
-<script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
+<script src="{% static 'vendor/ol-7.2.2/ol.js' %}"></script>
 <script>
 document.addEventListener('alpine:init', () => {
   // The map's filters: told to the map by a window event

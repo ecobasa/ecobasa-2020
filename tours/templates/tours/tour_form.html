@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load static i18n %}
 
 {% block head_title %}{% if tour %}{% trans "Edit tour" %}{% else %}{% trans "Plan a tour" %}{% endif %} — ecobasa{% endblock %}
 
@@ -73,12 +73,12 @@
 
 {% block css %}
 {{ block.super }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
+<link rel="stylesheet" href="{% static 'vendor/tagify-4.39.0/tagify.css' %}">
 {% endblock %}
 
 {% block javascript %}
 {{ block.super }}
-<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.min.js"></script>
+<script src="{% static 'vendor/tagify-4.39.0/tagify.min.js' %}"></script>
 {% include "users/_skill_tagify_js.html" %}
 {% if form.countries %}
 {{ form.country_whitelist|json_script:"country-whitelist" }}

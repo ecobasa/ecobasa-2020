@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% load i18n references_tags %}
+{% load static i18n references_tags %}
 
 {% block head_title %}{{ tour.title }} — {% trans "Community-Tours" %} — ecobasa{% endblock %}
 
 {% block extrahead %}
 {{ block.super }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.2.2/ol.css">
+<link rel="stylesheet" href="{% static 'vendor/ol-7.2.2/ol.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -341,7 +341,7 @@ if (/Android/.test(navigator.userAgent)) {
 </script>
 {% if geojson.features %}
 {{ geojson|json_script:"tour-geojson" }}
-<script src="https://cdn.jsdelivr.net/npm/ol@v7.2.2/dist/ol.js"></script>
+<script src="{% static 'vendor/ol-7.2.2/ol.js' %}"></script>
 <script>
 // The route, fitted to the map: its stops at the places everyone may see
 document.addEventListener('DOMContentLoaded', function () {

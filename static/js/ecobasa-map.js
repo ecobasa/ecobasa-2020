@@ -1,20 +1,21 @@
 /* ecobasa-map.js — shared OpenLayers utilities
  * Requires: OL v7 must be loaded before any EcoMap function is called.
  * Loaded in base.html so it is available on all pages.
- * Stadia API key is read from data-stadia-key on the <script> tag itself.
+ * Stadia API key and the geocoding URLs are read from data-* on the <script> tag itself.
  */
 (function () {
   'use strict';
 
-  var _stadiaKey = (document.currentScript || document.querySelector('script[data-stadia-key]') || {}).dataset.stadiaKey || '';
+  var _script = (document.currentScript || document.querySelector('script[data-stadia-key]') || {}).dataset || {};
+  var _stadiaKey = _script.stadiaKey || '';
+  // Place search through our own server, so visitors' addresses don't reach Nominatim
+  var GEOCODE_URL = _script.geocodeUrl || '';
+  var REVERSE_URL = _script.reverseUrl || '';
 
   function stadiaUrl(tile, ext) {
     var suffix = _stadiaKey ? '?api_key=' + _stadiaKey : '';
     return 'https://tiles.stadiamaps.com/tiles/' + tile + '/{z}/{x}/{y}.' + (ext || 'png') + suffix;
   }
-
-  // Place names in the page's language (<html lang>): Nominatim gives each place's own otherwise
-  var LANGUAGE = document.documentElement.lang || 'en';
 
   // Where the house number goes before the street ("10 Downing Street"), and where the
   // postcode follows the town ("London SW1A 2AA"); elsewhere "Hauptstraße 5, 14473 Potsdam"
@@ -374,7 +375,7 @@
 
     async reverseGeocode(lon, lat) {
       try {
-        const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&addressdetails=1&accept-language=' + LANGUAGE);
+        const r = await fetch(REVERSE_URL + '?lat=' + lat + '&lon=' + lon);
         return await r.json();
       } catch (e) { return null; }
     },
@@ -528,7 +529,7 @@
           }
           this.loading = true;
           try {
-            const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=' + LANGUAGE + '&q=' + encodeURIComponent(term));
+            const r = await fetch(GEOCODE_URL + '?q=' + encodeURIComponent(term));
             const data = await r.json();
             this.results = data.slice(0, 5).map(function (res) {
               return Object.assign({}, res, { label: EcoMap.formatAddress(res) });

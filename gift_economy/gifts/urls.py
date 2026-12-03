@@ -16,4 +16,5 @@ urlpatterns = [
     path("api/things/",    views.things_suggest,     name="api-things"),
     path("api/recognize/", views.things_recognize,   name="api-recognize"),
     path("api/geocode/",   views.nominatim_proxy,      name="api-geocode"),
+    path("api/geocode/reverse/", views.nominatim_reverse, name="api-geocode-reverse"),
 ]
