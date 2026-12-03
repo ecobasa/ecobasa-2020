@@ -5,6 +5,13 @@ networks:
   backend:
     driver: bridge
 
+# What the containers print (errors, no access log) stays at most 3 × 10 MB per container
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
 
   database:
@@ -21,6 +28,7 @@ services:
     networks:
       - backend
     restart: unless-stopped
+    logging: *logging
 
   django:
     build:
@@ -42,6 +50,7 @@ services:
     networks:
       - backend
     restart: unless-stopped
+    logging: *logging
 
   # Runs the jobs in ./crontab
   scheduler:
@@ -61,6 +70,7 @@ services:
     networks:
       - backend
     restart: unless-stopped
+    logging: *logging
 
   nginx:
     image: nginx
@@ -74,3 +84,4 @@ services:
     networks:
       - backend
     restart: unless-stopped
+    logging: *logging
