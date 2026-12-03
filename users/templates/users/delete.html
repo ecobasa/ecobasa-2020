@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Delete account" %} — ecobasa{% endblock %}
+
+{% block content %}
+<div class="container-form">
+  <h1>{% trans "Delete account" %}</h1>
+
+  <div class="border rounded-xl bg-secondary p-6 space-y-4">
+    {% if blocked %}
+      <p class="text-red"><i class="fa-solid fa-circle-exclamation mr-1"></i>{% trans "Others rely on you here. Please hand these over or cancel them first:" %}</p>
+      <ul class="list-disc pl-6 space-y-1">
+        {% for community in communities %}
+          <li>{% blocktrans with url=community.get_absolute_url name=community.name %}<a href="{{ url }}">{{ name }}</a>: hand it over to another member as ambassador.{% endblocktrans %}</li>
+        {% endfor %}
+        {% for tour in tours %}
+          <li>{% blocktrans with url=tour.get_absolute_url title=tour.title %}<a href="{{ url }}">{{ title }}</a>: hand the tour over to another organiser.{% endblocktrans %}</li>
+        {% endfor %}
+        {% for event in events %}
+          <li>{% blocktrans with url=event.get_absolute_url title=event.title %}<a href="{{ url }}">{{ title }}</a>: people are coming, let them know and delete the event.{% endblocktrans %}</li>
+        {% endfor %}
+      </ul>
+      <div class="flex justify-between gap-3">
+        <a href="{% url 'users:update' %}#account" class="btn btn-lg btn-purple"><i class="fa-solid fa-ban mr-2"></i>{% trans "Cancel" %}</a>
+      </div>
+    {% else %}
+      <p>{% trans "This deletes your profile, your offers and wishes, your messages and matches, the references you wrote and the pictures you uploaded. It can't be undone." %}</p>
+      <p>{% trans "Communities you ran on your own stay on ecobasa without a contact person, so someone from there can take them over. References others wrote about you stay, without your name. If you supported ecobasa, we keep what tax law requires." %}</p>
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <label class="block text-sm">
+          <span class="block font-semibold mb-1">{{ form.password.label }}</span>
+          <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
+                 autocomplete="current-password" required
+                 class="block w-full max-w-md rounded-md border border-gray-300 px-3 py-2 text-sm">
+        </label>
+        {% for error in form.password.errors %}<p class="field-error"><i class="fa-solid fa-circle-exclamation mr-1"></i>{{ error }}</p>{% endfor %}
+        <div class="flex justify-between gap-3">
+          <a href="{% url 'users:update' %}#account" class="btn btn-lg btn-purple"><i class="fa-solid fa-ban mr-2"></i>{% trans "Cancel" %}</a>
+          <button type="submit" class="btn btn-lg"><i class="fa-solid fa-trash mr-2"></i>{% trans "Delete my account" %}</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

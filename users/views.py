@@ -19,7 +19,8 @@ from .emails import (
     read_email_change_token, read_signup_token, send_email_change_link, send_email_changed_notice,
     send_signup_confirmation,
 )
-from .forms import RegisterForm, LoginForm, ProfileUpdateForm, EmailChangeForm
+from .deletion import blockers, delete_account
+from .forms import RegisterForm, LoginForm, ProfileUpdateForm, EmailChangeForm, DeleteAccountForm
 from django.http import JsonResponse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -326,3 +327,18 @@ def set_language(request):
         request.user.language = code
         request.user.save(update_fields=["language"])
     return response
+
+
+@login_required
+def delete(request):
+    communities, tours, events = blockers(request.user)
+    blocked = bool(communities or tours or events)
+    form = DeleteAccountForm(request.POST or None, user=request.user)
+    if request.method == "POST" and not blocked and form.is_valid():
+        delete_account(request.user)
+        auth_logout(request)
+        messages.success(request, _("Your account is deleted. Thank you for the time you shared with us."))
+        return redirect("homepage:homepage")
+    return render(request, "users/delete.html", {
+        "form": form, "blocked": blocked, "communities": communities, "tours": tours, "events": events,
+    })

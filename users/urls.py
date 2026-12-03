@@ -8,6 +8,7 @@ urlpatterns = [
     path("logout/", views.logout, name="logout"),
     path("register/", views.register, name="register"),
     path("edit/", views.UpdateView.as_view(), name="update"),
+    path("delete/", views.delete, name="delete"),
     path("email/<token>/", views.confirm_email, name="confirm_email"),
     path("confirm/", views.resend_confirmation, name="resend_confirmation"),
     path("confirm/<token>/", views.confirm_signup, name="confirm_signup"),

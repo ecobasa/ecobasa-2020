@@ -273,6 +273,24 @@ class EmailChangeForm(forms.Form):
         return password
 
 
+class DeleteAccountForm(forms.Form):
+    """The password keeps an open session from deleting the account."""
+    password = forms.CharField(
+        label=_("Your password"), strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
+    )
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+        if not self.user.check_password(password):
+            raise ValidationError(_("That's not your password."))
+        return password
+
+
 def tour_pause_choices(user):
     """(choices, initial) for pausing tour suggestions: while paused, the first choice
     keeps the pause as it is."""

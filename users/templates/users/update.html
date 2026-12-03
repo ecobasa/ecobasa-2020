@@ -108,13 +108,14 @@
         <input type="{{ field.field.widget.input_type }}" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
                {% if field.html_name == "new_email" %}value="{{ field.value|default_if_none:'' }}"{% endif %}
                autocomplete="{{ field.field.widget.attrs.autocomplete }}" required
-               class="block w-full max-w-md rounded-md border border-gray-300 px-3 py-2 text-sm">
+               class="form-input block w-full max-w-md rounded-md border border-gray-300 px-3 py-2 text-sm">
       </label>
       {% for error in field.errors %}<p class="field-error"><i class="fa-solid fa-circle-exclamation mr-1"></i>{{ error }}</p>{% endfor %}
     {% endfor %}
     <div class="flex justify-end">
       <button class="btn" type="submit"><i class="fa fa-envelope mr-2"></i>{% trans "Send confirmation link" %}</button>
     </div>
+    <p class="text-sm pt-3 border-t border-gray-300"><a href="{% url 'users:delete' %}" class="hover:underline"><i class="fa-solid fa-trash mr-1"></i>{% trans "Delete account" %}</a></p>
   </form>
 </div>
 {% endblock content %}
