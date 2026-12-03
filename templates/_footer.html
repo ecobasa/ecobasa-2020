@@ -13,7 +13,7 @@
 		    <div class="relative" x-cloak x-show.transition.origin.top="tooltip">
 				<div class="absolute top-0 z-50 w-72 p-2 -mt-1 text-sm text-brown transform -translate-x-1/2 -translate-y-full bg-secondary bg-opacity-75 rounded-lg shadow-lg">
 					<p>{% blocktrans with cc_url="https://creativecommons.org/licenses/by-nc-sa/4.0/" %}The texts, guides and graphics of ecobasa.org are licensed under <a class="text-yellow" rel="license" href="{{ cc_url }}">CC BY-NC-SA 4.0</a>: you may share and adapt them with credit, noncommercially and under the same license.{% endblocktrans %}</p>
-					<p class="mt-1">{% blocktrans with license_url="https://github.com/ecobasa/ecobasa-2020/blob/master/LICENSE-CONTENT.md" %}Content written by members belongs to them. The name, the logo and the code are not covered, <a class="text-yellow" href="{{ license_url }}">see details</a>.{% endblocktrans %}</p>
+					<p class="mt-1">{% url "homepage:imprint" as imprint_url %}{% blocktrans with license_url=imprint_url|add:"#content" %}Content written by members belongs to them. The name, the logo and the code are not covered, <a class="text-yellow" href="{{ license_url }}">see details</a>.{% endblocktrans %}</p>
 				</div>
 				<svg class="absolute w-6 h-6 text-orange-500 transform -translate-x-12 -translate-y-3 fill-current stroke-current" width="8" height="8">
 					<rect x="12" y="-10" width="8" height="8" transform="rotate(45)" />

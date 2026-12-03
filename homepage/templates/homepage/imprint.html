@@ -28,6 +28,16 @@
         <p>{% for line in responsible %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
       </section>
     {% endif %}
+
+    <section id="content" class="mt-10 scroll-mt-6">
+      <h2 class="text-3xl hyphens-auto">{% trans "Using our content" %}</h2>
+      <p>{% trans "Profiles, communities, gifts, wishes, events and references belong to the members who wrote them. They shared them for people who want to give, receive and meet each other, not to be collected. Copying them with bots, scrapers or other automated tools, or republishing them elsewhere, needs our written permission. We reserve text and data mining of ecobasa.org under § 44b UrhG and Art. 4 of EU Directive 2019/790. Search engines may index the public pages so people can find us." %}</p>
+      <p>{% blocktrans with cc_url="https://creativecommons.org/licenses/by-nc-sa/4.0/" %}Our own texts, guides and graphics are licensed under <a rel="license" href="{{ cc_url }}">CC BY-NC-SA 4.0</a>: you may share and adapt them with credit, noncommercially and under the same license.{% endblocktrans %}
+        {% trans "The name “ecobasa” and the ecobasa logo are not licensed for reuse. Third-party material such as fonts, icons and map tiles keeps its own license." %}
+        {% blocktrans with code_url="https://github.com/ecobasa/ecobasa-2020" %}The <a href="{{ code_url }}">code of ecobasa</a> is licensed under the PolyForm Noncommercial License 1.0.0.{% endblocktrans %}</p>
+      <p>{% trans "Copyright protects texts, not ideas. The ideas behind ecobasa, such as the gift economy between communities, gift circles and community tours, are given freely so that they spread. We ask everyone who takes them up to keep them noncommercial and to name where they came from." %}</p>
+      <p>{% blocktrans %}We share gladly: if you'd like to show ecobasa content on your site or connect your platform with ours, write to us at <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>. We'll find a way, with credit to ecobasa and only with what our members agreed to share.{% endblocktrans %}</p>
+    </section>
   </div>
 </div>
 {% endblock content %}

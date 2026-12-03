@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 00:57+0100\n"
+"POT-Creation-Date: 2026-12-03 12:43+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: fr\n"
@@ -496,7 +496,7 @@ msgstr ""
 #: communities/forms.py:378
 #: communities/templates/communities/_application_summary.html:25
 #: communities/templates/communities/application_print.html:71
-#: communities/views.py:83 templates/base.html:46
+#: communities/views.py:83 templates/base.html:47
 msgid "Yes"
 msgstr "Oui"
 
@@ -1648,7 +1648,7 @@ msgstr "Imprimer la demande"
 #: gift_economy/references/templates/references/_references.html:41
 #: support/templates/support/cancel.html:20
 #: support/templates/support/cancel_request.html:16
-#: support/templates/support/confirm.html:15 templates/base.html:45
+#: support/templates/support/confirm.html:15 templates/base.html:46
 #: templates/postman/write.html:84 tours/templates/tours/_could_travel.html:54
 #: tours/templates/tours/ask_host.html:103 tours/templates/tours/invite.html:54
 #: tours/templates/tours/join.html:87 tours/templates/tours/plan.html:76
@@ -4017,7 +4017,7 @@ msgstr "Jour"
 
 #: events/templates/events/event_form.html:151
 #: users/templates/pioneers/_pioneer_card.html:31
-#: users/templates/pioneers/pioneer_list.html:365
+#: users/templates/pioneers/pioneer_list.html:368
 msgid "Invite"
 msgstr "Inviter"
 
@@ -11965,6 +11965,76 @@ msgstr "Téléphone :"
 msgid "Responsible for the content according to § 18 (2) MStV"
 msgstr "Responsable du contenu selon le § 18 (2) MStV"
 
+#: homepage/templates/homepage/imprint.html:33
+msgid "Using our content"
+msgstr "Utilisation de nos contenus"
+
+#: homepage/templates/homepage/imprint.html:34
+msgid ""
+"Profiles, communities, gifts, wishes, events and references belong to the "
+"members who wrote them. They shared them for people who want to give, "
+"receive and meet each other, not to be collected. Copying them with bots, "
+"scrapers or other automated tools, or republishing them elsewhere, needs our "
+"written permission. We reserve text and data mining of ecobasa.org under § "
+"44b UrhG and Art. 4 of EU Directive 2019/790. Search engines may index the "
+"public pages so people can find us."
+msgstr ""
+"Les profils, communautés, dons, souhaits, événements et références "
+"appartiennent aux membres qui les ont écrits. Ils les ont partagés pour des "
+"personnes qui veulent donner, recevoir et se rencontrer, pas pour être "
+"collectés. Les copier avec des bots, des scrapers ou d'autres outils "
+"automatisés, ou les republier ailleurs, nécessite notre autorisation écrite. "
+"Nous nous réservons la fouille de textes et de données d'ecobasa.org selon "
+"le § 44b UrhG et l'art. 4 de la directive (UE) 2019/790. Les moteurs de "
+"recherche peuvent indexer les pages publiques pour que l'on puisse nous "
+"trouver."
+
+#: homepage/templates/homepage/imprint.html:35
+#, python-format
+msgid ""
+"Our own texts, guides and graphics are licensed under <a rel=\"license\" "
+"href=\"%(cc_url)s\">CC BY-NC-SA 4.0</a>: you may share and adapt them with "
+"credit, noncommercially and under the same license."
+msgstr ""
+"Nos propres textes, guides et graphiques sont sous licence <a "
+"rel=\"license\" href=\"%(cc_url)s\">CC BY-NC-SA 4.0</a> : tu peux les "
+"partager et les adapter en citant la source, sans usage commercial et sous "
+"la même licence."
+
+#: homepage/templates/homepage/imprint.html:36
+msgid ""
+"The name “ecobasa” and the ecobasa logo are not licensed for reuse. Third-"
+"party material such as fonts, icons and map tiles keeps its own license."
+msgstr "Le nom « ecobasa » et le logo d'ecobasa ne sont pas sous licence de réutilisation. Le matériel de tiers, comme les polices, les icônes et les tuiles de carte, garde sa propre licence."
+
+#: homepage/templates/homepage/imprint.html:37
+#, python-format
+msgid ""
+"The <a href=\"%(code_url)s\">code of ecobasa</a> is licensed under the "
+"PolyForm Noncommercial License 1.0.0."
+msgstr "Le <a href=\"%(code_url)s\">code d'ecobasa</a> est sous licence PolyForm Noncommercial License 1.0.0."
+
+#: homepage/templates/homepage/imprint.html:38
+msgid ""
+"Copyright protects texts, not ideas. The ideas behind ecobasa, such as the "
+"gift economy between communities, gift circles and community tours, are "
+"given freely so that they spread. We ask everyone who takes them up to keep "
+"them noncommercial and to name where they came from."
+msgstr "Le droit d'auteur protège des textes, pas des idées. Les idées derrière ecobasa, comme l'économie du don entre communautés, les cercles de dons et les Community-Tours, sont données librement pour qu'elles se répandent. Nous demandons à toutes celles et ceux qui les reprennent de ne pas en faire un usage commercial et de dire d'où elles viennent."
+
+#: homepage/templates/homepage/imprint.html:39
+#, python-format
+msgid ""
+"We share gladly: if you'd like to show ecobasa content on your site or "
+"connect your platform with ours, write to us at <a href=\"mailto:"
+"%(contact_email)s\">%(contact_email)s</a>. We'll find a way, with credit to "
+"ecobasa and only with what our members agreed to share."
+msgstr ""
+"Nous partageons volontiers : si tu veux montrer des contenus d'ecobasa sur "
+"ton site ou relier ta plateforme à la nôtre, écris-nous à <a href=\"mailto:"
+"%(contact_email)s\">%(contact_email)s</a>. Nous trouverons une solution, en "
+"citant ecobasa et uniquement avec ce que nos membres ont accepté de partager."
+
 #: homepage/templates/homepage/privacy.html:4
 #: homepage/templates/homepage/privacy.html:8
 msgid "Privacy policy"
@@ -15560,7 +15630,7 @@ msgstr "M'afficher sur la carte des pionnier·ères"
 
 #: users/models.py:113 users/pioneers.py:159
 #: users/templates/pioneers/_pioneer_card.html:20
-#: users/templates/pioneers/pioneer_list.html:334
+#: users/templates/pioneers/pioneer_list.html:337
 #: users/templates/users/detail.html:18
 msgid "Looking for a community"
 msgstr "Cherche une communauté"
@@ -15628,7 +15698,7 @@ msgid "Open to tour suggestions"
 msgstr "Ouvert aux suggestions de tours"
 
 # tours: vehicles and what a tour still looks for
-#: users/pioneers.py:161 users/templates/pioneers/pioneer_list.html:339
+#: users/pioneers.py:161 users/templates/pioneers/pioneer_list.html:342
 msgid "With a vehicle"
 msgstr "Avec véhicule"
 

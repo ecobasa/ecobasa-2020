@@ -1,5 +1,7 @@
 # Content license
 
+On the website, this notice is at https://ecobasa.org/imprint/#content, in every language of the site.
+
 The code of ecobasa is licensed under the PolyForm Noncommercial License 1.0.0, see [LICENSE.md](LICENSE.md).
 
 The content of ecobasa is licensed under the
