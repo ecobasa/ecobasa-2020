@@ -1,0 +1,6 @@
+{% load i18n %}{% if membership.is_online %}{% trans "You pay online. To change the amount, your card or account, or to see your payments:" %} {{ manage_url }}{% elif bank %}{% trans "Please set up a standing order with your bank to this account:" %}
+{% trans "Account holder" %}: {{ bank.holder }}
+IBAN: {{ bank.iban }}{% if bank.bic %}
+BIC: {{ bank.bic }}{% endif %}{% if bank.bank %}
+{{ bank.bank }}{% endif %}
+{% trans "Reference" context "bank transfer" %}: {% blocktrans with number=supporter.pk %}Supporting member {{ number }}{% endblocktrans %}{% else %}{% trans "Our new association account is being opened right now. As soon as it is ready, we send you its details for your standing order." %}{% endif %}

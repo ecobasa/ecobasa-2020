@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
                     ("signup", "Signup"),
                     ("guest", "Gift-circle guest"),
                     ("password_reset", "Password reset"),
-                    ("supporter", "Supporter"),
+                    ("supporter", "Supporting member"),
                 ],
                 max_length=20,
             ),

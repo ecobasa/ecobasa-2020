@@ -25,6 +25,7 @@ Pillow = "~=10.3"
 django-croppie = "==1.3"
 django-postman = "*"
 django-countries = "*"
+fpdf2 = "*"
 stripe = "*"
 
 [requires]

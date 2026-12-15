@@ -1,0 +1,4 @@
+{% extends "support/email/_layout.html" %}{% load i18n %}
+{% block body %}
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% blocktrans with year=receipt.year total=receipt.total|floatformat:"2" %}thank you for carrying ecobasa in {{ year }}! Attached is your donation receipt for the {{ total }} € you gave, for your tax return. It is in German, as the tax office reads it.{% endblocktrans %}</p>
+{% endblock %}

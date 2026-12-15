@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}
+
+{% trans "You applied for a supporting membership of ecobasa. Please confirm it's you:" %}
+
+{% trans "Yes, I'm in" %}: {{ confirm_url }}
+
+{% trans "With that click you are admitted. If it wasn't you, ignore this email and we won't write again." %}
+
+--
+{{ association }} · ecobasa.org{% endautoescape %}

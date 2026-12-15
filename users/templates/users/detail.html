@@ -19,9 +19,9 @@
 		</div>
 		{% if request.user.is_authenticated and request.user.pk == user.pk %}
 			<div class="flex flex-wrap justify-end gap-3">
-				{% if regular_donation %}
-					<a href="{% url 'support:manage' regular_donation.supporter.token %}" class="btn btn-lg btn-purple">
-						<i class="fa-solid fa-seedling mr-2"></i>{% trans "Manage your donation" %}
+				{% if membership %}
+					<a href="{% url 'support:manage' membership.supporter.token %}" class="btn btn-lg btn-purple">
+						<i class="fa-solid fa-seedling mr-2"></i>{% trans "Manage your contribution" %}
 					</a>
 				{% endif %}
 				<a href="{% url 'users:update' %}" class="btn btn-lg">

@@ -1,0 +1,6 @@
+{% extends "support/email/_layout.html" %}{% load i18n %}
+{% block body %}
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% trans "our new association account is ready. Thank you for your patience!" %}</p>
+<div style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% include "support/_bank.html" %}</div>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;"><strong>{% include "support/_contribution.html" %}</strong></p>
+{% endblock %}

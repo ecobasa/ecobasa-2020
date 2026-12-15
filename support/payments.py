@@ -1,7 +1,7 @@
-"""Payments through Stripe Checkout, embedded in the support page: a donation once is a
-one-off payment, a regular donation a subscription. Which payment methods Checkout offers
-(card, SEPA direct debit, ...) is set in the Stripe dashboard. What comes in reaches us by
-webhook (`handle`) and is recorded as a Donation, so the bar counts it."""
+"""Online payments through Stripe Checkout, embedded in the support page: a donation is a
+one-off payment, a membership a subscription. Which payment methods Checkout offers (card, SEPA direct debit, ...) is set
+in the Stripe dashboard. What comes in reaches us by webhook (`handle`) and is recorded as
+a Donation, so the bar and the yearly receipt count it."""
 
 import json
 from datetime import datetime
@@ -12,14 +12,14 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
-from .models import Donation, RegularDonation, Supporter
+from .models import Donation, Membership, Supporter
 
-PRODUCTS = {"regular": "Regelmäßige Spende", "donation": "Spende"}
-# A regular donation's interval in months, as Stripe counts it
+PRODUCTS = {"membership": "Fördermitgliedschaft", "donation": "Spende"}
+# A membership's interval in months, as Stripe counts it
 RECURRING = {
-    RegularDonation.INTERVAL_MONTHLY: {"interval": "month", "interval_count": 1},
-    RegularDonation.INTERVAL_QUARTERLY: {"interval": "month", "interval_count": 3},
-    RegularDonation.INTERVAL_YEARLY: {"interval": "year", "interval_count": 1},
+    Membership.INTERVAL_MONTHLY: {"interval": "month", "interval_count": 1},
+    Membership.INTERVAL_QUARTERLY: {"interval": "month", "interval_count": 3},
+    Membership.INTERVAL_YEARLY: {"interval": "year", "interval_count": 1},
 }
 # Checkout in the site's look (tailwind.config.js): the form's box, the primary button, Lato
 BRANDING = {"background_color": "#fcf3e5", "button_color": "#da6137", "border_style": "rounded", "font_family": "lato"}
@@ -50,15 +50,18 @@ def _product(client, key):
 def _customer(client, supporter):
     if not supporter.stripe_customer:
         params = {"email": supporter.email, "name": supporter.name, "preferred_locales": [supporter.language or "de"]}
+        if supporter.has_address:
+            params["address"] = {"line1": supporter.street, "postal_code": supporter.postcode,
+                                 "city": supporter.town, "country": supporter.country.code}
         supporter.stripe_customer = client.v1.customers.create(params).id
         supporter.save(update_fields=["stripe_customer"])
     return supporter.stripe_customer
 
 
-def checkout_secret(supporter, amount, return_url, regular_donation=None):
-    """What the page needs to show Checkout: a subscription for a regular donation, else a one-off payment."""
+def checkout_secret(supporter, amount, return_url, membership=None):
+    """What the page needs to show Checkout: a subscription for a membership, else a one-off donation."""
     client = _client()
-    key = "regular" if regular_donation else "donation"
+    key = "membership" if membership else "donation"
     price = {"currency": "eur", "unit_amount": _cents(amount), "product": _product(client, key)}
     params = {
         "customer": _customer(client, supporter),
@@ -68,11 +71,10 @@ def checkout_secret(supporter, amount, return_url, regular_donation=None):
         "locale": supporter.language or "auto",
         "metadata": {"supporter": str(supporter.pk)},
     }
-    if regular_donation:
-        price["recurring"] = RECURRING[regular_donation.interval]
-        params.update(mode="subscription",
-                      subscription_data={"metadata": {"regular_donation": str(regular_donation.pk)}})
-        params["metadata"]["regular_donation"] = str(regular_donation.pk)
+    if membership:
+        price["recurring"] = RECURRING[membership.interval]
+        params.update(mode="subscription", subscription_data={"metadata": {"membership": str(membership.pk)}})
+        params["metadata"]["membership"] = str(membership.pk)
     else:
         params["mode"] = "payment"
     params["line_items"] = [{"price_data": price, "quantity": 1}]
@@ -86,23 +88,23 @@ def portal_url(supporter, return_url):
     return session.url
 
 
-def change(regular_donation, amount, interval):
-    """A new amount or interval, from the next payment on."""
+def change(membership, amount, interval):
+    """A new amount or interval for an online membership, from the next payment on."""
     client = _client()
-    subscription = client.v1.subscriptions.retrieve(regular_donation.stripe_subscription)
-    price = {"currency": "eur", "unit_amount": _cents(amount), "product": _product(client, "regular"),
+    subscription = client.v1.subscriptions.retrieve(membership.stripe_subscription)
+    price = {"currency": "eur", "unit_amount": _cents(amount), "product": _product(client, "membership"),
              "recurring": RECURRING[interval]}
-    client.v1.subscriptions.update(regular_donation.stripe_subscription, {
+    client.v1.subscriptions.update(membership.stripe_subscription, {
         "items": [{"id": subscription["items"]["data"][0]["id"], "price_data": price}],
         "proration_behavior": "none",
     })
 
 
-def cancel(regular_donation):
+def cancel(membership):
     """Ending it here ends the subscription at Stripe right away."""
-    if regular_donation.stripe_subscription:
+    if membership.stripe_subscription:
         try:
-            _client().v1.subscriptions.cancel(regular_donation.stripe_subscription)
+            _client().v1.subscriptions.cancel(membership.stripe_subscription)
         except stripe.InvalidRequestError:
             pass  # Cancelled there already
 
@@ -135,11 +137,11 @@ def _get(data, *path):
     return data
 
 
-def _record(supporter_id, stripe_id, amount_cents, paid_at):
+def _record(supporter_id, stripe_id, amount_cents, paid_at, kind):
     try:
         with transaction.atomic():
             Donation.objects.create(
-                supporter_id=supporter_id, stripe_id=stripe_id, amount=Decimal(amount_cents) / 100,
+                supporter_id=supporter_id, stripe_id=stripe_id, amount=Decimal(amount_cents) / 100, kind=kind,
                 received_on=timezone.localdate(datetime.fromtimestamp(paid_at, timezone.get_current_timezone()))
                 if paid_at else timezone.localdate(),
             )
@@ -152,21 +154,21 @@ def _checkout_completed(session):
 
     if session["mode"] == "payment":
         return _payment_succeeded(session) if session.get("payment_status") == "paid" else []
-    regular_donation = RegularDonation.objects.filter(pk=_get(session, "metadata", "regular_donation")).first()
-    if regular_donation is None:
+    membership = Membership.objects.filter(pk=_get(session, "metadata", "membership")).first()
+    if membership is None:
         return []
-    regular_donation.stripe_subscription = session["subscription"] or ""
-    regular_donation.save(update_fields=["stripe_subscription"])
-    if regular_donation.confirmed_at:
+    membership.stripe_subscription = session["subscription"] or ""
+    membership.save(update_fields=["stripe_subscription"])
+    if membership.confirmed_at:
         return []
-    regular_donation.confirm()
-    return [(emails.send_welcome, regular_donation)]
+    membership.admit()
+    return [(emails.send_welcome, membership)]
 
 
 def _payment_succeeded(session):
     supporter_id = _get(session, "metadata", "supporter")
     if session["mode"] == "payment" and Supporter.objects.filter(pk=supporter_id).exists():
-        _record(supporter_id, session["id"], session["amount_total"], session.get("created"))
+        _record(supporter_id, session["id"], session["amount_total"], session.get("created"), Donation.KIND_DONATION)
     return []
 
 
@@ -175,22 +177,21 @@ def _invoice_paid(invoice):
         return []
     # Where the subscription is depends on the API version of the webhook endpoint
     subscription = _get(invoice, "parent", "subscription_details", "subscription") or invoice.get("subscription")
-    regular_donation_id = (_get(invoice, "parent", "subscription_details", "metadata", "regular_donation")
-                           or _get(invoice, "subscription_details", "metadata", "regular_donation"))
-    regular_donation = (
-        RegularDonation.objects.filter(stripe_subscription=subscription).first() if subscription else None
-    ) or RegularDonation.objects.filter(pk=regular_donation_id).first()
-    if regular_donation is not None:
-        _record(regular_donation.supporter_id, invoice["id"], invoice["amount_paid"],
-                _get(invoice, "status_transitions", "paid_at"))
+    membership_id = (_get(invoice, "parent", "subscription_details", "metadata", "membership")
+                     or _get(invoice, "subscription_details", "metadata", "membership"))
+    membership = (Membership.objects.filter(stripe_subscription=subscription).first() if subscription else None) \
+        or Membership.objects.filter(pk=membership_id).first()
+    if membership is not None:
+        _record(membership.supporter_id, invoice["id"], invoice["amount_paid"],
+                _get(invoice, "status_transitions", "paid_at"), Donation.KIND_FEE)
     return []
 
 
 def _subscription_deleted(subscription):
     from . import emails
 
-    regular_donation = RegularDonation.objects.filter(stripe_subscription=subscription["id"]).first()
-    if regular_donation is None or regular_donation.cancelled_at:
+    membership = Membership.objects.filter(stripe_subscription=subscription["id"]).first()
+    if membership is None or membership.cancelled_at:
         return []
-    regular_donation.cancel()
-    return [(emails.send_cancelled, regular_donation)]
+    membership.cancel()
+    return [(emails.send_cancelled, membership)]

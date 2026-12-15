@@ -1,6 +1,6 @@
 {% load i18n %}{# A nudge in an email after a match: `nudge` from {% pay_it_forward %} #}
-{% if nudge.is_supporter %}
-<p style="margin:0 0 24px;font-size:14px;line-height:1.6;">{% trans "With your regular donation you help make matches like this one happen. Thank you!" %}</p>
+{% if nudge.is_member %}
+<p style="margin:0 0 24px;font-size:14px;line-height:1.6;">{% trans "As a supporting member you help make matches like this one happen. Thank you!" %}</p>
 {% else %}
 <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d4b896;margin-bottom:8px;">
   <tr>

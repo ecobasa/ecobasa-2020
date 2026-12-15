@@ -321,21 +321,48 @@ TOUR_IDEA_STALE_DAYS = env.int("TOUR_IDEA_STALE_DAYS", default=180)
 # ... and it is archived if nobody confirms it within this many days
 TOUR_IDEA_ARCHIVE_GRACE_DAYS = env.int("TOUR_IDEA_ARCHIVE_GRACE_DAYS", default=14)
 
-# WHO RUNS ECOBASA, AND DONATIONS
+# THE ASSOCIATION: SUPPORTING MEMBERS AND DONATION RECEIPTS
 # ------------------------------------------------------------------------------
-# The operator's name and postal address (one line per part, separated by "|"): in the
-# imprint and on the privacy page
-OPERATOR_NAME = env("OPERATOR_NAME", default="")
-OPERATOR_ADDRESS = [line.strip() for line in env("OPERATOR_ADDRESS", default="").split("|") if line.strip()]
-# For the imprint, each shown once it is set: a phone number, and who is responsible for
-# the content (name and address, lines separated by "|")
-OPERATOR_PHONE = env("OPERATOR_PHONE", default="")
-OPERATOR_RESPONSIBLE = [line.strip() for line in env("OPERATOR_RESPONSIBLE", default="").split("|") if line.strip()]
-# Who the notices about regular donations go to
+# Its legal name and postal address (one line per part, separated by "|"): on the privacy
+# page, in the welcome email and on donation receipts
+ASSOCIATION_NAME = env("ASSOCIATION_NAME", default="ecobasa")
+ASSOCIATION_ADDRESS = [line.strip() for line in env("ASSOCIATION_ADDRESS", default="").split("|") if line.strip()]
+# For the imprint, each shown once it is set: who represents the association (its board),
+# its entry in the register of associations (court and number), a phone number, its VAT ID
+# (only if it has one) and who is responsible for the content (name and address, lines
+# separated by "|")
+ASSOCIATION_BOARD = env("ASSOCIATION_BOARD", default="")
+ASSOCIATION_REGISTER = env("ASSOCIATION_REGISTER", default="")
+ASSOCIATION_PHONE = env("ASSOCIATION_PHONE", default="")
+ASSOCIATION_VAT_ID = env("ASSOCIATION_VAT_ID", default="")
+ASSOCIATION_RESPONSIBLE = [line.strip() for line in env("ASSOCIATION_RESPONSIBLE", default="").split("|") if line.strip()]
+# Who the board's notices about supporters go to
 SUPPORTERS_EMAIL = env("SUPPORTERS_EMAIL", default="") or CONTACT_EMAIL
-# Donations (card, SEPA direct debit) through Stripe Checkout, embedded in the support page:
-# the secret and publishable keys and the signing secret of the webhook endpoint
-# /support/stripe/webhook/. Without a key, the support page takes no donations.
+# The account standing orders go to; until it is set, supporters are told the details follow
+SUPPORTERS_IBAN = env("SUPPORTERS_IBAN", default="")
+SUPPORTERS_BIC = env("SUPPORTERS_BIC", default="")
+SUPPORTERS_BANK = env("SUPPORTERS_BANK", default="")
+# Online payments (card, SEPA direct debit) through Stripe Checkout, embedded in the support
+# page: the secret and publishable keys and the signing secret of the webhook endpoint
+# /support/stripe/webhook/. Without a key, only the standing order is offered.
 STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY", default="")
 STRIPE_PUBLISHABLE_KEY = env("STRIPE_PUBLISHABLE_KEY", default="")
 STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET", default="")
+# Until the tax office's notice is set, contributions are "expected to be tax-deductible from" this year
+SUPPORTERS_DEDUCTIBLE_FROM = env.int("SUPPORTERS_DEDUCTIBLE_FROM", default=2027)
+# The tax office's notice, for donation receipts (send_donation_receipts, in January, see
+# crontab). SUPPORTERS_TAX_NOTICE: "60a" (the first notice of a new association, § 60a AO)
+# or "exemption" (Freistellungsbescheid, then also the assessment period, e.g. "2026").
+# SUPPORTERS_TAX_NOTICE_DATE: its date, YYYY-MM-DD; only what arrived from then on is
+# confirmed. SUPPORTERS_PURPOSES: the purposes as the statutes name them, as they follow
+# "Förderung" (e.g. "des Umweltschutzes und der Volks- und Berufsbildung"). Receipts go out
+# only once all of these and ASSOCIATION_ADDRESS are set.
+SUPPORTERS_TAX_NOTICE = env("SUPPORTERS_TAX_NOTICE", default="")
+SUPPORTERS_TAX_NOTICE_DATE = env("SUPPORTERS_TAX_NOTICE_DATE", default="")
+SUPPORTERS_TAX_PERIOD = env("SUPPORTERS_TAX_PERIOD", default="")
+SUPPORTERS_TAX_OFFICE = env("SUPPORTERS_TAX_OFFICE", default="")
+SUPPORTERS_TAX_NUMBER = env("SUPPORTERS_TAX_NUMBER", default="")
+SUPPORTERS_PURPOSES = env("SUPPORTERS_PURPOSES", default="")
+# Printed under receipts: who signs for the board (machine-made receipts need no signature
+# once the tax office has been told they are made this way)
+SUPPORTERS_SIGNER = env("SUPPORTERS_SIGNER", default="")

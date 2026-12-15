@@ -15,14 +15,14 @@
           <tr>
             <td bgcolor="#e08361" style="background-color:#e08361;padding:24px 32px;">
               <img class="wordmark" src="{% email_static "images/email-wordmark.png" %}" width="185" height="39" alt="ecobasa.org" style="display:block;border:0;font-size:26px;color:#fcf3e5;font-family:'Bree Serif',Georgia,serif;">
-              <p style="margin:8px 0 0;font-size:14px;color:#fcf3e5;opacity:0.85;">{% trans "Regular donation" %}</p>
+              <p style="margin:8px 0 0;font-size:14px;color:#fcf3e5;opacity:0.85;">{% trans "Supporting membership" %}</p>
             </td>
           </tr>
           <tr>
             <td style="padding:32px;font-family:Arial,Helvetica,sans-serif;color:#452912;">
               <p style="margin:0 0 16px;font-size:16px;">{% blocktrans with name=supporter.name %}Hello {{ name }},{% endblocktrans %}</p>
               {% block body %}{% endblock %}
-              {% block cancel %}{% if not regular_donation.cancelled_at %}<p style="margin:24px 0 0;font-size:12px;line-height:1.5;opacity:0.7;">{% blocktrans %}You can change or end your regular donation at any time: <a href="{{ manage_url }}" style="color:#452912;">manage it here</a>.{% endblocktrans %}</p>{% endif %}{% endblock %}
+              {% block cancel %}{% if membership and not membership.cancelled_at %}<p style="margin:24px 0 0;font-size:12px;line-height:1.5;opacity:0.7;">{% blocktrans %}You can change or end your supporting membership at any time: <a href="{{ manage_url }}" style="color:#452912;">manage it here</a>.{% endblocktrans %}</p>{% endif %}{% endblock %}
             </td>
           </tr>
           <tr>

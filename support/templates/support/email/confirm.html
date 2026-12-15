@@ -1,0 +1,7 @@
+{% extends "support/email/_layout.html" %}{% load i18n %}
+{% block body %}
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% trans "You applied for a supporting membership of ecobasa. Please confirm it's you:" %}</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;"><a href="{{ confirm_url }}" style="display:inline-block;background-color:#da6137;color:#fcf3e5;text-decoration:none;padding:10px 20px;border-radius:6px;font-size:15px;font-weight:bold;">{% trans "Yes, I'm in" %}</a></p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{% trans "With that click you are admitted. If it wasn't you, ignore this email and we won't write again." %}</p>
+{% endblock %}
+{% block cancel %}{% endblock %}

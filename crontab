@@ -28,3 +28,6 @@
 
 # Weekly suggestions, on Thursday afternoon: in time to arrange something for the weekend
 0 17 * * 4   python manage.py send_suggestion_emails
+
+# Donation receipts for last year to supporting members, once the tax office's notice is set
+0 10 15 1 *  python manage.py send_donation_receipts

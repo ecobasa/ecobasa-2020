@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecobasa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 13:28+0100\n"
+"POT-Creation-Date: 2026-12-03 13:07+0100\n"
 "PO-Revision-Date: 2026-10-23 12:00+0200\n"
 "Last-Translator: ecobasa\n"
 "Language-Team: fr\n"
@@ -673,8 +673,8 @@ msgid "Type of community"
 msgstr "Type de communauté"
 
 #: communities/models.py:135 events/models.py:114
-#: gift_economy/gifts/filters.py:44 tours/forms.py:393 tours/models.py:655
-#: users/models.py:106 users/templates/users/detail.html:95
+#: gift_economy/gifts/filters.py:44 support/models.py:31 tours/forms.py:393
+#: tours/models.py:655 users/models.py:106 users/templates/users/detail.html:95
 msgid "Country"
 msgstr "Pays"
 
@@ -1646,8 +1646,9 @@ msgstr "Imprimer la demande"
 #: gift_economy/matches/templates/matches/match_detail.html:522
 #: gift_economy/matches/templates/matches/match_detail.html:576
 #: gift_economy/references/templates/references/_references.html:41
-#: support/templates/support/cancel.html:19
-#: support/templates/support/cancel_request.html:16 templates/base.html:46
+#: support/templates/support/cancel.html:20
+#: support/templates/support/cancel_request.html:16
+#: support/templates/support/confirm.html:15 templates/base.html:46
 #: templates/postman/write.html:84 tours/templates/tours/_could_travel.html:54
 #: tours/templates/tours/ask_host.html:103 tours/templates/tours/invite.html:54
 #: tours/templates/tours/join.html:87 tours/templates/tours/plan.html:76
@@ -2665,8 +2666,11 @@ msgstr "Ouvrir le profil"
 #: gift_economy/references/templates/references/email/reference_request.html:29
 #: gift_economy/references/templates/references/email/reference_request.txt:3
 #: support/templates/support/email/_layout.html:23
+#: support/templates/support/email/bank_details.txt:1
 #: support/templates/support/email/cancel_link.txt:1
 #: support/templates/support/email/cancelled.txt:1
+#: support/templates/support/email/confirm.txt:1
+#: support/templates/support/email/receipt.txt:1
 #: support/templates/support/email/welcome.txt:1
 #: tours/templates/tours/email/stale_reminder.html:23
 #: tours/templates/tours/email/stale_reminder.txt:1
@@ -4261,7 +4265,7 @@ msgid "At the gift-circle %(title)s."
 msgstr "Au cercle de dons %(title)s."
 
 #: gift_economy/gift_circles/models.py:27
-#: gift_economy/gift_circles/models.py:95 support/models.py:25
+#: gift_economy/gift_circles/models.py:95 support/models.py:26
 msgid "Email"
 msgstr "E-mail"
 
@@ -5303,7 +5307,7 @@ msgstr "Écrire à %(name)s sur ecobasa"
 #: gift_economy/gift_circles/templates/gift_circles/email/_part.html:2
 #: gift_economy/gift_circles/templates/gift_circles/email/_part.txt:3
 #: gift_economy/gift_circles/templates/gift_circles/wishes.html:21
-#: homepage/templates/homepage/imprint.html:18
+#: homepage/templates/homepage/imprint.html:21
 msgid "Email:"
 msgstr "E-mail :"
 
@@ -5798,6 +5802,7 @@ msgstr "Retirer ton inscription ?"
 
 #: gift_economy/gift_circles/templates/gift_circles/guest_sent.html:4
 #: gift_economy/gift_circles/templates/gift_circles/guest_sent.html:9
+#: support/templates/support/sent.html:4 support/templates/support/sent.html:8
 msgid "Please confirm your email"
 msgstr "Merci de confirmer ton e-mail"
 
@@ -11459,7 +11464,7 @@ msgstr "Ton e-mail"
 msgid "Subject"
 msgstr "Objet"
 
-#: homepage/contact.py:47 support/forms.py:52
+#: homepage/contact.py:47 support/forms.py:68
 msgid "Please leave links out of your name."
 msgstr "Merci de ne pas mettre de liens dans ton nom."
 
@@ -11937,23 +11942,35 @@ msgid "Information according to § 5 DDG"
 msgstr ""
 "Informations selon le § 5 DDG (loi allemande sur les services numériques)"
 
-#: homepage/templates/homepage/imprint.html:17
+#: homepage/templates/homepage/imprint.html:14
+msgid "Represented by the board:"
+msgstr "Représentée par le bureau :"
+
+#: homepage/templates/homepage/imprint.html:15
+msgid "Register of associations:"
+msgstr "Registre des associations :"
+
+#: homepage/templates/homepage/imprint.html:16
+msgid "VAT ID:"
+msgstr "Numéro de TVA :"
+
+#: homepage/templates/homepage/imprint.html:20
 msgid "Contact"
 msgstr "Contact"
 
-#: homepage/templates/homepage/imprint.html:19
+#: homepage/templates/homepage/imprint.html:22
 msgid "Phone:"
 msgstr "Téléphone :"
 
-#: homepage/templates/homepage/imprint.html:24
+#: homepage/templates/homepage/imprint.html:27
 msgid "Responsible for the content according to § 18 (2) MStV"
 msgstr "Responsable du contenu selon le § 18 (2) MStV"
 
-#: homepage/templates/homepage/imprint.html:30
+#: homepage/templates/homepage/imprint.html:33
 msgid "Using our content"
 msgstr "Utilisation de nos contenus"
 
-#: homepage/templates/homepage/imprint.html:31
+#: homepage/templates/homepage/imprint.html:34
 msgid ""
 "Profiles, communities, gifts, wishes, events and references belong to the "
 "members who wrote them. They shared them for people who want to give, "
@@ -11973,7 +11990,7 @@ msgstr ""
 "recherche peuvent indexer les pages publiques pour que l'on puisse nous "
 "trouver."
 
-#: homepage/templates/homepage/imprint.html:32
+#: homepage/templates/homepage/imprint.html:35
 #, python-format
 msgid ""
 "Our own texts, guides and graphics are licensed under <a rel=\"license\" "
@@ -11985,7 +12002,7 @@ msgstr ""
 "partager et les adapter en citant la source, sans usage commercial et sous "
 "la même licence."
 
-#: homepage/templates/homepage/imprint.html:33
+#: homepage/templates/homepage/imprint.html:36
 msgid ""
 "The name “ecobasa” and the ecobasa logo are not licensed for reuse. Third-"
 "party material such as fonts, icons and map tiles keeps its own license."
@@ -11994,7 +12011,7 @@ msgstr ""
 "réutilisation. Le matériel de tiers, comme les polices, les icônes et les "
 "tuiles de carte, garde sa propre licence."
 
-#: homepage/templates/homepage/imprint.html:34
+#: homepage/templates/homepage/imprint.html:37
 #, python-format
 msgid ""
 "The <a href=\"%(code_url)s\">code of ecobasa</a> is licensed under the "
@@ -12003,7 +12020,7 @@ msgstr ""
 "Le <a href=\"%(code_url)s\">code d'ecobasa</a> est sous licence PolyForm "
 "Noncommercial License 1.0.0."
 
-#: homepage/templates/homepage/imprint.html:35
+#: homepage/templates/homepage/imprint.html:38
 msgid ""
 "Copyright protects texts, not ideas. The ideas behind ecobasa, such as the "
 "gift economy between communities, gift circles and community tours, are "
@@ -12016,7 +12033,7 @@ msgstr ""
 "demandons à toutes celles et ceux qui les reprennent de ne pas en faire un "
 "usage commercial et de dire d'où elles viennent."
 
-#: homepage/templates/homepage/imprint.html:36
+#: homepage/templates/homepage/imprint.html:39
 #, python-format
 msgid ""
 "We share gladly: if you'd like to show ecobasa content on your site or "
@@ -12041,13 +12058,7 @@ msgid ""
 "gets to see your IP address. That's common practice in the EU, and we think "
 "it's a good thing: you should know who learns what about you. In short: we "
 "keep as little as we can, we never sell anything, and nobody tracks you here."
-msgstr ""
-"Pourquoi cette page est-elle si détaillée ? Le droit européen (le RGPD) "
-"oblige chaque site web à te dire exactement ce qui arrive à tes données, "
-"jusqu'à quel autre service voit ton adresse IP. C'est la pratique courante "
-"dans l'UE, et nous trouvons que c'est une bonne chose : tu dois savoir qui "
-"apprend quoi sur toi. En bref : nous gardons le moins possible, nous ne "
-"vendons jamais rien et personne ne te piste ici."
+msgstr "Pourquoi cette page est-elle si détaillée ? Le droit européen (le RGPD) oblige chaque site web à te dire exactement ce qui arrive à tes données, jusqu'à quel autre service voit ton adresse IP. C'est la pratique courante dans l'UE, et nous trouvons que c'est une bonne chose : tu dois savoir qui apprend quoi sur toi. En bref : nous gardons le moins possible, nous ne vendons jamais rien et personne ne te piste ici."
 
 #: homepage/templates/homepage/privacy.html:13
 msgid "Who is responsible"
@@ -12208,53 +12219,65 @@ msgstr ""
 "rejoignant l'appel."
 
 #: homepage/templates/homepage/privacy.html:46
-msgid "Donations"
-msgstr "Dons financiers"
+msgid "Donations and supporting members"
+msgstr "Dons et membres bienfaiteurs"
 
 #: homepage/templates/homepage/privacy.html:47
 msgid ""
-"When you donate, we keep your name, your email, the amount and, if you "
-"donate regularly, how often. We note which donations arrived."
+"When you donate or become a supporting member, we keep your name, email, "
+"your postal address if you give it, your contribution and how you pay. We "
+"note which contributions arrived and which donation receipts we sent you."
 msgstr ""
-"Quand tu fais un don, nous gardons ton nom, ton e-mail, le montant et, si tu "
-"donnes régulièrement, à quelle fréquence. Nous notons quels dons sont "
-"arrivés."
+"Quand tu fais un don ou deviens membre bienfaiteur·rice, nous gardons ton "
+"nom, ton e-mail, ton adresse postale si tu la donnes, ta contribution et ton "
+"mode de paiement. Nous notons quelles contributions sont arrivées et quels "
+"reçus fiscaux nous t'avons envoyés."
 
 #: homepage/templates/homepage/privacy.html:48
 msgid ""
-"We use them only for your donations: to record them, and to write to you "
-"about your regular donation. The legal basis is your donation (Art. 6 (1) "
-"(b) GDPR)."
+"We use them only for your donations and your membership: to record your "
+"contributions or match your standing order, to write to you about your "
+"membership, and for your donation receipts. The legal basis is your "
+"membership or donation (Art. 6 (1) (b) GDPR) and our duties under tax and "
+"accounting law (Art. 6 (1) (c) GDPR)."
 msgstr ""
-"Nous les utilisons uniquement pour tes dons : pour les enregistrer et pour "
-"t'écrire au sujet de ton don régulier. La base légale est ton don (art. 6, "
-"par. 1, point b du RGPD)."
+"Nous les utilisons uniquement pour tes dons et ton adhésion : pour "
+"enregistrer tes contributions ou rapprocher ton virement permanent, pour "
+"t'écrire au sujet de ton adhésion et pour tes reçus fiscaux. La base légale "
+"est ton adhésion ou ton don (art. 6, par. 1, point b du RGPD) et nos "
+"obligations fiscales et comptables (art. 6, par. 1, point c du RGPD)."
 
 #: homepage/templates/homepage/privacy.html:49
 msgid ""
-"Stripe Payments Europe, Ltd. (Dublin, Ireland) carries out the payment for "
-"us. Your card or bank details go straight to Stripe; we never see them. The "
-"payment form comes from Stripe's servers and only loads once you go on to "
-"pay; there Stripe also sees your IP address and browser, among other things "
-"to prevent fraud. Stripe gets your name, email and the amount, and keeps "
-"what its own legal duties require. Nobody else gets your data."
+"When you pay online, Stripe Payments Europe, Ltd. (Dublin, Ireland) carries "
+"out the payment for us. Your card or bank details go straight to Stripe; we "
+"never see them. The payment form comes from Stripe's servers and only loads "
+"once you go on to pay; there Stripe also sees your IP address and browser, "
+"among other things to prevent fraud. Stripe gets your name, email and the "
+"amount, and keeps what its own legal duties require. Nobody else gets your "
+"data. We don't send anything to the tax office: you hand in your donation "
+"receipt yourself."
 msgstr ""
-"Stripe Payments Europe, Ltd. (Dublin, Irlande) effectue le paiement pour "
-"nous. Les données de ta carte ou de ton compte vont directement à Stripe ; "
-"nous ne les voyons jamais. Le formulaire de paiement vient des serveurs de "
-"Stripe et ne se charge que lorsque tu passes au paiement ; Stripe y voit "
-"aussi ton adresse IP et ton navigateur, entre autres pour prévenir la "
-"fraude. Stripe reçoit ton nom, ton e-mail et le montant, et garde ce que ses "
-"propres obligations légales exigent. Personne d'autre ne reçoit tes données."
+"Quand tu paies en ligne, Stripe Payments Europe, Ltd. (Dublin, Irlande) "
+"effectue le paiement pour nous. Les données de ta carte ou de ton compte "
+"vont directement à Stripe ; nous ne les voyons jamais. Le formulaire de "
+"paiement vient des serveurs de Stripe et ne se charge que lorsque tu passes "
+"au paiement ; Stripe y voit aussi ton adresse IP et ton navigateur, entre "
+"autres pour prévenir la fraude. Stripe reçoit ton nom, ton e-mail et le "
+"montant, et garde ce que ses propres obligations légales exigent. Personne "
+"d'autre ne reçoit tes données. Nous n'envoyons rien à l'administration "
+"fiscale : tu remets toi-même ton reçu fiscal."
 
 #: homepage/templates/homepage/privacy.html:50
 msgid ""
-"A regular donation that was never paid is deleted after seven days. We keep "
-"the record of your donations until you ask us to delete it."
+"An application that was never confirmed or paid is deleted after seven days. "
+"After your membership ends, we keep what our accounts need for as long as "
+"tax law requires (up to ten years), and nothing else."
 msgstr ""
-"Un don régulier qui n'a jamais été payé est supprimé au bout de sept jours. "
-"Nous gardons la trace de tes dons jusqu'à ce que tu nous demandes de "
-"l'effacer."
+"Une demande jamais confirmée ni payée est supprimée au bout de sept jours. "
+"Après la fin de ton adhésion, nous gardons ce dont notre comptabilité a "
+"besoin aussi longtemps que la loi fiscale l'exige (jusqu'à dix ans), et rien "
+"d'autre."
 
 #: homepage/templates/homepage/privacy.html:54
 msgid "Your rights"
@@ -12298,11 +12321,11 @@ msgstr "Rien trouvé. Essaie un autre mot ou parcours les listes :"
 msgid "Pioneers"
 msgstr "Pionnier·ères"
 
-#: homepage/views.py:146
+#: homepage/views.py:148
 msgid "Thank you! Your message is on its way to us."
 msgstr "Merci ! Ton message est en route vers nous."
 
-#: homepage/views.py:148
+#: homepage/views.py:150
 msgid "Your message could not be sent right now. Please try again later."
 msgstr ""
 "Ton message n'a pas pu être envoyé pour le moment. Merci de réessayer plus "
@@ -12458,60 +12481,163 @@ msgid "Domain community-tours.org"
 msgstr "Domaine community-tours.org"
 
 #: support/costs.py:18
+msgid "Bank account fees"
+msgstr "Tenue de compte"
+
+#: support/costs.py:19
+msgid "Transaction fees"
+msgstr "Frais par opération"
+
+#: support/costs.py:20
 msgid "Payment fees for online donations"
 msgstr "Frais de paiement des dons en ligne"
 
-#: support/emails.py:39
-msgid "Welcome as a supporter of ecobasa"
-msgstr "Bienvenue parmi les soutiens d'ecobasa"
+#: support/costs.py:23
+msgid "Entry in the register of associations"
+msgstr "Inscription au registre des associations"
 
-#: support/emails.py:44
-msgid "Your link to end your regular donation"
-msgstr "Ton lien pour arrêter ton don régulier"
+#: support/costs.py:24
+msgid "Notarisation of the registration"
+msgstr "Légalisation de la déclaration"
 
-#: support/emails.py:48
-msgid "Your regular donation has ended"
-msgstr "Ton don régulier a pris fin"
+#: support/emails.py:55
+msgid "Please confirm your supporting membership"
+msgstr "Confirme ton adhésion de membre bienfaiteur·rice"
 
-#: support/forms.py:13
+#: support/emails.py:61
+msgid "Welcome as a supporting member of ecobasa"
+msgstr "Bienvenue comme membre bienfaiteur·rice d'ecobasa"
+
+#: support/emails.py:70
+msgid "Our account for your standing order"
+msgstr "Notre compte pour ton virement permanent"
+
+#: support/emails.py:76
+msgid "Your link to end your supporting membership"
+msgstr "Ton lien pour mettre fin à ton adhésion"
+
+#: support/emails.py:81
+msgid "Your supporting membership has ended"
+msgstr "Ton adhésion de membre bienfaiteur·rice a pris fin"
+
+#: support/emails.py:92
+msgid "Your donation receipt"
+msgstr "Ton reçu fiscal"
+
+#: support/forms.py:14
 msgid "once"
 msgstr "une fois"
 
-#: support/forms.py:20 support/forms.py:66 support/models.py:69
+#: support/forms.py:22
 msgid "Amount in euros"
 msgstr "Montant en euros"
 
-#: support/forms.py:25 support/forms.py:71 support/models.py:71
+#: support/forms.py:27 support/forms.py:100 support/models.py:97
 msgid "How often"
 msgstr "À quelle fréquence"
 
-#: support/forms.py:29
+#: support/forms.py:31 support/models.py:98
+msgid "How you pay"
+msgstr "Comment tu paies"
+
+#: support/forms.py:35
 msgid "I have read the note on privacy."
 msgstr "J'ai lu la note sur la confidentialité."
 
-#: support/forms.py:30
+#: support/forms.py:36
 msgid "Please confirm you have read the note on privacy."
 msgstr "Confirme que tu as lu la note sur la confidentialité."
 
-#: support/forms.py:76
-msgid "The email you donate with"
-msgstr "L'e-mail avec lequel tu fais tes dons"
+#: support/forms.py:61 support/models.py:90
+msgid "Standing order"
+msgstr "Virement permanent"
 
-#: support/models.py:24
+#: support/forms.py:77
+msgid "Needed for a supporting membership."
+msgstr "Nécessaire pour une adhésion de membre bienfaiteur."
+
+#: support/forms.py:95 support/models.py:95
+msgid "Contribution in euros"
+msgstr "Cotisation en euros"
+
+#: support/forms.py:105
+msgid "The email you joined with"
+msgstr "L'e-mail avec lequel tu as adhéré"
+
+#: support/models.py:25
 msgid "First and last name"
 msgstr "Prénom et nom"
 
-#: support/models.py:62
+#: support/models.py:28
+msgid "Street and number"
+msgstr "Rue et numéro"
+
+#: support/models.py:29
+msgid "Postcode"
+msgstr "Code postal"
+
+#: support/models.py:30
+msgid "Town"
+msgstr "Ville"
+
+#: support/models.py:81
 msgid "monthly"
 msgstr "mensuel"
 
-#: support/models.py:63
+#: support/models.py:82
 msgid "quarterly"
 msgstr "trimestriel"
 
-#: support/models.py:64
+#: support/models.py:83
 msgid "yearly"
 msgstr "annuel"
+
+#: support/models.py:89
+msgid "Online: card or SEPA direct debit"
+msgstr "En ligne : carte ou prélèvement SEPA"
+
+#: support/templates/support/_bank.html:3
+#, python-format
+msgid ""
+"You pay online. To change the amount, your card or account, or to see your "
+"payments: <a href=\"%(manage_url)s\">manage your contribution</a>."
+msgstr ""
+"Tu paies en ligne. Pour modifier le montant, ta carte ou ton compte, ou voir "
+"tes paiements : <a href=\"%(manage_url)s\">gérer ta cotisation</a>."
+
+#: support/templates/support/_bank.html:5
+#: support/templates/support/email/_bank.txt:1
+msgid "Please set up a standing order with your bank to this account:"
+msgstr ""
+"Mets en place auprès de ta banque un virement permanent vers ce compte :"
+
+#: support/templates/support/_bank.html:6
+#: support/templates/support/email/_bank.txt:2
+#: support/templates/support/transfer.html:12
+msgid "Account holder"
+msgstr "Titulaire du compte"
+
+#: support/templates/support/_bank.html:7
+#: support/templates/support/email/_bank.txt:6
+#: support/templates/support/transfer.html:13
+msgctxt "bank transfer"
+msgid "Reference"
+msgstr "Référence"
+
+#: support/templates/support/_bank.html:7
+#: support/templates/support/email/_bank.txt:6
+#, python-format
+msgid "Supporting member %(number)s"
+msgstr "Membre bienfaiteur %(number)s"
+
+#: support/templates/support/_bank.html:9
+#: support/templates/support/email/_bank.txt:6
+msgid ""
+"Our new association account is being opened right now. As soon as it is "
+"ready, we send you its details for your standing order."
+msgstr ""
+"Notre nouveau compte associatif est en cours d'ouverture. Dès qu'il est "
+"prêt, nous t'envoyons ses coordonnées pour ton virement permanent."
 
 #: support/templates/support/_contribution.html:1
 #, python-format
@@ -12528,10 +12654,18 @@ msgstr "%(amount)s € par trimestre"
 msgid "%(amount)s € a year"
 msgstr "%(amount)s € par an"
 
+#: support/templates/support/_contribution.html:1
+msgid "paid online"
+msgstr "payé en ligne"
+
+#: support/templates/support/_contribution.html:1
+msgid "by standing order"
+msgstr "par virement permanent"
+
 #: support/templates/support/_dashboard_nudge.html:5
 #: support/templates/support/_event_nudge.html:4
-msgid "With your regular donation you keep all of this running. Thank you!"
-msgstr "Avec ton don régulier, tu fais tourner tout ça. Merci !"
+msgid "As a supporting member you keep all of this running. Thank you!"
+msgstr "En tant que membre bienfaiteur·rice, tu fais vivre tout ceci. Merci !"
 
 #: support/templates/support/_dashboard_nudge.html:7
 msgid "ecobasa runs on gifts only."
@@ -12561,6 +12695,25 @@ msgstr "%(percent)s %% des frais de cette année couverts"
 msgid "support with a donation"
 msgstr "Donner au réseau"
 
+#: support/templates/support/_deductible.html:1
+msgid ""
+"Your contributions are tax-deductible: every January you get a donation "
+"receipt for the year before by email."
+msgstr ""
+"Tes cotisations sont déductibles des impôts en Allemagne : chaque janvier, "
+"tu reçois par e-mail le reçu fiscal de l'année précédente."
+
+#: support/templates/support/_deductible.html:1
+#, python-format
+msgid ""
+"Your contributions are expected to be tax-deductible from %(year)s: as soon "
+"as the tax office has confirmed it, you get a donation receipt every January "
+"by email."
+msgstr ""
+"Tes cotisations devraient être déductibles des impôts en Allemagne à partir "
+"de %(year)s : dès que l'administration fiscale l'aura confirmé, tu recevras "
+"chaque janvier un reçu fiscal par e-mail."
+
 #: support/templates/support/_event_nudge.html:3
 msgid ""
 "Gifts went round today, and nobody paid. Our servers do, though. Keep the "
@@ -12570,10 +12723,15 @@ msgstr ""
 "fais tourner le cercle pour la prochaine fois ?"
 
 #: support/templates/support/_give_form.html:5
-msgid "Donate regularly"
-msgstr "Donner régulièrement"
+#: support/templates/support/_give_form.html:78
+#: support/templates/support/confirm.html:4
+#: support/templates/support/confirm.html:8
+msgid "Become a supporting member"
+msgstr "Deviens membre bienfaiteur·rice"
 
 #: support/templates/support/_give_form.html:6
+#: support/templates/support/transfer.html:4
+#: support/templates/support/transfer.html:8
 msgid "Donate"
 msgstr "Faire un don"
 
@@ -12589,93 +12747,139 @@ msgstr ""
 
 #: support/templates/support/_give_form.html:9
 msgid ""
-"Every donation helps us cover our running costs. Giving regularly helps us "
-"most: it lets us plan ahead."
+"Every donation helps us cover our running costs. Giving regularly as a "
+"supporting member helps us most: it lets us plan ahead."
 msgstr ""
-"Chaque don nous aide à couvrir nos frais courants. Donner régulièrement nous "
-"aide le plus : cela nous permet de prévoir."
+"Chaque don nous aide à couvrir nos frais de fonctionnement. Ce qui nous aide "
+"le plus, c'est de donner régulièrement en tant que membre bienfaiteur·rice : "
+"cela nous permet de planifier."
 
-#: support/templates/support/_give_form.html:13
+#: support/templates/support/_give_form.html:14
 #, python-format
 msgid ""
-"You donate regularly with this account already. You can change or end your "
-"donation with the link in our emails, or <a href=\"%(cancel_url)s\">ask for "
-"the link</a>."
+"You're a supporting member with this account already. You can change or end "
+"your contribution with the link in our emails, or <a "
+"href=\"%(cancel_url)s\">ask for the link</a>."
 msgstr ""
-"Tu fais déjà un don régulier avec ce compte. Tu peux modifier ou arrêter ton "
-"don avec le lien de nos e-mails, ou <a href=\"%(cancel_url)s\">demander le "
-"lien</a>."
+"Tu es déjà membre bienfaiteur·rice avec ce compte. Tu peux modifier ou "
+"arrêter ta cotisation avec le lien dans nos e-mails, ou <a "
+"href=\"%(cancel_url)s\">demander le lien</a>."
 
-#: support/templates/support/_give_form.html:19
+#: support/templates/support/_give_form.html:20
+#: support/templates/support/transfer.html:16
 msgid "Back to the form"
 msgstr "Retour au formulaire"
 
-#: support/templates/support/_give_form.html:24
-msgid "Donating here doesn't work right now. Please try again later."
-msgstr ""
-"Faire un don ici ne marche pas pour le moment. Réessaie plus tard, s'il te "
-"plaît."
+#: support/templates/support/_give_form.html:28
+msgid "Your contribution"
+msgstr "Ta cotisation"
 
-#: support/templates/support/_give_form.html:30
-msgid "Your donation"
-msgstr "Ton don"
-
-#: support/templates/support/_give_form.html:46 users/forms.py:97
+#: support/templates/support/_give_form.html:44 users/forms.py:97
 #: users/models.py:103
 msgid "About you"
 msgstr "Sur toi"
 
-#: support/templates/support/_give_form.html:49
+#: support/templates/support/_give_form.html:47
 #, python-format
 msgid "We'll write to %(email)s."
 msgstr "Nous t'écrirons à %(email)s."
 
-#: support/templates/support/_give_form.html:54
+#: support/templates/support/_give_form.html:51
+msgid "Your address is only needed if you'd like a donation receipt."
+msgstr "Ton adresse est nécessaire seulement si tu veux un reçu fiscal."
+
+#: support/templates/support/_give_form.html:61
+msgid "I'll set up a standing order myself"
+msgstr "Je mets en place moi-même un virement permanent"
+
+#: support/templates/support/_give_form.html:61
+msgid "I'll transfer it myself"
+msgstr "Je fais le virement moi-même"
+
+#: support/templates/support/_give_form.html:61
+msgid "Online, we collect it: card or SEPA direct debit"
+msgstr "En ligne, nous le prélevons : carte ou prélèvement SEPA"
+
+#: support/templates/support/_give_form.html:63
 msgid "You pay through Stripe, by card or SEPA direct debit."
 msgstr "Tu paies via Stripe, par carte ou prélèvement SEPA."
 
-#: support/templates/support/_give_form.html:54
-msgid "You can change or end your donation at any time."
-msgstr "Tu peux modifier ou arrêter ton don à tout moment."
+#: support/templates/support/_give_form.html:63
+msgid "You can change or end your contribution at any time."
+msgstr "Tu peux modifier ou arrêter ta cotisation à tout moment."
 
-#: support/templates/support/_give_form.html:57 templates/_footer.html:6
+#: support/templates/support/_give_form.html:64
+msgid ""
+"You set up a standing order with your bank, and change or stop it yourself "
+"whenever you like. We send you our account details by email. Our new "
+"association account is being opened right now: if it isn't ready yet, the "
+"details follow as soon as it is."
+msgstr ""
+"Tu mets en place un virement permanent auprès de ta banque, et tu le "
+"modifies ou l'arrêtes toi-même quand tu veux. Nous t'envoyons nos "
+"coordonnées bancaires par e-mail. Notre nouveau compte associatif est en "
+"cours d'ouverture : s'il n'est pas encore prêt, les coordonnées suivront dès "
+"qu'il le sera."
+
+#: support/templates/support/_give_form.html:65
+msgid "Next you see our account details for your transfer."
+msgstr "Ensuite, tu verras nos coordonnées bancaires pour ton virement."
+
+#: support/templates/support/_give_form.html:68 templates/_footer.html:6
 msgctxt "privacy policy link"
 msgid "Privacy"
 msgstr "Confidentialité"
 
-#: support/templates/support/_give_form.html:59
+#: support/templates/support/_give_form.html:70
 #, python-format
 msgid ""
-"We use your name and email only for your donations. Stripe handles your card "
-"or bank details for us; we never see them. Nobody else gets your data. More "
-"in our <a href=\"%(privacy_url)s\" target=\"_blank\">privacy policy</a>."
+"%(association)s uses your name, address and email only for your donations, "
+"your membership and your donation receipts. Paying online, Stripe handles "
+"your card or bank details for us; we never see them. Nobody else gets your "
+"data. We keep it only as long as tax law requires. More in our <a "
+"href=\"%(privacy_url)s\" target=\"_blank\">privacy policy</a>."
 msgstr ""
-"Nous utilisons ton nom et ton e-mail uniquement pour tes dons. Stripe traite "
-"pour nous les données de ta carte ou de ton compte ; nous ne les voyons "
-"jamais. Personne d'autre ne reçoit tes données. Plus d'infos dans notre <a "
-"href=\"%(privacy_url)s\" target=\"_blank\">politique de confidentialité</a>."
+"%(association)s utilise ton nom, ton adresse et ton e-mail uniquement pour "
+"tes dons, ton adhésion et tes reçus fiscaux. Si tu paies en ligne, Stripe "
+"traite pour nous les données de ta carte ou de ton compte ; nous ne les "
+"voyons jamais. Personne d'autre ne reçoit tes données. Nous les gardons "
+"seulement aussi longtemps que la loi fiscale l'exige. Plus d'infos dans "
+"notre <a href=\"%(privacy_url)s\" target=\"_blank\">politique de "
+"confidentialité</a>."
 
-#: support/templates/support/_give_form.html:66
+#: support/templates/support/_give_form.html:76
+msgid ""
+"We send you an email to confirm your address. With the click in it, you are "
+"admitted."
+msgstr ""
+"Nous t'envoyons un e-mail pour confirmer ton adresse. Avec le clic qu'il "
+"contient, tu es admis·e."
+
+#: support/templates/support/_give_form.html:78
 msgid "Continue to payment"
 msgstr "Continuer vers le paiement"
 
-#: support/templates/support/_give_form.html:71
+#: support/templates/support/_give_form.html:78
+msgid "Show our account details"
+msgstr "Voir nos coordonnées bancaires"
+
+#: support/templates/support/_give_form.html:82
 #, python-format
 msgid ""
-"Donating regularly already and want to end it? <a "
-"href=\"%(cancel_url)s\">End your regular donation</a>."
+"A supporting member already and want to end it? <a "
+"href=\"%(cancel_url)s\">End your supporting membership</a>."
 msgstr ""
-"Tu fais déjà un don régulier et tu veux l'arrêter ? <a "
-"href=\"%(cancel_url)s\">Arrêter ton don régulier</a>."
+"Déjà membre bienfaiteur·rice et tu veux y mettre fin ? <a "
+"href=\"%(cancel_url)s\">Mettre fin à ton adhésion</a>."
 
 #: support/templates/support/_pay_it_forward.html:4
 #: support/templates/support/email/_pay_it_forward.html:3
 #: support/templates/support/email/_pay_it_forward.txt:1
 msgid ""
-"With your regular donation you help make matches like this one happen. Thank "
-"you!"
+"As a supporting member you help make matches like this one happen. Thank you!"
 msgstr ""
-"Avec ton don régulier, tu rends possibles des matchs comme celui-ci. Merci !"
+"En tant que membre bienfaiteur·rice, tu rends possibles des matchs comme "
+"celui-ci. Merci !"
 
 #: support/templates/support/_pay_it_forward.html:8
 #: support/templates/support/email/_pay_it_forward.html:8
@@ -12689,38 +12893,51 @@ msgstr "Fais tourner"
 #: support/templates/support/cancel_request.html:8
 #: support/templates/support/cancel_sent.html:4
 #: support/templates/support/cancel_sent.html:8
-msgid "End your regular donation"
-msgstr "Arrêter ton don régulier"
+msgid "End your supporting membership"
+msgstr "Mettre fin à ton adhésion"
 
 #: support/templates/support/cancel.html:11
 #, python-format
-msgid "Your regular donation ended on %(day)s. Thank you for carrying ecobasa!"
-msgstr "Ton don régulier a pris fin le %(day)s. Merci d'avoir porté ecobasa !"
+msgid ""
+"Your supporting membership ended on %(day)s. Thank you for carrying ecobasa!"
+msgstr ""
+"Ton adhésion de membre bienfaiteur·rice a pris fin le %(day)s. Merci d'avoir "
+"porté ecobasa !"
 
 #: support/templates/support/cancel.html:12
-msgid "Donate regularly again"
-msgstr "Donner à nouveau régulièrement"
+#: support/templates/support/email/cancelled.html:4
+#: support/templates/support/email/cancelled.txt:5
+msgid "Please remember to stop your standing order with your bank."
+msgstr "Pense à arrêter ton virement permanent auprès de ta banque."
 
-#: support/templates/support/cancel.html:17
+#: support/templates/support/cancel.html:13
+msgid "Become a supporting member again"
+msgstr "Redevenir membre bienfaiteur·rice"
+
+#: support/templates/support/cancel.html:18
 #: support/templates/support/email/cancelled.html:4
 #: support/templates/support/email/cancelled.txt:5
 msgid "From now on we don't collect anything more from your account."
 msgstr "À partir de maintenant, nous ne prélevons plus rien sur ton compte."
 
-#: support/templates/support/cancel.html:20
+#: support/templates/support/cancel.html:18
+msgid "Please also stop your standing order with your bank."
+msgstr "Arrête aussi ton virement permanent auprès de ta banque."
+
+#: support/templates/support/cancel.html:21
 #: support/templates/support/email/cancel_link.html:4
 #: support/templates/support/email/cancel_link.txt:5
 #: support/templates/support/manage.html:31
-msgid "End my regular donation"
-msgstr "Arrêter mon don régulier"
+msgid "End my supporting membership"
+msgstr "Mettre fin à mon adhésion"
 
 #: support/templates/support/cancel_request.html:9
 msgid ""
-"You can end your regular donation at any time. Every email from us has the "
-"link for it; or we send it to you again."
+"You can end your supporting membership at any time. Every email from us has "
+"the link for it; or we send it to you again."
 msgstr ""
-"Tu peux arrêter ton don régulier à tout moment. Chaque e-mail de notre part "
-"contient le lien ; sinon, nous te le renvoyons."
+"Tu peux mettre fin à ton adhésion à tout moment. Chaque e-mail de notre part "
+"contient le lien ; sinon nous te le renvoyons."
 
 #: support/templates/support/cancel_request.html:17
 msgid "Send me the link"
@@ -12729,33 +12946,64 @@ msgstr "Envoie-moi le lien"
 #: support/templates/support/cancel_sent.html:10
 #, python-format
 msgid ""
-"If <strong>%(email)s</strong> donates regularly, the link to end it is on "
-"its way there."
+"If <strong>%(email)s</strong> is a supporting member, the link to end it is "
+"on its way there."
 msgstr ""
-"Si <strong>%(email)s</strong> fait un don régulier, le lien pour l'arrêter "
-"est en route."
+"Si <strong>%(email)s</strong> est membre bienfaiteur·rice, le lien pour y "
+"mettre fin est en route."
+
+#: support/templates/support/confirm.html:11
+msgid ""
+"Please confirm it's you, and that you want to become a supporting member:"
+msgstr ""
+"Confirme que c'est bien toi et que tu veux devenir membre bienfaiteur·rice :"
+
+#: support/templates/support/confirm.html:16
+#: support/templates/support/email/confirm.html:4
+#: support/templates/support/email/confirm.txt:5
+msgid "Yes, I'm in"
+msgstr "Oui, j'en suis"
+
+#: support/templates/support/email/_bank.txt:1
+msgid ""
+"You pay online. To change the amount, your card or account, or to see your "
+"payments:"
+msgstr ""
+"Tu paies en ligne. Pour modifier le montant, ta carte ou ton compte, ou voir "
+"tes paiements :"
 
 #: support/templates/support/email/_layout.html:18
-msgid "Regular donation"
-msgstr "Don régulier"
+msgid "Supporting membership"
+msgstr "Adhésion de soutien"
 
 #: support/templates/support/email/_layout.html:25
 #, python-format
 msgid ""
-"You can change or end your regular donation at any time: <a "
+"You can change or end your supporting membership at any time: <a "
 "href=\"%(manage_url)s\" style=\"color:#452912;\">manage it here</a>."
 msgstr ""
-"Tu peux modifier ou arrêter ton don régulier à tout moment : <a "
-"href=\"%(manage_url)s\" style=\"color:#452912;\">le gérer ici</a>."
+"Tu peux modifier ou arrêter ton adhésion à tout moment : <a "
+"href=\"%(manage_url)s\" style=\"color:#452912;\">la gérer ici</a>."
+
+#: support/templates/support/email/bank_details.html:3
+#: support/templates/support/email/bank_details.txt:3
+msgid "our new association account is ready. Thank you for your patience!"
+msgstr "notre nouveau compte associatif est prêt. Merci de ta patience !"
+
+#: support/templates/support/email/bank_details.txt:9
+#: support/templates/support/email/receipt.txt:5
+#: support/templates/support/email/welcome.txt:14
+msgid "You can change or end your supporting membership at any time"
+msgstr "Tu peux modifier ou arrêter ton adhésion à tout moment"
 
 #: support/templates/support/email/cancel_link.html:3
 #: support/templates/support/email/cancel_link.txt:3
 msgid ""
-"here is the link to end your regular donation. Only with the click on the "
-"page that opens does it end."
+"here is the link to end your supporting membership. Only with the click on "
+"the page that opens does it end."
 msgstr ""
-"voici le lien pour arrêter ton don régulier. Il ne s'arrête qu'avec le clic "
-"sur la page qui s'ouvre."
+"voici le lien pour mettre fin à ton adhésion. Elle ne prend fin qu'avec le "
+"clic sur la page qui s'ouvre."
 
 #: support/templates/support/email/cancel_link.html:5
 #: support/templates/support/email/cancel_link.txt:7
@@ -12765,43 +13013,101 @@ msgstr "Si tu ne l'as pas demandé, ignore cet e-mail : rien ne change."
 #: support/templates/support/email/cancelled.html:3
 #: support/templates/support/email/cancelled.txt:3
 #, python-format
-msgid "your regular donation ended on %(day)s. Thank you for carrying ecobasa!"
-msgstr "ton don régulier a pris fin le %(day)s. Merci d'avoir porté ecobasa !"
+msgid ""
+"your supporting membership ended on %(day)s. Thank you for carrying ecobasa!"
+msgstr ""
+"ton adhésion de membre bienfaiteur·rice a pris fin le %(day)s. Merci d'avoir "
+"porté ecobasa !"
+
+#: support/templates/support/email/confirm.html:3
+#: support/templates/support/email/confirm.txt:3
+msgid ""
+"You applied for a supporting membership of ecobasa. Please confirm it's you:"
+msgstr ""
+"Tu as demandé à devenir membre bienfaiteur·rice d'ecobasa. Confirme que "
+"c'est bien toi :"
+
+#: support/templates/support/email/confirm.html:5
+#: support/templates/support/email/confirm.txt:7
+msgid ""
+"With that click you are admitted. If it wasn't you, ignore this email and we "
+"won't write again."
+msgstr ""
+"Avec ce clic, tu es admis·e. Si ce n'était pas toi, ignore cet e-mail et "
+"nous n'écrirons plus."
+
+#: support/templates/support/email/receipt.html:3
+#: support/templates/support/email/receipt.txt:3
+#, python-format
+msgid ""
+"thank you for carrying ecobasa in %(year)s! Attached is your donation "
+"receipt for the %(total)s € you gave, for your tax return. It is in German, "
+"as the tax office reads it."
+msgstr ""
+"merci d'avoir porté ecobasa en %(year)s ! Tu trouveras en pièce jointe ton "
+"reçu fiscal pour les %(total)s € que tu as donnés, pour ta déclaration "
+"d'impôts. Il est en allemand, comme le lit l'administration fiscale "
+"allemande."
 
 #: support/templates/support/email/welcome.html:3
 #: support/templates/support/email/welcome.txt:3
-msgid "thank you for carrying ecobasa! Your regular donation is set up:"
-msgstr "merci de porter ecobasa ! Ton don régulier est en place :"
-
-#: support/templates/support/email/welcome.html:5
 #, python-format
 msgid ""
-"To change the amount, your card or account, or to see your payments: <a "
-"href=\"%(manage_url)s\" style=\"color:#452912;\">manage your donation</a>."
+"thank you for carrying ecobasa! The board of %(association)s has admitted "
+"you as a supporting member."
 msgstr ""
-"Pour modifier le montant, ta carte ou ton compte, ou voir tes paiements : <a "
-"href=\"%(manage_url)s\" style=\"color:#452912;\">gérer ton don</a>."
+"merci de porter ecobasa ! Le bureau de %(association)s t'a admis·e comme "
+"membre bienfaiteur·rice."
 
-#: support/templates/support/email/welcome.txt:7
-msgid "You can change or end your regular donation at any time"
-msgstr "Tu peux modifier ou arrêter ton don régulier à tout moment"
+#: support/templates/support/email/welcome.html:4
+#: support/templates/support/email/welcome.txt:6
+#, python-format
+msgid "Your member number: %(number)s"
+msgstr "Ton numéro de membre : %(number)s"
+
+#: support/templates/support/email/welcome.html:7
+#: support/templates/support/email/welcome.txt:11
+msgid "Warm wishes,"
+msgstr "Chaleureusement,"
+
+#: support/templates/support/email/welcome.html:7
+#: support/templates/support/email/welcome.txt:12
+#, python-format
+msgid "the board of %(association)s"
+msgstr "le bureau de %(association)s"
 
 #: support/templates/support/manage.html:4
 #: support/templates/support/manage.html:8
-msgid "Your regular donation"
-msgstr "Ton don régulier"
+msgid "Your supporting membership"
+msgstr "Ton adhésion de membre bienfaiteur"
 
 #: support/templates/support/manage.html:10
 msgid "Changed: from the next payment on, this is what we collect."
 msgstr "Modifié : à partir du prochain paiement, nous prélevons ce montant."
 
+#: support/templates/support/manage.html:10
+msgid "Changed. Please also change your standing order with your bank."
+msgstr ""
+"Modifié. Pense aussi à modifier ton virement permanent auprès de ta banque."
+
 #: support/templates/support/manage.html:13
-msgid "Change your donation"
-msgstr "Modifier ton don"
+msgid "Change your contribution"
+msgstr "Modifier ta cotisation"
 
 #: support/templates/support/manage.html:34
 msgid "Payment method and payments"
 msgstr "Moyen de paiement et paiements"
+
+#: support/templates/support/sent.html:10
+#, python-format
+msgid ""
+"We sent an email to <strong>%(email)s</strong>. Open the link in it: with "
+"that click you are admitted as a supporting member. Nothing found? Have a "
+"look in your spam folder."
+msgstr ""
+"Nous avons envoyé un e-mail à <strong>%(email)s</strong>. Ouvre le lien "
+"qu'il contient : avec ce clic, tu es admis·e comme membre bienfaiteur·rice. "
+"Rien trouvé ? Regarde dans tes spams."
 
 #: support/templates/support/support.html:6
 msgid "We need your help!"
@@ -12822,11 +13128,15 @@ msgstr ""
 msgid "<strong>%(received)s €</strong> of %(total)s € received in %(year)s"
 msgstr "<strong>%(received)s €</strong> sur %(total)s € reçus en %(year)s"
 
-#: support/templates/support/support.html:21
+#: support/templates/support/support.html:22
+msgid "one-time"
+msgstr "ponctuel"
+
+#: support/templates/support/support.html:24
 msgid "Total"
 msgstr "Total"
 
-#: support/templates/support/support.html:24
+#: support/templates/support/support.html:27
 msgid ""
 "\n"
 "        <ul>\n"
@@ -12857,15 +13167,15 @@ msgstr ""
 "        <p><i>Joyeux don !</i></p>\n"
 "      "
 
-#: support/templates/support/support.html:34
+#: support/templates/support/support.html:37
 msgid "Donate on Ko-fi"
 msgstr "Faire un don sur Ko-fi"
 
-#: support/templates/support/support.html:35
+#: support/templates/support/support.html:38
 msgid "Donate with Crypto"
 msgstr "Donner en cryptomonnaie"
 
-#: support/templates/support/support.html:37
+#: support/templates/support/support.html:40
 msgid ""
 "\n"
 "        <a href=\"/contact\" target=\"_blank\">Get in contact with us</a>, "
@@ -12894,7 +13204,7 @@ msgstr ""
 "soutien !</p>\n"
 "      "
 
-#: support/templates/support/support.html:44
+#: support/templates/support/support.html:47
 msgid "Your gifts keep us giving"
 msgstr "Tes dons nous permettent de continuer à donner"
 
@@ -12906,11 +13216,11 @@ msgstr "Merci !"
 #: support/templates/support/thanks.html:11
 #, python-format
 msgid ""
-"Thank you, %(name)s! Your regular donation is being set up: as soon as the "
-"payment has gone through, the welcome email is on its way to you."
+"Thank you, %(name)s! Your supporting membership is being set up: as soon as "
+"the payment has gone through, the welcome email is on its way to you."
 msgstr ""
-"Merci, %(name)s ! Ton don régulier est en cours de mise en place : dès que "
-"le paiement est passé, l'e-mail de bienvenue est en route."
+"Merci, %(name)s ! Ton adhésion est en cours de mise en place : dès que le "
+"paiement est passé, l'e-mail de bienvenue part vers toi."
 
 #: support/templates/support/thanks.html:13
 #, python-format
@@ -12921,36 +13231,53 @@ msgstr ""
 "Merci, %(name)s ! Ton don nous aide à couvrir nos frais de fonctionnement. "
 "Stripe t'envoie un reçu du paiement par e-mail."
 
-#: support/templates/support/thanks.html:15
+#: support/templates/support/thanks.html:16
 msgid "Back to the support page"
 msgstr "Retour à la page de soutien"
 
+#: support/templates/support/transfer.html:11
+#, python-format
+msgid "Thank you! Please transfer %(amount)s € to this account:"
+msgstr "Merci ! Vire %(amount)s € sur ce compte :"
+
+#: support/templates/support/transfer.html:13
+msgid "Donation"
+msgstr "Don"
+
+#: support/templates/support/transfer.html:14
+msgid ""
+"For a donation receipt, please add your name and address to the reference."
+msgstr "Pour un reçu fiscal, indique ton nom et ton adresse dans la référence."
+
+#: support/templates/support/transfer.html:16
+msgid ""
+"Our new association account is being opened right now. Until it is ready, "
+"please donate online."
+msgstr ""
+"Le nouveau compte de l'association est en cours d'ouverture. En attendant, "
+"fais ton don en ligne, s'il te plaît."
+
 #: support/templates/support/welcome.html:4
 #: support/templates/support/welcome.html:8
-msgid "Welcome as a supporter"
-msgstr "Bienvenue parmi nos soutiens"
+msgid "Welcome as a supporting member"
+msgstr "Bienvenue comme membre bienfaiteur·rice"
 
 #: support/templates/support/welcome.html:11
-msgid "Your regular donation has ended."
-msgstr "Ton don régulier a pris fin."
+msgid "Your supporting membership has ended."
+msgstr "Ton adhésion de membre bienfaiteur·rice a pris fin."
 
 #: support/templates/support/welcome.html:13
 #, python-format
 msgid ""
-"Thank you, %(name)s! Your regular donation is set up; the confirmation is on "
-"its way to you by email."
+"Thank you, %(name)s! You are a supporting member of %(association)s now; the "
+"confirmation is on its way to you by email."
 msgstr ""
-"Merci, %(name)s ! Ton don régulier est en place ; la confirmation est en "
-"route par e-mail."
+"Merci, %(name)s ! Tu es maintenant membre bienfaiteur·rice de "
+"%(association)s ; la confirmation est en route vers ta boîte e-mail."
 
-#: support/templates/support/welcome.html:15
-#, python-format
-msgid ""
-"To change the amount, your card or account, to see your payments or to end "
-"it: <a href=\"%(manage_url)s\">manage your donation</a>."
-msgstr ""
-"Pour modifier le montant, ta carte ou ton compte, voir tes paiements ou "
-"l'arrêter : <a href=\"%(manage_url)s\">gérer ton don</a>."
+#: support/templates/support/welcome.html:17
+msgid "Change or end your contribution"
+msgstr "Modifier ou arrêter ta cotisation"
 
 #: support/templatetags/support_tags.py:17
 msgid ""
@@ -12997,11 +13324,11 @@ msgstr ""
 
 #: support/templatetags/support_tags.py:22
 msgid ""
-"You just made the world a little more generous. From 1 € a month, a regular "
-"donation keeps it that way."
+"You just made the world a little more generous. From 1 € a month, a "
+"supporting membership keeps it that way."
 msgstr ""
-"Tu viens de rendre le monde un peu plus généreux. Dès 1 € par mois, un don "
-"régulier fait que ça continue."
+"Tu viens de rendre le monde un peu plus généreux. Dès 1 € par mois, une "
+"adhésion de membre bienfaiteur·rice l'aide à le rester."
 
 #: support/templatetags/support_tags.py:23
 msgid ""
@@ -13011,13 +13338,15 @@ msgstr ""
 "Ici, personne ne doit rien. Mais si ça a illuminé ta journée, un petit don "
 "illumine la nôtre, et garde la lumière allumée pour tout le monde."
 
-#: support/views.py:79
-msgid "Paying online doesn't work right now. Please try again later."
+#: support/views.py:95
+msgid ""
+"Paying online doesn't work right now. Please try again later, or choose the "
+"standing order."
 msgstr ""
-"Le paiement en ligne ne marche pas pour le moment. Réessaie plus tard, s'il "
-"te plaît."
+"Le paiement en ligne ne marche pas pour le moment. Réessaie plus tard ou "
+"choisis le virement permanent."
 
-#: support/views.py:134
+#: support/views.py:174
 msgid "That didn't work right now. Please try again later."
 msgstr "Ça n'a pas marché pour le moment. Réessaie plus tard."
 
@@ -15669,22 +15998,21 @@ msgstr ""
 msgid ""
 "Communities you ran on your own stay on ecobasa without a contact person, so "
 "someone from there can take them over. References others wrote about you "
-"stay, without your name. If you donated to ecobasa, we keep the record of "
-"your donations until you ask us to delete it."
+"stay, without your name. If you supported ecobasa, we keep what tax law "
+"requires."
 msgstr ""
 "Les communautés que tu gérais seul·e restent sur ecobasa sans personne de "
 "contact, pour que quelqu'un de là-bas puisse les reprendre. Les références "
-"que d'autres ont écrites sur toi restent, sans ton nom. Si tu as fait des "
-"dons à ecobasa, nous en gardons la trace jusqu'à ce que tu nous demandes de "
-"l'effacer."
+"que d'autres ont écrites sur toi restent, sans ton nom. Si tu as soutenu "
+"ecobasa, nous gardons ce que la loi fiscale exige."
 
 #: users/templates/users/delete.html:41
 msgid "Delete my account"
 msgstr "Supprimer mon compte"
 
 #: users/templates/users/detail.html:24
-msgid "Manage your donation"
-msgstr "Gérer ton don"
+msgid "Manage your contribution"
+msgstr "Gérer ta cotisation"
 
 #: users/templates/users/detail.html:148
 msgid "Add skills you have to offer"
@@ -15980,305 +16308,3 @@ msgstr "Nous avons envoyé un nouveau lien à %(email)s."
 msgid "Your account is deleted. Thank you for the time you shared with us."
 msgstr ""
 "Ton compte est supprimé. Merci pour le temps que tu as partagé avec nous."
-
-#~ msgid "Represented by the board:"
-#~ msgstr "Représentée par le bureau :"
-
-#~ msgid "Register of associations:"
-#~ msgstr "Registre des associations :"
-
-#~ msgid "VAT ID:"
-#~ msgstr "Numéro de TVA :"
-
-#~ msgid "Donations and supporting members"
-#~ msgstr "Dons et membres bienfaiteurs"
-
-#~ msgid ""
-#~ "When you donate or become a supporting member, we keep your name, email, "
-#~ "your postal address if you give it, your contribution and how you pay. We "
-#~ "note which contributions arrived and which donation receipts we sent you."
-#~ msgstr ""
-#~ "Quand tu fais un don ou deviens membre bienfaiteur·rice, nous gardons ton "
-#~ "nom, ton e-mail, ton adresse postale si tu la donnes, ta contribution et "
-#~ "ton mode de paiement. Nous notons quelles contributions sont arrivées et "
-#~ "quels reçus fiscaux nous t'avons envoyés."
-
-#~ msgid ""
-#~ "An application that was never confirmed or paid is deleted after seven "
-#~ "days. After your membership ends, we keep what our accounts need for as "
-#~ "long as tax law requires (up to ten years), and nothing else."
-#~ msgstr ""
-#~ "Une demande jamais confirmée ni payée est supprimée au bout de sept "
-#~ "jours. Après la fin de ton adhésion, nous gardons ce dont notre "
-#~ "comptabilité a besoin aussi longtemps que la loi fiscale l'exige (jusqu'à "
-#~ "dix ans), et rien d'autre."
-
-#~ msgid "Bank account fees"
-#~ msgstr "Tenue de compte"
-
-#~ msgid "Transaction fees"
-#~ msgstr "Frais par opération"
-
-#~ msgid "Entry in the register of associations"
-#~ msgstr "Inscription au registre des associations"
-
-#~ msgid "Notarisation of the registration"
-#~ msgstr "Légalisation de la déclaration"
-
-#~ msgid "Please confirm your supporting membership"
-#~ msgstr "Confirme ton adhésion de membre bienfaiteur·rice"
-
-#~ msgid "Our account for your standing order"
-#~ msgstr "Notre compte pour ton virement permanent"
-
-#~ msgid "Your supporting membership has ended"
-#~ msgstr "Ton adhésion de membre bienfaiteur·rice a pris fin"
-
-#~ msgid "Your donation receipt"
-#~ msgstr "Ton reçu fiscal"
-
-#~ msgid "How you pay"
-#~ msgstr "Comment tu paies"
-
-#~ msgid "Standing order"
-#~ msgstr "Virement permanent"
-
-#~ msgid "Needed for a supporting membership."
-#~ msgstr "Nécessaire pour une adhésion de membre bienfaiteur."
-
-#~ msgid "Contribution in euros"
-#~ msgstr "Cotisation en euros"
-
-#~ msgid "Street and number"
-#~ msgstr "Rue et numéro"
-
-#~ msgid "Postcode"
-#~ msgstr "Code postal"
-
-#~ msgid "Town"
-#~ msgstr "Ville"
-
-#~ msgid "Online: card or SEPA direct debit"
-#~ msgstr "En ligne : carte ou prélèvement SEPA"
-
-#~ msgid "Please set up a standing order with your bank to this account:"
-#~ msgstr ""
-#~ "Mets en place auprès de ta banque un virement permanent vers ce compte :"
-
-#~ msgid "Account holder"
-#~ msgstr "Titulaire du compte"
-
-#~ msgctxt "bank transfer"
-#~ msgid "Reference"
-#~ msgstr "Référence"
-
-#, python-format
-#~ msgid "Supporting member %(number)s"
-#~ msgstr "Membre bienfaiteur %(number)s"
-
-#~ msgid ""
-#~ "Our new association account is being opened right now. As soon as it is "
-#~ "ready, we send you its details for your standing order."
-#~ msgstr ""
-#~ "Notre nouveau compte associatif est en cours d'ouverture. Dès qu'il est "
-#~ "prêt, nous t'envoyons ses coordonnées pour ton virement permanent."
-
-#~ msgid "paid online"
-#~ msgstr "payé en ligne"
-
-#~ msgid "by standing order"
-#~ msgstr "par virement permanent"
-
-#~ msgid ""
-#~ "Your contributions are tax-deductible: every January you get a donation "
-#~ "receipt for the year before by email."
-#~ msgstr ""
-#~ "Tes cotisations sont déductibles des impôts en Allemagne : chaque "
-#~ "janvier, tu reçois par e-mail le reçu fiscal de l'année précédente."
-
-#, python-format
-#~ msgid ""
-#~ "Your contributions are expected to be tax-deductible from %(year)s: as "
-#~ "soon as the tax office has confirmed it, you get a donation receipt every "
-#~ "January by email."
-#~ msgstr ""
-#~ "Tes cotisations devraient être déductibles des impôts en Allemagne à "
-#~ "partir de %(year)s : dès que l'administration fiscale l'aura confirmé, tu "
-#~ "recevras chaque janvier un reçu fiscal par e-mail."
-
-#~ msgid "Become a supporting member"
-#~ msgstr "Deviens membre bienfaiteur·rice"
-
-#~ msgid "Your contribution"
-#~ msgstr "Ta cotisation"
-
-#~ msgid "Your address is only needed if you'd like a donation receipt."
-#~ msgstr "Ton adresse est nécessaire seulement si tu veux un reçu fiscal."
-
-#~ msgid "I'll set up a standing order myself"
-#~ msgstr "Je mets en place moi-même un virement permanent"
-
-#~ msgid "I'll transfer it myself"
-#~ msgstr "Je fais le virement moi-même"
-
-#~ msgid "Online, we collect it: card or SEPA direct debit"
-#~ msgstr "En ligne, nous le prélevons : carte ou prélèvement SEPA"
-
-#~ msgid ""
-#~ "You set up a standing order with your bank, and change or stop it "
-#~ "yourself whenever you like. We send you our account details by email. Our "
-#~ "new association account is being opened right now: if it isn't ready yet, "
-#~ "the details follow as soon as it is."
-#~ msgstr ""
-#~ "Tu mets en place un virement permanent auprès de ta banque, et tu le "
-#~ "modifies ou l'arrêtes toi-même quand tu veux. Nous t'envoyons nos "
-#~ "coordonnées bancaires par e-mail. Notre nouveau compte associatif est en "
-#~ "cours d'ouverture : s'il n'est pas encore prêt, les coordonnées suivront "
-#~ "dès qu'il le sera."
-
-#~ msgid "Next you see our account details for your transfer."
-#~ msgstr "Ensuite, tu verras nos coordonnées bancaires pour ton virement."
-
-#~ msgid ""
-#~ "We send you an email to confirm your address. With the click in it, you "
-#~ "are admitted."
-#~ msgstr ""
-#~ "Nous t'envoyons un e-mail pour confirmer ton adresse. Avec le clic qu'il "
-#~ "contient, tu es admis·e."
-
-#~ msgid "Show our account details"
-#~ msgstr "Voir nos coordonnées bancaires"
-
-#~ msgid "End your supporting membership"
-#~ msgstr "Mettre fin à ton adhésion"
-
-#~ msgid "Please remember to stop your standing order with your bank."
-#~ msgstr "Pense à arrêter ton virement permanent auprès de ta banque."
-
-#~ msgid "Become a supporting member again"
-#~ msgstr "Redevenir membre bienfaiteur·rice"
-
-#~ msgid "Please also stop your standing order with your bank."
-#~ msgstr "Arrête aussi ton virement permanent auprès de ta banque."
-
-#~ msgid "End my supporting membership"
-#~ msgstr "Mettre fin à mon adhésion"
-
-#~ msgid ""
-#~ "Please confirm it's you, and that you want to become a supporting member:"
-#~ msgstr ""
-#~ "Confirme que c'est bien toi et que tu veux devenir membre "
-#~ "bienfaiteur·rice :"
-
-#~ msgid "Yes, I'm in"
-#~ msgstr "Oui, j'en suis"
-
-#~ msgid ""
-#~ "You pay online. To change the amount, your card or account, or to see "
-#~ "your payments:"
-#~ msgstr ""
-#~ "Tu paies en ligne. Pour modifier le montant, ta carte ou ton compte, ou "
-#~ "voir tes paiements :"
-
-#~ msgid "Supporting membership"
-#~ msgstr "Adhésion de soutien"
-
-#~ msgid "our new association account is ready. Thank you for your patience!"
-#~ msgstr "notre nouveau compte associatif est prêt. Merci de ta patience !"
-
-#~ msgid "You can change or end your supporting membership at any time"
-#~ msgstr "Tu peux modifier ou arrêter ton adhésion à tout moment"
-
-#~ msgid ""
-#~ "You applied for a supporting membership of ecobasa. Please confirm it's "
-#~ "you:"
-#~ msgstr ""
-#~ "Tu as demandé à devenir membre bienfaiteur·rice d'ecobasa. Confirme que "
-#~ "c'est bien toi :"
-
-#~ msgid ""
-#~ "With that click you are admitted. If it wasn't you, ignore this email and "
-#~ "we won't write again."
-#~ msgstr ""
-#~ "Avec ce clic, tu es admis·e. Si ce n'était pas toi, ignore cet e-mail et "
-#~ "nous n'écrirons plus."
-
-#, python-format
-#~ msgid ""
-#~ "thank you for carrying ecobasa in %(year)s! Attached is your donation "
-#~ "receipt for the %(total)s € you gave, for your tax return. It is in "
-#~ "German, as the tax office reads it."
-#~ msgstr ""
-#~ "merci d'avoir porté ecobasa en %(year)s ! Tu trouveras en pièce jointe "
-#~ "ton reçu fiscal pour les %(total)s € que tu as donnés, pour ta "
-#~ "déclaration d'impôts. Il est en allemand, comme le lit l'administration "
-#~ "fiscale allemande."
-
-#, python-format
-#~ msgid ""
-#~ "thank you for carrying ecobasa! The board of %(association)s has admitted "
-#~ "you as a supporting member."
-#~ msgstr ""
-#~ "merci de porter ecobasa ! Le bureau de %(association)s t'a admis·e comme "
-#~ "membre bienfaiteur·rice."
-
-#, python-format
-#~ msgid "Your member number: %(number)s"
-#~ msgstr "Ton numéro de membre : %(number)s"
-
-#~ msgid "Warm wishes,"
-#~ msgstr "Chaleureusement,"
-
-#, python-format
-#~ msgid "the board of %(association)s"
-#~ msgstr "le bureau de %(association)s"
-
-#~ msgid "Your supporting membership"
-#~ msgstr "Ton adhésion de membre bienfaiteur"
-
-#~ msgid "Changed. Please also change your standing order with your bank."
-#~ msgstr ""
-#~ "Modifié. Pense aussi à modifier ton virement permanent auprès de ta "
-#~ "banque."
-
-#, python-format
-#~ msgid ""
-#~ "We sent an email to <strong>%(email)s</strong>. Open the link in it: with "
-#~ "that click you are admitted as a supporting member. Nothing found? Have a "
-#~ "look in your spam folder."
-#~ msgstr ""
-#~ "Nous avons envoyé un e-mail à <strong>%(email)s</strong>. Ouvre le lien "
-#~ "qu'il contient : avec ce clic, tu es admis·e comme membre "
-#~ "bienfaiteur·rice. Rien trouvé ? Regarde dans tes spams."
-
-#~ msgid "one-time"
-#~ msgstr "ponctuel"
-
-#, python-format
-#~ msgid "Thank you! Please transfer %(amount)s € to this account:"
-#~ msgstr "Merci ! Vire %(amount)s € sur ce compte :"
-
-#~ msgid ""
-#~ "For a donation receipt, please add your name and address to the reference."
-#~ msgstr ""
-#~ "Pour un reçu fiscal, indique ton nom et ton adresse dans la référence."
-
-#~ msgid ""
-#~ "Our new association account is being opened right now. Until it is ready, "
-#~ "please donate online."
-#~ msgstr ""
-#~ "Le nouveau compte de l'association est en cours d'ouverture. En "
-#~ "attendant, fais ton don en ligne, s'il te plaît."
-
-#~ msgid "Your supporting membership has ended."
-#~ msgstr "Ton adhésion de membre bienfaiteur·rice a pris fin."
-
-#~ msgid "Change or end your contribution"
-#~ msgstr "Modifier ou arrêter ta cotisation"
-
-#~ msgid ""
-#~ "Paying online doesn't work right now. Please try again later, or choose "
-#~ "the standing order."
-#~ msgstr ""
-#~ "Le paiement en ligne ne marche pas pour le moment. Réessaie plus tard ou "
-#~ "choisis le virement permanent."
