@@ -6,7 +6,6 @@ import django.core.validators
 from django.db import migrations, models
 import django.db.models.deletion
 import django.utils.timezone
-import django_countries.fields
 import support.models
 
 
@@ -38,60 +37,6 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("email", models.EmailField(max_length=254, verbose_name="Email")),
-                (
-                    "street",
-                    models.CharField(max_length=100, verbose_name="Street and number"),
-                ),
-                ("postcode", models.CharField(max_length=12, verbose_name="Postcode")),
-                ("town", models.CharField(max_length=80, verbose_name="Town")),
-                (
-                    "country",
-                    django_countries.fields.CountryField(
-                        default="DE", max_length=2, verbose_name="Country"
-                    ),
-                ),
-                (
-                    "amount",
-                    models.DecimalField(
-                        decimal_places=2,
-                        max_digits=8,
-                        validators=[
-                            django.core.validators.MinValueValidator(Decimal("1.00"))
-                        ],
-                        verbose_name="Contribution in euros",
-                    ),
-                ),
-                (
-                    "interval",
-                    models.PositiveSmallIntegerField(
-                        choices=[(1, "monthly"), (3, "quarterly"), (12, "yearly")],
-                        default=1,
-                        verbose_name="How often",
-                    ),
-                ),
-                (
-                    "payment",
-                    models.CharField(
-                        choices=[
-                            ("standing_order", "Standing order"),
-                            ("direct_debit", "Direct debit (SEPA)"),
-                        ],
-                        default="standing_order",
-                        max_length=20,
-                        verbose_name="How you pay",
-                    ),
-                ),
-                (
-                    "account_holder",
-                    models.CharField(
-                        blank=True, max_length=70, verbose_name="Account holder"
-                    ),
-                ),
-                (
-                    "iban",
-                    models.CharField(blank=True, max_length=34, verbose_name="IBAN"),
-                ),
-                ("mandate_signed_at", models.DateTimeField(blank=True, null=True)),
                 ("language", models.CharField(blank=True, max_length=10)),
                 (
                     "token",
@@ -99,13 +44,10 @@ class Migration(migrations.Migration):
                         default=support.models.new_token, max_length=64, unique=True
                     ),
                 ),
-                ("applied_at", models.DateTimeField(auto_now_add=True)),
-                ("confirmed_at", models.DateTimeField(blank=True, null=True)),
-                ("bank_details_sent_at", models.DateTimeField(blank=True, null=True)),
-                ("cancelled_at", models.DateTimeField(blank=True, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
                 (
                     "notes",
-                    models.TextField(blank=True, help_text="Only for the board."),
+                    models.TextField(blank=True, help_text="Only for us."),
                 ),
                 (
                     "user",
@@ -119,37 +61,7 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "ordering": ["-applied_at"],
-            },
-        ),
-        migrations.CreateModel(
-            name="DonationReceipt",
-            fields=[
-                (
-                    "id",
-                    models.BigAutoField(
-                        auto_created=True,
-                        primary_key=True,
-                        serialize=False,
-                        verbose_name="ID",
-                    ),
-                ),
-                ("year", models.PositiveSmallIntegerField()),
-                ("number", models.CharField(max_length=20, unique=True)),
-                ("total", models.DecimalField(decimal_places=2, max_digits=10)),
-                ("created_at", models.DateTimeField(auto_now_add=True)),
-                ("sent_at", models.DateTimeField(blank=True, null=True)),
-                (
-                    "supporter",
-                    models.ForeignKey(
-                        on_delete=django.db.models.deletion.PROTECT,
-                        related_name="receipts",
-                        to="support.supporter",
-                    ),
-                ),
-            ],
-            options={
-                "ordering": ["-year", "number"],
+                "ordering": ["-created_at"],
             },
         ),
         migrations.CreateModel(
@@ -178,29 +90,7 @@ class Migration(migrations.Migration):
                     "received_on",
                     models.DateField(default=django.utils.timezone.localdate),
                 ),
-                (
-                    "kind",
-                    models.CharField(
-                        choices=[
-                            ("fee", "Mitgliedsbeitrag"),
-                            ("donation", "Geldzuwendung"),
-                        ],
-                        default="fee",
-                        max_length=10,
-                    ),
-                ),
                 ("note", models.CharField(blank=True, max_length=200)),
-                (
-                    "receipt",
-                    models.ForeignKey(
-                        blank=True,
-                        editable=False,
-                        null=True,
-                        on_delete=django.db.models.deletion.SET_NULL,
-                        related_name="donations",
-                        to="support.donationreceipt",
-                    ),
-                ),
                 (
                     "supporter",
                     models.ForeignKey(

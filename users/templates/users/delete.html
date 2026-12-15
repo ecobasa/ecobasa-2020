@@ -26,7 +26,7 @@
       </div>
     {% else %}
       <p>{% trans "This deletes your profile, your offers and wishes, your messages and matches, the references you wrote and the pictures you uploaded. It can't be undone." %}</p>
-      <p>{% trans "Communities you ran on your own stay on ecobasa without a contact person, so someone from there can take them over. References others wrote about you stay, without your name. If you supported ecobasa, we keep what tax law requires." %}</p>
+      <p>{% trans "Communities you ran on your own stay on ecobasa without a contact person, so someone from there can take them over. References others wrote about you stay, without your name. If you donated to ecobasa, we keep the record of your donations until you ask us to delete it." %}</p>
       <form method="post" class="space-y-4">
         {% csrf_token %}
         <label class="block text-sm">

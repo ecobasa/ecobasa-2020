@@ -71,9 +71,9 @@ class DetailView(LoginRequiredMixin, DetailView):
             ctx["place_name"] = user.location_name if own else town(user.location_name)
             ctx["place_point"] = user.location if own else approximate(user.location, user.pk)
             if own:
-                from support.models import Membership
+                from support.models import RegularDonation
 
-                ctx["membership"] = Membership.objects.active().filter(supporter__user=user).first()
+                ctx["regular_donation"] = RegularDonation.objects.active().filter(supporter__user=user).first()
         except Exception:
             ctx["listings"] = []
             ctx["communities"] = []

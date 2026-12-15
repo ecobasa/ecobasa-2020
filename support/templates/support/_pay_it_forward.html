@@ -1,7 +1,7 @@
-{% load i18n %}{# A nudge after a match or an event: `nudge` from {% pay_it_forward %}; `line` and `member_line` replace its words #}
+{% load i18n %}{# A nudge after a match or an event: `nudge` from {% pay_it_forward %}; `line` and `supporter_line` replace its words #}
 <div class="mt-4 pt-4 border-t border-green border-opacity-40">
-  {% if nudge.is_member %}
-    <p class="m-0 text-sm"><i class="fa-solid fa-heart text-primary mr-2"></i>{% if member_line %}{{ member_line }}{% else %}{% trans "As a supporting member you help make matches like this one happen. Thank you!" %}{% endif %}</p>
+  {% if nudge.is_supporter %}
+    <p class="m-0 text-sm"><i class="fa-solid fa-heart text-primary mr-2"></i>{% if supporter_line %}{{ supporter_line }}{% else %}{% trans "With your regular donation you help make matches like this one happen. Thank you!" %}{% endif %}</p>
   {% else %}
     <div class="flex flex-wrap items-center gap-3">
       <div class="flex-1 min-w-[12rem]">

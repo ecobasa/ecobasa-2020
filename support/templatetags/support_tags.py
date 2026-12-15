@@ -6,7 +6,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from ..costs import costs
-from ..models import Membership
+from ..models import RegularDonation
 
 register = template.Library()
 
@@ -19,7 +19,7 @@ def _lines(total):
         _("This match was free, and it stays free. Hosting and domains still cost %(total)s € a year, carried by gifts only. Pay it forward?") % {"total": total},
         _("Gifts travel in circles. Send this one round again: a small gift keeps ecobasa free for the next match, and the one after."),
         _("Fun fact: our green servers run on sun, wind and goodwill. Mostly goodwill. Top it up?"),
-        _("You just made the world a little more generous. From 1 € a month, a supporting membership keeps it that way."),
+        _("You just made the world a little more generous. From 1 € a month, a regular donation keeps it that way."),
         _("Nobody owes anything here. But if this made your day, a small gift makes ours, and keeps the lights on for everyone."),
     ]
 
@@ -28,7 +28,7 @@ def _lines(total):
 def pay_it_forward(person=None, seed=0):
     """After someone got what they hoped for: a nudge to support the network. `person` is
     a user or a gift-circle guest; which line goes by `seed`, so the same page says the
-    same. A supporting member is thanked instead."""
+    same. Who donates regularly is thanked instead."""
     who = Q()
     if isinstance(person, get_user_model()):
         who |= Q(supporter__user=person)
@@ -38,7 +38,7 @@ def pay_it_forward(person=None, seed=0):
     figures = costs()
     lines = _lines(figures["costs_total"].quantize(1))
     return {
-        "is_member": bool(who) and Membership.objects.active().filter(who).exists(),
+        "is_supporter": bool(who) and RegularDonation.objects.active().filter(who).exists(),
         "line": lines[(seed or 0) % len(lines)],
         "percent": figures["received_percent"],
         "url": settings.SITE_URL.rstrip("/") + reverse("support:support") + "#give",

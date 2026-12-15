@@ -167,29 +167,17 @@ add `docker compose exec django` before the following commands for a docker setu
 - `TOUR_ARCHIVE_AFTER_DAYS` (7): how many days after its last day a tour is archived
 - `TOUR_IDEA_STALE_DAYS` (180), `TOUR_IDEA_ARCHIVE_GRACE_DAYS` (14): the same as for events,
   for a tour idea (a tour without days yet)
-- `ASSOCIATION_NAME` (ecobasa), `ASSOCIATION_ADDRESS`: the association behind ecobasa, on the
-  privacy page, in the supporters' welcome email and on donation receipts; address lines
-  separated by `|`
-- `ASSOCIATION_BOARD`, `ASSOCIATION_REGISTER`, `ASSOCIATION_PHONE`, `ASSOCIATION_VAT_ID`,
-  `ASSOCIATION_RESPONSIBLE`: for the imprint, each left out while empty: who represents the
-  association, its register entry (court and number), a phone number, its VAT ID (only if it
-  has one), and who is responsible for the content (name and address, lines separated by `|`)
-- `SUPPORTERS_EMAIL` (`DJANGO_CONTACT_EMAIL`): where the board's notices about new supporters go
-- `SUPPORTERS_IBAN`, `SUPPORTERS_BIC`, `SUPPORTERS_BANK`: the account for standing orders; until
-  it is set, supporters are told the details follow
-- `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`: online payments by card or SEPA direct debit
-  through Stripe; without a key only the standing order is offered. The webhook endpoint is
+- `OPERATOR_NAME`, `OPERATOR_ADDRESS`: who runs ecobasa, in the imprint and on the privacy
+  page; address lines separated by `|`
+- `OPERATOR_PHONE`, `OPERATOR_RESPONSIBLE`: for the imprint, each left out while empty: a phone
+  number, and who is responsible for the content (name and address, lines separated by `|`)
+- `SUPPORTERS_EMAIL` (`DJANGO_CONTACT_EMAIL`): where the notices about regular donations go
+- `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`: donations by card or SEPA direct debit
+  through Stripe; without a key the support page takes no donations. The webhook endpoint is
   `/support/stripe/webhook/` with the events `checkout.session.completed`,
   `checkout.session.async_payment_succeeded`, `invoice.paid` and `customer.subscription.deleted`.
   Locally: `docker compose --profile stripe up` forwards them; the signing secret it prints
   goes into `STRIPE_WEBHOOK_SECRET`
-- `SUPPORTERS_DEDUCTIBLE_FROM` (2027): until the tax office's notice is set, contributions are
-  "expected to be tax-deductible from" this year
-- `SUPPORTERS_TAX_NOTICE` (`60a` or `exemption`), `SUPPORTERS_TAX_NOTICE_DATE` (YYYY-MM-DD),
-  `SUPPORTERS_TAX_PERIOD` (for `exemption`), `SUPPORTERS_TAX_OFFICE`, `SUPPORTERS_TAX_NUMBER`,
-  `SUPPORTERS_PURPOSES` (as they follow "Förderung"): for donation receipts, which only go out
-  once all of these and `ASSOCIATION_ADDRESS` are set
-- `SUPPORTERS_SIGNER`: optional, printed under receipts as who signs for the board
 
 ## Scheduled jobs
 
@@ -209,7 +197,6 @@ skips a job while its previous run is still going.
 | daily, 9:20 | `ask_if_wishes_came_true` |
 | daily, 10:00 | `send_reference_requests` |
 | Thursdays, 17:00 | `send_suggestion_emails` |
-| January 15, 10:00 | `send_donation_receipts` (only once `SUPPORTERS_TAX_*` is set) |
 
 To change a time or add a job, edit `crontab` and restart the container
 (`docker compose restart scheduler`). Any job can still be run by hand with

@@ -18,9 +18,6 @@
           {% for label, amount in costs_yearly %}
             <tr class="border-b border-current border-opacity-25"><td class="py-3">{{ label }}</td><td class="py-3 text-right whitespace-nowrap">{{ amount|floatformat:2 }} €</td></tr>
           {% endfor %}
-          {% for label, amount in costs_once %}
-            <tr class="border-b border-current border-opacity-25"><td class="py-3">{{ label }} ({% trans "one-time" %})</td><td class="py-3 text-right whitespace-nowrap">{{ amount|floatformat:2 }} €</td></tr>
-          {% endfor %}
           <tr class="font-bold"><td class="py-3">{% trans "Total" %}</td><td class="py-3 text-right whitespace-nowrap">{{ costs_total|floatformat:2 }} €</td></tr>
         </tbody>
       </table>

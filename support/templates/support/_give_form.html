@@ -1,17 +1,16 @@
-{% load i18n site_tags %}{# Giving, on the support page: once a donation, regularly a supporting membership #}
+{% load i18n site_tags %}{# Giving, on the support page: once or regularly #}
 <div id="give" class="rounded-xl bg-secondary p-4 sm:p-6 scroll-mt-6">
-  <div x-data="{ amount: '{{ form.amount.value|default_if_none:''|stringformat:'s' }}', interval: '{{ form.interval.value|default_if_none:1|stringformat:'s' }}', payment: '{{ form.payment.value|default:form.fields.payment.initial }}', paying: {{ client_secret|yesno:'true,false' }} }">
+  <div x-data="{ amount: '{{ form.amount.value|default_if_none:''|stringformat:'s' }}', interval: '{{ form.interval.value|default_if_none:1|stringformat:'s' }}', paying: {{ client_secret|yesno:'true,false' }} }">
     <h2 class="text-2xl text-primary mt-0 mb-2">
-      <span x-show="interval !== '0'"><i class="fa-solid fa-seedling mr-2"></i>{% trans "Become a supporting member" %}</span>
+      <span x-show="interval !== '0'"><i class="fa-solid fa-seedling mr-2"></i>{% trans "Donate regularly" %}</span>
       <span x-show="interval === '0'" x-cloak><i class="fa-solid fa-heart mr-2"></i>{% trans "Donate" %}</span>
     </h2>
     <p class="text-brown" x-show="interval !== '0'">{% trans "A regular contribution, as much as you like, is the best support there is: it lets us plan ahead and costs us nothing to manage. No duties, and you can end it at any time." %}</p>
-    <p class="text-brown" x-show="interval === '0'" x-cloak>{% trans "Every donation helps us cover our running costs. Giving regularly as a supporting member helps us most: it lets us plan ahead." %}</p>
-    <p class="text-brown text-sm"><i class="fa-solid fa-receipt mr-1"></i>{% include "support/_deductible.html" %}</p>
+    <p class="text-brown" x-show="interval === '0'" x-cloak>{% trans "Every donation helps us cover our running costs. Giving regularly helps us most: it lets us plan ahead." %}</p>
 
     {% if already %}
       {% url 'support:cancel_request' as cancel_url %}
-      <p class="text-red mb-4"><i class="fa-solid fa-circle-exclamation mr-1"></i>{% blocktrans %}You're a supporting member with this account already. You can change or end your contribution with the link in our emails, or <a href="{{ cancel_url }}">ask for the link</a>.{% endblocktrans %}</p>
+      <p class="text-red mb-4"><i class="fa-solid fa-circle-exclamation mr-1"></i>{% blocktrans %}You donate regularly with this account already. You can change or end your donation with the link in our emails, or <a href="{{ cancel_url }}">ask for the link</a>.{% endblocktrans %}</p>
     {% endif %}
 
     {% if client_secret %}
@@ -21,11 +20,14 @@
       </div>
     {% endif %}
 
+    {% if not online %}
+      <p class="mb-0"><i class="fa-solid fa-circle-exclamation mr-1"></i>{% trans "Donating here doesn't work right now. Please try again later." %}</p>
+    {% else %}
     <form method="post" action="{% url 'support:support' %}#give" class="space-y-4" x-show="!paying"{% if client_secret %} x-cloak{% endif %}>
       {% csrf_token %}
       {% for error in form.non_field_errors %}<p class="field-error"><i class="fa-solid fa-circle-exclamation mr-1"></i>{{ error }}</p>{% endfor %}
 
-      <h2 class="text-xl text-primary mb-0">{% trans "Your contribution" %}</h2>
+      <h2 class="text-xl text-primary mb-0">{% trans "Your donation" %}</h2>
       <div class="form-group">
         <span class="form-label">{{ form.interval.label }}</span>
         <div class="flex flex-wrap gap-4">
@@ -48,36 +50,23 @@
       {% else %}
         {% include "support/_field.html" with field=form.email %}
       {% endif %}
-      <p class="text-sm" x-show="interval === '0'" x-cloak>{% trans "Your address is only needed if you'd like a donation receipt." %}</p>
-      {% include "support/_field.html" with field=form.street %}
-      <div class="grid grid-cols-3 gap-3">
-        <div>{% include "support/_field.html" with field=form.postcode %}</div>
-        <div class="col-span-2">{% include "support/_field.html" with field=form.town %}</div>
-      </div>
-      {% include "support/_field.html" with field=form.country %}
 
-      <h2 class="text-xl text-primary mb-0 pt-2">{{ form.payment.label }}</h2>
-      <div class="space-y-2">
-        {% for radio in form.payment %}<label class="flex items-center gap-2 cursor-pointer">{{ radio.tag }}{% if radio.data.value == 'standing_order' %}<span x-show="interval !== '0'">{% trans "I'll set up a standing order myself" %}</span><span x-show="interval === '0'" x-cloak>{% trans "I'll transfer it myself" %}</span>{% else %}{% trans "Online, we collect it: card or SEPA direct debit" %}{% endif %}</label>{% endfor %}
-      </div>
-      <p class="text-sm" x-show="payment === 'online'">{% trans "You pay through Stripe, by card or SEPA direct debit." %} <span x-show="interval !== '0'">{% trans "You can change or end your contribution at any time." %}</span></p>
-      <p class="text-sm" x-show="payment === 'standing_order' && interval !== '0'" x-cloak>{% trans "You set up a standing order with your bank, and change or stop it yourself whenever you like. We send you our account details by email. Our new association account is being opened right now: if it isn't ready yet, the details follow as soon as it is." %}</p>
-      <p class="text-sm" x-show="payment === 'standing_order' && interval === '0'" x-cloak>{% trans "Next you see our account details for your transfer." %}</p>
+      <p class="text-sm">{% trans "You pay through Stripe, by card or SEPA direct debit." %} <span x-show="interval !== '0'">{% trans "You can change or end your donation at any time." %}</span></p>
 
       <div class="rounded-lg bg-brown-20 bg-opacity-50 p-4 text-sm">
         <strong class="block mb-1"><i class="fa-solid fa-lock mr-1"></i>{% trans "Privacy" context "privacy policy link" %}</strong>
         {% url 'homepage:privacy' as privacy_url %}
-        <p class="mb-2">{% blocktrans %}{{ association }} uses your name, address and email only for your donations, your membership and your donation receipts. Paying online, Stripe handles your card or bank details for us; we never see them. Nobody else gets your data. We keep it only as long as tax law requires. More in our <a href="{{ privacy_url }}" target="_blank">privacy policy</a>.{% endblocktrans %}</p>
+        <p class="mb-2">{% blocktrans %}We use your name and email only for your donations. Stripe handles your card or bank details for us; we never see them. Nobody else gets your data. More in our <a href="{{ privacy_url }}" target="_blank">privacy policy</a>.{% endblocktrans %}</p>
         <label class="flex items-start gap-2 cursor-pointer">{{ form.privacy }}<span>{{ form.privacy.label }}</span></label>
         {% for error in form.privacy.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       </div>
 
       {% if not form.member %}{% bot_check %}{% endif %}
-      {% if not form.member %}<p class="text-sm" x-show="payment === 'standing_order' && interval !== '0'" x-cloak>{% trans "We send you an email to confirm your address. With the click in it, you are admitted." %}</p>{% endif %}
       <div class="flex justify-end gap-3">
-        <button type="submit" class="btn btn-lg"><i class="fa-solid fa-heart mr-2"></i><span x-show="payment === 'online'">{% trans "Continue to payment" %}</span><span x-show="payment !== 'online' && interval === '0'" x-cloak>{% trans "Show our account details" %}</span><span x-show="payment !== 'online' && interval !== '0'" x-cloak>{% trans "Become a supporting member" %}</span></button>
+        <button type="submit" class="btn btn-lg"><i class="fa-solid fa-heart mr-2"></i>{% trans "Continue to payment" %}</button>
       </div>
     </form>
+    {% endif %}
     </div>
-  <p class="text-sm mt-4 mb-0">{% url 'support:cancel_request' as cancel_url %}{% blocktrans %}A supporting member already and want to end it? <a href="{{ cancel_url }}">End your supporting membership</a>.{% endblocktrans %}</p>
+  <p class="text-sm mt-4 mb-0">{% url 'support:cancel_request' as cancel_url %}{% blocktrans %}Donating regularly already and want to end it? <a href="{{ cancel_url }}">End your regular donation</a>.{% endblocktrans %}</p>
 </div>
